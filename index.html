@@ -63,7 +63,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .kicker{font-size:15px;opacity:.85;margin:0 0 10px}
 .hero h1{font:800 clamp(40px,7vw,92px)/1 Archivo,sans-serif;font-stretch:118%;margin:0;letter-spacing:-.01em}
 .hero h1 sup{font-size:.5em;vertical-align:.85em}
-.hero .name{font:700 clamp(20px,2.6vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:14px 0 6px}
+.hero .name{max-width:640px;font:700 clamp(20px,2.6vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:14px 0 6px}
 .hero .full{font-size:clamp(15px,1.5vw,18px);opacity:.9;max-width:54ch;margin:0}
 .scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 12px Archivo,sans-serif;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 .scroll-cue i{width:1px;height:26px;background:linear-gradient(#fff,transparent);animation:cue 1.8s infinite}
@@ -184,6 +184,79 @@ footer .fl{font:800 22px Archivo,sans-serif;font-stretch:115%;color:#fff;margin:
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer .cr{max-width:1240px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;opacity:.7}
 .totop{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer}
+
+.ihero{position:relative;overflow:hidden;background:radial-gradient(110% 120% at 80% 0%,#145a3b 0%,#071c13 55%,#040d09 100%);color:#fff;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(40px,5vw,72px)}
+.ihero .crumb a{color:#fff}.ilines{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.ihero .wrap{position:relative}
+.istate{font:800 clamp(34px,5.4vw,68px)/1.08 Archivo,"Noto Sans KR",sans-serif;font-stretch:112%;margin:14px 0 16px;letter-spacing:-.01em}
+.istate em{font-style:normal;background:linear-gradient(90deg,#7fffd4,#f4d23c,#ff7a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.isub{opacity:.8;margin:0 0 34px;font-size:clamp(15px,1.5vw,18px)}
+.icount{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.2)}
+.icount div{padding:18px 16px 0;border-right:1px solid rgba(255,255,255,.12)}.icount div:last-child{border-right:0}
+.icount b{display:block;font:800 clamp(30px,4vw,50px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;color:#fff}
+.icount span{font-size:14px;opacity:.7}
+.dark{background:#071c13;color:#e9f0ed}
+.flow2{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.flow2::before{content:"";position:absolute;left:4%;right:4%;top:44px;height:2px;background:linear-gradient(90deg,rgba(127,255,212,.15),rgba(127,255,212,.6),rgba(255,122,92,.6));}
+.flow2::after{content:"";position:absolute;top:39px;left:4%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 16px 6px rgba(255,210,120,.8);animation:pulse 6s linear infinite}
+@keyframes pulse{0%{left:4%}100%{left:95%}}
+.flow2 li{position:relative;padding:0 6px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s calc(var(--i)*.12s),transform .6s calc(var(--i)*.12s)}
+.in .flow2 li,.flow2.in li{opacity:1;transform:none}
+.fi{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 14px;border-radius:50%;background:#0d2c20;border:1px solid rgba(127,255,212,.35);color:#cfeee2;position:relative;z-index:1;box-shadow:0 0 0 6px #071c13}
+.fi svg{width:46px;height:46px}
+.flow2 b{display:block;font-size:16px;margin-bottom:6px;color:#fff}.flow2 li>span:last-child{font-size:13px;color:rgba(235,255,245,.65)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.app{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:transform .25s,border-color .25s}
+.app::before{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(229,72,47,.16),transparent 70%);transition:transform .4s}
+.app:hover{transform:translateY(-4px);border-color:var(--green2)}.app:hover::before{transform:scale(1.4)}
+.app b{display:block;font-size:19px;margin-bottom:6px}.app span{color:var(--mute);font-size:15px}
+.mbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:-44px}.mbtn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}.mbtn button:hover{border-color:var(--green2)}
+.mtl{list-style:none;margin:24px 0 0;padding:10px 0 10px;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.mtl li{flex:0 0 min(300px,80vw);scroll-snap-align:start;position:relative;padding:34px 22px 0 0;border-top:2px solid var(--green2);margin-top:8px}
+.mtl li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--hot)}
+.mtl time{font:800 26px Archivo,sans-serif;font-stretch:112%;color:var(--green2)}
+.mtl p{margin:8px 0 0;font-size:15px}
+.partnersband{padding-bottom:clamp(28px,4vw,56px)}
+.marquee{overflow:hidden;margin:26px 0 14px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .mq{animation-play-state:paused}
+.mq span{white-space:nowrap;font:700 17px Archivo,"Noto Sans KR",sans-serif;padding:14px 22px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:1000px){.flow2{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}.flow2::before,.flow2::after{display:none}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.icount{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.flow2,.apps{grid-template-columns:minmax(0,1fr)}.icount{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.flow2::after,.mq{animation:none}.flow2 li{opacity:1;transform:none;transition:none}}
+
+.ahome{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 100% 0%,rgba(37,182,201,.10),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(229,72,47,.07),transparent 70%),var(--bg)}
+.asplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ahead{font:800 clamp(30px,3.9vw,52px)/1.14 Archivo,"Noto Sans KR",sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:6px 0 20px}
+.rot{display:inline-block;background:linear-gradient(90deg,#2b4cc9,#1fa3b5 35%,#e5482f);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s,transform .35s;min-height:1.1em}
+.rot.out{opacity:0;transform:translateY(-.35em)}
+.de{font-family:Archivo,sans-serif;font-stretch:112%}
+.alead{font-size:17px;max-width:58ch;color:var(--ink);margin:0 0 22px}
+.alead b{font-family:Archivo,sans-serif;font-stretch:112%;color:var(--green2)}
+.pillars{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pillars li{border-top:2px solid var(--green2);padding-top:12px}
+.pillars i{font:800 13px Archivo,sans-serif;font-style:normal;color:var(--hot)}
+.pillars b{display:block;font-size:18px;margin:2px 0 4px}.pillars span{font-size:14px;color:var(--mute)}
+.acta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,93,59,.18)}
+.btn::after{content:"→"}
+.deck{position:relative;aspect-ratio:16/11;perspective:1400px}
+.deck figure{position:absolute;inset:0 0 34px;margin:0;border-radius:18px;overflow:hidden;background:#f4f7f5;border:1px solid var(--line);box-shadow:0 24px 60px rgba(7,28,19,.18);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s;transform-origin:50% 100%}
+.deck img{display:block;width:100%;height:100%;object-fit:cover}
+.deck figcaption{position:absolute;left:14px;bottom:14px;background:rgba(7,28,19,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+.deck figure[data-pos="0"]{transform:translate3d(0,0,0) rotate(0);z-index:4;opacity:1}
+.deck figure[data-pos="1"]{transform:translate3d(4%,-5%,-80px) rotate(3deg);z-index:3;opacity:.9;filter:saturate(.7)}
+.deck figure[data-pos="2"]{transform:translate3d(8%,-10%,-160px) rotate(6deg);z-index:2;opacity:.65;filter:saturate(.5)}
+.deck figure[data-pos="3"]{transform:translate3d(-6%,6%,-240px) rotate(-6deg) scale(.9);z-index:1;opacity:0}
+.dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line);transition:all .3s}
+.dots button[aria-current=true]::before{background:var(--green2);width:24px;border-radius:5px}
+@media(max-width:900px){.asplit{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.deck figure,.rot{transition:none}}
 @media(max-width:1080px){.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;max-height:80vh;overflow:auto}
  .menu.open{display:flex}.sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0;background:none}.burger{display:block}.lang{margin-left:auto}}
 @media(max-width:1080px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:nth-child(3)::after{display:none}}
@@ -200,14 +273,14 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <header class="top"><div class="bar1">
 <a class="logo" href="#home">STEAM<sup>2</sup> <b>Lab</b><small><span lang="ko">지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">University of Ulsan</span></small></a>
 <ul class="menu" id="menu">
-<li><a href="#introduction" data-v="introduction">Introduction</a></li>
-<li><a href="#members" data-v="members">Members</a><ul class="sub">
-<li><a href="#professor">Professor</a></li><li><a href="#current-members">Current members</a></li><li><a href="#alumni">Alumni</a></li></ul></li>
-<li><a href="#research" data-v="research">Research</a><ul class="sub" id="rsub"></ul></li>
-<li><a href="#publications" data-v="publications">Publications</a></li>
-<li><a href="#equipment" data-v="equipment">Equipment</a></li>
-<li><a href="#gallery" data-v="gallery">Gallery</a></li>
-<li><a href="#contact" data-v="contact">Contact</a></li>
+<li><a href="#introduction" data-v="introduction"><span lang="ko">연구실 소개</span><span lang="en">Introduction</span></a></li>
+<li><a href="#members" data-v="members"><span lang="ko">구성원</span><span lang="en">Members</span></a><ul class="sub">
+<li><a href="#professor"><span lang="ko">지도교수</span><span lang="en">Professor</span></a></li><li><a href="#current-members"><span lang="ko">재학생</span><span lang="en">Current Members</span></a></li><li><a href="#alumni"><span lang="ko">졸업생</span><span lang="en">Alumni</span></a></li></ul></li>
+<li><a href="#research" data-v="research"><span lang="ko">연구 분야</span><span lang="en">Research</span></a><ul class="sub" id="rsub"></ul></li>
+<li><a href="#publications" data-v="publications"><span lang="ko">연구 성과</span><span lang="en">Publications</span></a></li>
+<li><a href="#equipment" data-v="equipment"><span lang="ko">연구 장비</span><span lang="en">Equipment</span></a></li>
+<li><a href="#gallery" data-v="gallery"><span lang="ko">갤러리</span><span lang="en">Gallery</span></a></li>
+<li><a href="#contact" data-v="contact"><span lang="ko">연락처</span><span lang="en">Contact</span></a></li>
 </ul>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
@@ -218,7 +291,6 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <section class="view" data-view="home">
 <div class="hero">
 <canvas id="mesh" aria-hidden="true"></canvas>
-<div class="legend wide">ε<sub>eq</sub> low <i></i> high</div>
 <div class="hud" aria-hidden="true"><p>ISF · OUTER DOOR PANEL<br>FE SIMULATION DEMO</p><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 30 L8 22 Q14 19 30 17 L44 8 Q50 5 62 5 L80 6 Q88 7 96 16 L110 19 Q116 21 116 28 L116 30 Z" fill="none" stroke="rgba(235,255,245,.55)" stroke-width="1.4"/><path d="M47 16 L58 7 L74 7 L74 30 L47 30 Z" fill="rgba(229,72,47,.55)" stroke="#ff8a6b" stroke-width="1.2"/><circle cx="26" cy="31" r="6" fill="#0a1a13" stroke="rgba(235,255,245,.55)" stroke-width="1.4"/><circle cx="96" cy="31" r="6" fill="#0a1a13" stroke="rgba(235,255,245,.55)" stroke-width="1.4"/></svg><dl><dt>CONTOUR LEVEL</dt><dd id="hLvl">01 / 16</dd><dt>STEP-DOWN Δz</dt><dd>2.5 mm</dd><dt>TOOL DEPTH</dt><dd id="hDepth">0.0 mm</dd><dt>ε₁ max (major)</dt><dd id="hE1">0.000</dd><dt>ε₂ at max (minor)</dt><dd id="hE2">0.000</dd><dt>MARGIN TO FFL</dt><dd id="hMargin">—</dd></dl><canvas id="hFld"></canvas><small>Forming limit diagram · nodal strains per step-down</small></div>
 <div class="txt">
 <p class="kicker"><span lang="ko">울산대학교 미래모빌리티공학부</span><span lang="en">School of Future Mobility Engineering, University of Ulsan</span></p>
@@ -226,7 +298,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <p class="name"><span lang="ko">지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">Smart Theoretical Engineering for Advanced Manufacturing and Modeling Lab.</span></p>
 <p class="full"><span lang="ko">Smart Theoretical Engineering for Advanced Manufacturing and Modeling Lab.</span><span lang="en">From materials to products — plasticity, fracture and intelligent forming, computed.</span></p>
 </div>
-<a class="scroll-cue" href="#about-home" aria-label="scroll down">scroll down<i></i></a>
+<a class="scroll-cue" href="#about-home" aria-label="scroll down"><span lang="ko">아래로</span><span lang="en">scroll down</span><i></i></a>
 </div>
 <div class="stats wrap">
 <div><b>26</b><span lang="ko">SCI(E) 논문</span><span lang="en">SCI(E) papers</span></div>
@@ -236,23 +308,34 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <div><b>33</b><span lang="ko">특허 등록</span><span lang="en">Granted patents</span></div>
 <div><b>1,068</b><span lang="ko">피인용 · h-index 17</span><span lang="en">Citations · h-index 17</span></div>
 </div>
-<div class="band" id="about-home"><div class="wrap split">
+<div class="band ahome" id="about-home"><div class="wrap asplit">
 <div>
-<p class="eyebrow">ABOUT</p>
-<h2><span lang="ko">재료에서 제품까지,<br>성형을 계산하고 설계합니다</span><span lang="en">From materials to products, we compute and design forming</span></h2>
-<p><span lang="ko">STEAM<sup>2</sup> Lab은 금속 소재가 어떻게 변형되고 언제 파단되는지를 수학적으로 기술하고, 이를 유한요소해석(FEA)으로 구현해 실제 제조 공정 설계에 활용합니다. 정밀 재료 시험에서 출발해 구성방정식, 공정 해석, 인공지능 기반 공정 지능화까지 하나로 잇는 <span class="wide">Advanced FEA Platform [from Materials to Products]</span>를 지향합니다.</span><span lang="en">STEAM<sup>2</sup> Lab describes how metals deform and when they fracture, implements these models in finite element analysis (FEA), and uses them to design real manufacturing processes. From precise material testing to constitutive modeling, process simulation and AI-driven process intelligence, we are building an <span class="wide">Advanced FEA Platform [from Materials to Products]</span>.</span></p>
-<a class="more" href="#introduction">View more</a>
+<p class="eyebrow"><span lang="ko">연구실 소개 · Digital Engineering for Every Industry</span><span lang="en">ABOUT · DIGITAL ENGINEERING FOR EVERY INDUSTRY</span></p>
+<h2 class="ahead"><span lang="ko"><span class="de" style="white-space:nowrap">Digital Engineering으로</span><br><span class="rot" data-words="모빌리티|스마트 제조|UAM|조선·해양|에너지|가전|국방|의료기기">모빌리티</span>의<br>다음을 설계합니다.</span><span lang="en">Digital Engineering,<br>designing what’s next<br><span style="white-space:nowrap">for <span class="rot" data-words="mobility|smart manufacturing|urban air mobility|shipbuilding|energy|home appliances|defense|medical devices">mobility</span>.</span></span></h2>
+<p class="alead"><span lang="ko">STEAM<sup>2</sup> Lab은 재료가 어떻게 변형되고 언제 파손되는지를 예측하는 <b>시뮬레이션 기술</b>과 <b>인공지능</b>을 결합해, 만들기 전에 먼저 아는 <b>디지털 엔지니어링</b>을 연구합니다. 금속 성형과 접합, 충돌과 파손, 구조 설계까지 힘과 변형이 있는 곳이라면 산업 분야를 가리지 않고, 정밀한 재료 모델과 고정밀 유한요소해석, 데이터 기반 AI로 해답을 찾습니다.</span><span lang="en">STEAM<sup>2</sup> Lab combines <b>simulation</b> that predicts how materials deform and when they fail with <b>artificial intelligence</b> — digital engineering that knows before it makes. From metal forming and joining to crash, failure and structural design, wherever there is force and deformation, in any industry, we find answers with precise material models, high-fidelity finite element analysis and data-driven AI.</span></p>
+<ul class="pillars">
+<li><i>01</i><b><span lang="ko">이론</span><span lang="en">Theory</span></b><span><span lang="ko">이방성·비대칭 소성과 파단을 수식으로</span><span lang="en">Anisotropic plasticity and fracture, in equations</span></span></li>
+<li><i>02</i><b><span lang="ko">해석</span><span lang="en">Simulation</span></b><span><span lang="ko">UMAT 기반 고정밀 공정 해석</span><span lang="en">High-fidelity process simulation with UMAT</span></span></li>
+<li><i>03</i><b><span lang="ko">지능화</span><span lang="en">Intelligence</span></b><span><span lang="ko">FE 데이터로 학습한 AI 공정 제어</span><span lang="en">AI process control trained on FE data</span></span></li>
+</ul>
+<div class="acta"><a class="btn pri" href="#introduction"><span lang="ko">연구실 더 알아보기</span><span lang="en">Discover the lab</span></a><a class="btn" href="#research"><span lang="ko">연구 분야 보기</span><span lang="en">See our research</span></a></div>
 </div>
-<figure class="map"><img data-img="map" alt="Research portfolio map" loading="lazy"></figure>
+<div class="deck" id="deck" aria-label="research highlights">
+<figure data-i="0"><img data-img="t4" alt="Incremental forming of an automotive panel"><figcaption><span lang="ko">자동차 외판 점진 성형</span><span lang="en">Incremental forming of an automotive panel</span></figcaption></figure>
+<figure data-i="1"><img data-img="t1" alt="Biaxial test and distortional yield locus"><figcaption><span lang="ko">이축 시험과 왜곡 항복 궤적</span><span lang="en">Biaxial test and distortional yield locus</span></figcaption></figure>
+<figure data-i="2"><img data-img="t5" alt="Roll forming to 3D CNC bending"><figcaption><span lang="ko">롤포밍 → 3D CNC 벤딩</span><span lang="en">Roll forming → 3D CNC bending</span></figcaption></figure>
+<figure data-i="3"><img data-img="t6" alt="FE-ANN surrogate"><figcaption><span lang="ko">FE-ANN 스프링백 예측</span><span lang="en">FE-ANN springback prediction</span></figcaption></figure>
+<div class="dots" id="deckDots"></div>
+</div>
 </div></div>
 <div class="band soft"><div class="wrap">
-<p class="eyebrow">RESEARCH</p>
+<p class="eyebrow"><span lang="ko">연구 분야</span><span lang="en">RESEARCH</span></p>
 <h2><span lang="ko">연구 테마</span><span lang="en">Research Themes</span></h2>
 <p class="lead"><span lang="ko">재료 거동 이론에서 공정 지능화까지, 여섯 개의 연구 테마가 하나의 해석 플랫폼으로 이어집니다.</span><span lang="en">From the theory of material behavior to intelligent processes, six research themes connect into one simulation platform.</span></p>
 <div class="themes" id="themesHome"></div>
 </div></div>
 <div class="band contact"><div class="wrap">
-<p class="eyebrow" style="color:#ffd2c8">CONTACT</p>
+<p class="eyebrow" style="color:#ffd2c8"><span lang="ko">연락처</span><span lang="en">CONTACT</span></p>
 <h2><span lang="ko">연락처</span><span lang="en">Contact</span></h2>
 <div class="cgrid">
 <div><small><span lang="ko">주소</span><span lang="en">Address</span></small><span lang="ko">(44610) 울산광역시 남구 대학로 93 울산대학교</span><span lang="en">93 Daehak-ro, Nam-gu, Ulsan 44610, Korea</span></div>
@@ -266,54 +349,70 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- INTRODUCTION -->
 <section class="view" data-view="introduction">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Introduction</p><h1>Introduction</h1></div></div>
+<div class="ihero"><svg class="ilines" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true" id="ilines"></svg>
+<div class="wrap">
+<p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연구실 소개</span><span lang="en">Introduction</span></p>
+<h1 class="istate"><span lang="ko">재료의 거동을 <em>수식</em>으로,<br>수식을 <em>공정</em>으로,<br>공정을 <em>제품</em>으로.</span><span lang="en">Material behavior into <em>equations</em>,<br>equations into <em>processes</em>,<br>processes into <em>products</em>.</span></h1>
+<p class="isub"><span lang="ko">STEAM<sup>2</sup> Lab · 지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">STEAM<sup>2</sup> Lab · Smart Theoretical Engineering for Advanced Manufacturing and Modeling</span></p>
+<div class="icount">
+<div><b data-count="26">0</b><span><span lang="ko">SCI(E) 논문</span><span lang="en">SCI(E) papers</span></span></div>
+<div><b data-count="60">0</b><span><span lang="ko">특허 출원</span><span lang="en">patent applications</span></span></div>
+<div><b data-count="33">0</b><span><span lang="ko">특허 등록</span><span lang="en">granted patents</span></span></div>
+<div><b data-count="1068">0</b><span><span lang="ko">피인용</span><span lang="en">citations</span></span></div>
+<div><b data-count="17">0</b><span>h-index</span></div>
+</div></div></div>
+
 <div class="band"><div class="wrap split">
-<div lang="ko">
-<h2>연구실 소개</h2>
-<p>STEAM<sup>2</sup> Lab(지능형 재료 성형 및 시뮬레이션 연구실)은 금속 소재의 소성 변형과 파단을 이론적으로 규명하고, 이를 고정밀 유한요소해석과 인공지능 기술에 접목해 차세대 제조 공정을 설계하는 연구실입니다.</p>
-<p>정밀 재료 시험과 디지털 이미지 상관법(DIC)으로 이방성·비대칭 항복, 변형률 속도·온도 의존 경화, 연성 파단 거동을 측정하고, 이를 일반화된 구성방정식으로 정식화합니다. 개발한 모델은 사용자 재료 서브루틴(UMAT)으로 구현해 3차원 디지털 판재 프린팅(점진 성형), 롤포밍·3D CNC 벤딩, 이종 소재 기계적 접합 등 모빌리티 부품 제조 공정의 해석과 설계에 적용합니다.</p>
-<p>연구실의 목표는 이론(Theory)과 산업 현장(Practical Application)을 잇는 <span class="wide">Advanced FEA Platform [from Materials to Products]</span>입니다. 국방과학연구소(ADD), 재료연구원(KIMS), 한국자동차연구원(KATECH), 한국생산기술연구원(KITECH) 등 연구기관, 현대자동차그룹·LG전자 등 산업체와 함께 연구 성과를 생산 현장으로 연결하고 있습니다.</p>
+<div>
+<p class="eyebrow"><span lang="ko">우리가 하는 일</span><span lang="en">WHAT WE DO</span></p>
+<h2><span lang="ko">이론과 산업 현장 사이를<br>계산으로 잇습니다</span><span lang="en">We bridge theory and the shop floor<br>with computation</span></h2>
+<p lang="ko">STEAM<sup>2</sup> Lab은 금속 소재의 소성 변형과 파단을 이론적으로 규명하고, 이를 고정밀 유한요소해석과 인공지능 기술에 접목해 차세대 제조 공정을 설계합니다. 정밀 재료 시험과 디지털 이미지 상관법(DIC)으로 이방성·비대칭 항복, 변형률 속도·온도 의존 경화, 연성 파단을 측정하고, 이를 일반화된 구성방정식으로 정식화해 사용자 재료 서브루틴(UMAT)으로 구현합니다.</p>
+<p lang="ko">개발한 모델은 3차원 디지털 판재 프린팅(점진 성형), 롤포밍·3D CNC 벤딩, 이종 소재 기계적 접합 등 모빌리티 부품 제조에 적용되며, 학계(Theory)와 산업(Practical Application)을 잇는 <span class="wide">Advanced FEA Platform [from Materials to Products]</span>를 지향합니다.</p>
+<p lang="en">STEAM<sup>2</sup> Lab investigates the plastic deformation and fracture of metals and combines this understanding with high-fidelity finite element analysis and AI to design next-generation manufacturing processes. Using precise material testing and digital image correlation (DIC), we measure anisotropic/asymmetric yielding, rate- and temperature-dependent hardening and ductile fracture, formulate them as generalized constitutive models and implement them as user material subroutines (UMAT).</p>
+<p lang="en">These models drive 3D digital sheet metal printing (incremental forming), roll forming and 3D CNC bending, and multi-material mechanical joining for mobility parts — toward an <span class="wide">Advanced FEA Platform [from Materials to Products]</span> that links theory with practical application.</p>
 </div>
-<div lang="en">
-<h2>About the Lab</h2>
-<p>STEAM<sup>2</sup> Lab (Smart Theoretical Engineering for Advanced Manufacturing and Modeling Lab.) investigates the plastic deformation and fracture of metals from first principles of mechanics, and combines this understanding with high-fidelity finite element analysis and AI to design next-generation manufacturing processes.</p>
-<p>Using precise material testing and digital image correlation (DIC), we measure anisotropic/asymmetric yielding, strain-rate- and temperature-dependent hardening and ductile fracture, and formulate them as generalized constitutive models. Implemented as user material subroutines (UMAT), these models drive the analysis and design of mobility-part manufacturing: 3D digital sheet metal printing (incremental forming), roll forming and 3D CNC bending, and mechanical joining of dissimilar materials.</p>
-<p>Our goal is an <span class="wide">Advanced FEA Platform [from Materials to Products]</span> that links theory with practical application. Together with research institutes such as ADD, KIMS, KATECH and KITECH, and industry partners such as Hyundai Motor Group and LG Electronics, we carry our results onto the production floor.</p>
-</div>
-<figure class="map"><img data-img="map" alt="Research portfolio map" loading="lazy"><figcaption><span lang="ko">연구 포트폴리오 — AI/ML·실험 ↔ 모델링, 학계 ↔ 산업 축 위의 세 연구 축</span><span lang="en">Research portfolio — three thrusts across AI/ML·experiment ↔ modeling and academia ↔ industry</span></figcaption></figure>
+<figure class="map"><img data-img="map" alt="Research portfolio map" loading="lazy"><figcaption><span lang="ko">연구 포트폴리오 — AI/ML·실험 ↔ 모델링, 학계 ↔ 산업 축 위의 세 연구 축과 성과</span><span lang="en">Research portfolio — three thrusts and outputs across AI/ML·experiment ↔ modeling and academia ↔ industry</span></figcaption></figure>
 </div></div>
-<div class="band"><div class="wrap">
-<h2><span lang="ko">연구 방법론</span><span lang="en">Our Approach</span></h2>
-<p class="lead"><span lang="ko">재료 시험에서 제품까지, 한 흐름 안에서 데이터와 모델이 이어집니다.</span><span lang="en">From material testing to products, data and models flow through a single pipeline.</span></p>
-<ol class="flow">
-<li><b><span lang="ko">정밀 재료 시험</span><span lang="en">Material testing</span></b><span><span lang="ko">고속·고온·초저온 시험, 3D-DIC 변형 계측</span><span lang="en">High-rate, hot and cryogenic tests with 3D-DIC</span></span></li>
-<li><b><span lang="ko">구성방정식·파단 모델</span><span lang="en">Constitutive &amp; fracture models</span></b><span><span lang="ko">이방성·비대칭 항복, 왜곡 경화, 파단 한계</span><span lang="en">Anisotropy, asymmetry, distortional hardening, fracture limits</span></span></li>
-<li><b><span lang="ko">UMAT 구현·FE 해석</span><span lang="en">UMAT &amp; FE simulation</span></b><span><span lang="ko">성형·접합·충돌 공정 고정밀 해석</span><span lang="en">High-fidelity forming, joining and crash analysis</span></span></li>
-<li><b><span lang="ko">AI/ML 대리 모델</span><span lang="en">AI/ML surrogates</span></b><span><span lang="ko">FE-ANN으로 실시간에 가까운 예측</span><span lang="en">Near-real-time prediction with FE-ANN</span></span></li>
-<li><b><span lang="ko">공정 설계·최적화</span><span lang="en">Process design</span></b><span><span lang="ko">스프링백 보상, 결함 예측, 장비 개발</span><span lang="en">Springback compensation, defect prediction, machines</span></span></li>
-<li><b><span lang="ko">제품·기술이전</span><span lang="en">Products &amp; transfer</span></b><span><span lang="ko">모빌리티·가전 부품, 맞춤형 생산</span><span lang="en">Mobility and appliance parts, mass customization</span></span></li>
-</ol>
+
+<div class="band dark"><div class="wrap">
+<p class="eyebrow" style="color:#7fffd4"><span lang="ko">연구 방법론</span><span lang="en">OUR APPROACH</span></p>
+<h2><span lang="ko">재료 시험에서 제품까지, 하나의 흐름</span><span lang="en">From material testing to products, in one flow</span></h2>
+<p class="lead" style="color:rgba(235,255,245,.75)"><span lang="ko">각 단계의 데이터와 모델이 다음 단계로 그대로 이어집니다. 해석의 정확도는 재료 모델에서, 공정의 지능은 해석 데이터에서 나옵니다.</span><span lang="en">Data and models carry straight into the next stage. Simulation accuracy comes from the material model; process intelligence comes from simulation data.</span></p>
+<ol class="flow2"><li style="--i:0"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54h44M18 54V22h28v32M24 22V12h16v10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 34h12M26 42h12" stroke="#e5482f" stroke-width="3"/></svg></span><b><span lang="ko">정밀 재료 시험</span><span lang="en">Material testing</span></b><span><span lang="ko">고속·고온·초저온 시험, 3D-DIC 변형 계측</span><span lang="en">High-rate, hot and cryogenic tests with 3D-DIC</span></span></li><li style="--i:1"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="currentColor">σ(ε)</text><path d="M10 50h44" stroke="#e5482f" stroke-width="3"/></svg></span><b><span lang="ko">구성방정식·파단 모델</span><span lang="en">Constitutive & fracture models</span></b><span><span lang="ko">이방성·비대칭 항복, 왜곡 경화, 파단 한계</span><span lang="en">Anisotropy, asymmetry, distortional hardening, fracture limits</span></span></li><li style="--i:2"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 52 L20 12 L44 8 L56 46 Z"/><path d="M14 32 L32 10 M20 52 L32 10 M32 10 L38 50 M44 8 L38 50 M14 32 L50 27"/></g><circle cx="32" cy="10" r="4" fill="#e5482f"/></svg></span><b><span lang="ko">UMAT 구현·FE 해석</span><span lang="en">UMAT & FE simulation</span></b><span><span lang="ko">성형·접합·충돌 공정의 고정밀 해석</span><span lang="en">High-fidelity forming, joining and crash analysis</span></span></li><li style="--i:3"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><text x="32" y="38" font-family="Archivo,sans-serif" font-weight="800" font-size="15" text-anchor="middle" fill="currentColor">AI</text><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8" stroke="#e5482f" stroke-width="2.5"/></svg></span><b><span lang="ko">AI/ML 대리 모델</span><span lang="en">AI/ML surrogates</span></b><span><span lang="ko">FE-ANN으로 실시간에 가까운 예측</span><span lang="en">Near-real-time prediction with FE-ANN</span></span></li><li style="--i:4"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#e5482f"/></svg></span><b><span lang="ko">공정 설계·최적화</span><span lang="en">Process design</span></b><span><span lang="ko">스프링백 보상, 결함 예측, 장비 개발</span><span lang="en">Springback compensation, defect prediction, machines</span></span></li><li style="--i:5"><span class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 Q14 28 26 26 L36 18 Q42 14 50 16 L56 26 Q58 34 56 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="42" r="6" fill="#e5482f"/><circle cx="46" cy="42" r="6" fill="#e5482f"/></svg></span><b><span lang="ko">제품·기술이전</span><span lang="en">Products & transfer</span></b><span><span lang="ko">모빌리티·가전 부품, 맞춤형 생산</span><span lang="en">Mobility and appliance parts, mass customization</span></span></li></ol>
 </div></div>
+
 <div class="band soft"><div class="wrap">
-<h2><span lang="ko">세 가지 연구 축</span><span lang="en">Three Research Thrusts</span></h2>
+<p class="eyebrow"><span lang="ko">세 가지 연구 축</span><span lang="en">THREE THRUSTS</span></p>
+<h2><span lang="ko">스마트 엔지니어링 · 이론 모델링 · 산업 응용</span><span lang="en">Smart engineering · Theoretical modeling · Industrial application</span></h2>
 <p class="lead"><span lang="ko">정교한 재료 모델이 해석 정확도를 높이고, 해석 데이터가 지능형 공정 제어의 기반이 되며, 산업 적용이 다시 새로운 모델링 문제를 던집니다.</span><span lang="en">Precise material models raise simulation accuracy, simulation data underpins intelligent process control, and industrial application poses new modeling problems in return.</span></p>
 <div class="thrusts" id="thrusts"></div>
 </div></div>
+
 <div class="band"><div class="wrap">
-<h2><span lang="ko">협력 기관</span><span lang="en">Collaborations</span></h2>
-<div class="partners">
-<div><p class="cap"><span lang="ko">연구기관</span><span lang="en">Research institutes</span></p><p><span lang="ko">국방과학연구소(ADD) · 재료연구원(KIMS) · 한국자동차연구원(KATECH) · 한국생산기술연구원(KITECH) 외</span><span lang="en">ADD · KIMS · KATECH · KITECH, and others</span></p></div>
-<div><p class="cap"><span lang="ko">산업체</span><span lang="en">Industry</span></p><p><span lang="ko">현대자동차그룹 · LG전자 외</span><span lang="en">Hyundai Motor Group · LG Electronics, and others</span></p></div>
-<div><p class="cap"><span lang="ko">초청 강연</span><span lang="en">Invited talks</span></p><p><span lang="ko">MIT Industrial Fracture Consortium (USA), 재료연구원, 성균관대학교 외</span><span lang="en">MIT Industrial Fracture Consortium (USA), KIMS, SKKU, and others</span></p></div>
-</div>
+<p class="eyebrow"><span lang="ko">응용 분야</span><span lang="en">WHERE IT GOES</span></p>
+<h2><span lang="ko">연구가 닿는 산업</span><span lang="en">Industries we serve</span></h2>
+<div class="apps"><div class="app"><b><span lang="ko">자동차 차체·섀시</span><span lang="en">Car body & chassis</span></b><span><span lang="ko">롤포밍·3D CNC 벤딩, 스태빌라이저, 시트 레일</span><span lang="en">Roll forming, 3D CNC bending, stabilizers, seat rails</span></span></div><div class="app"><b><span lang="ko">e-모빌리티·UAM</span><span lang="en">e-Mobility & UAM</span></b><span><span lang="ko">경량 합금·이종 소재 접합, 초저온 성형</span><span lang="en">Lightweight alloys, multi-material joining, cryogenic forming</span></span></div><div class="app"><b><span lang="ko">가전 부품</span><span lang="en">Home appliances</span></b><span><span lang="ko">샤프 엣지 점진 성형, 표면 품질 향상</span><span lang="en">Sharp-edge incremental forming, surface quality</span></span></div><div class="app"><b><span lang="ko">국방</span><span lang="en">Defense</span></b><span><span lang="ko">고속 충격·파손 거동 해석</span><span lang="en">High-rate impact and failure analysis</span></span></div><div class="app"><b><span lang="ko">원자력(SMR)</span><span lang="en">Nuclear (SMR)</span></b><span><span lang="ko">설계·계측·유지보수 디지털 트윈</span><span lang="en">Digital twins for design, measurement and maintenance</span></span></div><div class="app"><b><span lang="ko">의료</span><span lang="en">Medical</span></b><span><span lang="ko">열 보조 점진 성형 티타늄 두개골 임플란트</span><span lang="en">Heat-assisted incremental forming of titanium cranial implants</span></span></div></div>
 </div></div>
+
+<div class="band soft"><div class="wrap">
+<p class="eyebrow"><span lang="ko">주요 연혁</span><span lang="en">MILESTONES</span></p>
+<h2><span lang="ko">걸어온 길</span><span lang="en">Our path so far</span></h2>
+<div class="mbtn"><button type="button" id="mPrev" aria-label="previous">‹</button><button type="button" id="mNext" aria-label="next">›</button></div><ol class="mtl" id="mtl"><li><time>2017</time><p><span lang="ko">KAIST 기계공학 박사 (이방성 파단 한계)</span><span lang="en">Ph.D., KAIST — anisotropic fracture limits</span></p></li><li><time>2018</time><p><span lang="ko">GM Global R&amp;D Post-Doc. · MIT Industrial Fracture Consortium 초청 강연</span><span lang="en">GM Global R&amp;D Post-Doc. · invited talk, MIT Industrial Fracture Consortium</span></p></li><li><time>2018–25</time><p><span lang="ko">한국생산기술연구원 선임·수석연구원: 유연 성형·접합·공정 지능화</span><span lang="en">KITECH Senior/Principal Researcher: flexible forming, joining, process intelligence</span></p></li><li><time>2021</time><p><span lang="ko">국가과학기술연구회 이사장상 (우수 연구논문)</span><span lang="en">NST Outstanding Researcher Award</span></p></li><li><time>2024</time><p><span lang="ko">IDDRG 2024 미니심포지엄 조직 · TUBEHYDRO 2024 사무총장 · 한국소성가공학회 신진학술상</span><span lang="en">IDDRG 2024 mini-symposium organizer · TUBEHYDRO 2024 General Secretariat · KSTP Emerging Scholar Award</span></p></li><li><time>2025.03</time><p><span lang="ko">울산대학교 STEAM² Lab 개소</span><span lang="en">STEAM² Lab founded at the University of Ulsan</span></p></li><li><time>2026</time><p><span lang="ko">IJAT(SCIE) 편집위원 · ICTP 2026 국제학술·프로그램 위원</span><span lang="en">Editor, IJAT (SCIE) · ICTP 2026 scientific & program committees</span></p></li></ol>
+</div></div>
+
+<div class="band partnersband"><div class="wrap">
+<p class="eyebrow"><span lang="ko">함께하는 기관</span><span lang="en">PARTNERS &amp; COLLABORATORS</span></p>
+<h2><span lang="ko">연구기관 · 산업체 · 학계와 함께</span><span lang="en">With institutes, industry and academia</span></h2></div>
+<div class="marquee" aria-label="partners"><div class="mq"><span>ADD 국방과학연구소</span><span>KIMS 재료연구원</span><span>KATECH 한국자동차연구원</span><span>KITECH 한국생산기술연구원</span><span>Hyundai Motor Group</span><span>LG Electronics</span><span>GM Global R&amp;D</span><span>KAIST</span><span>MIT Industrial Fracture Consortium</span><span>SKKU 성균관대학교</span><span>ADD 국방과학연구소</span><span>KIMS 재료연구원</span><span>KATECH 한국자동차연구원</span><span>KITECH 한국생산기술연구원</span><span>Hyundai Motor Group</span><span>LG Electronics</span><span>GM Global R&amp;D</span><span>KAIST</span><span>MIT Industrial Fracture Consortium</span><span>SKKU 성균관대학교</span></div></div>
+<div class="wrap"><p class="note"><span lang="ko">과제·공동연구·초청 강연 등으로 협력한 주요 기관(일부)</span><span lang="en">Selected organizations we have worked with through projects, joint research and invited talks</span></p></div>
+</div>
 </section>
 
 <!-- MEMBERS -->
 <section class="view" data-view="members">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Members</p><h1>Members</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">구성원</span><span lang="en">Members</span></p><h1><span lang="ko">구성원</span><span lang="en">Members</span></h1></div></div>
 <div class="band" id="professor"><div class="wrap">
-<p class="eyebrow">PROFESSOR</p>
+<p class="eyebrow"><span lang="ko">지도교수</span><span lang="en">PROFESSOR</span></p>
 <div class="prof">
 <img data-img="prof" alt="Prof. Namsu Park">
 <div>
@@ -336,12 +435,12 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 </div></div>
 </div></div>
 <div class="band soft" id="current-members"><div class="wrap">
-<p class="eyebrow">CURRENT MEMBERS</p>
+<p class="eyebrow"><span lang="ko">재학생</span><span lang="en">CURRENT MEMBERS</span></p>
 <h2><span lang="ko">구성원</span><span lang="en">Current Members</span></h2>
 <div class="placeholder"><span lang="ko">대학원생·학부연구생 소개가 곧 업데이트됩니다.<br>연구실 합류에 관심이 있다면 npark@ulsan.ac.kr 로 연락해 주세요.</span><span lang="en">Graduate and undergraduate researchers will be introduced soon.<br>Interested in joining? Contact npark@ulsan.ac.kr.</span></div>
 </div></div>
 <div class="band" id="alumni"><div class="wrap">
-<p class="eyebrow">ALUMNI</p>
+<p class="eyebrow"><span lang="ko">졸업생</span><span lang="en">ALUMNI</span></p>
 <h2><span lang="ko">졸업생</span><span lang="en">Alumni</span></h2>
 <div class="placeholder"><span lang="ko">졸업생 정보가 곧 업데이트됩니다.</span><span lang="en">Alumni information will be added soon.</span></div>
 </div></div>
@@ -349,7 +448,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- RESEARCH -->
 <section class="view" data-view="research">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Research</p><h1>Research</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연구 분야</span><span lang="en">Research</span></p><h1><span lang="ko">연구 분야</span><span lang="en">Research</span></h1></div></div>
 <div class="band"><div class="wrap">
 <h2><span lang="ko">연구 테마</span><span lang="en">Research Themes</span></h2>
 <p class="lead"><span lang="ko">각 테마의 핵심 내용과 주요 키워드, 관련 대표 논문입니다.</span><span lang="en">Scope, keywords and representative papers for each theme.</span></p>
@@ -364,7 +463,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- PUBLICATIONS -->
 <section class="view" data-view="publications">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Publications</p><h1>Publications</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연구 성과</span><span lang="en">Publications</span></p><h1><span lang="ko">연구 성과</span><span lang="en">Publications</span></h1></div></div>
 <div class="band"><div class="wrap">
 <div class="tabs" id="ptabs">
 <button type="button" data-t="intl" aria-pressed="true"><span lang="ko">국제 학술지</span><span lang="en">International Journals</span></button>
@@ -393,7 +492,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- EQUIPMENT -->
 <section class="view" data-view="equipment">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Equipment</p><h1>Equipment</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연구 장비</span><span lang="en">Equipment</span></p><h1><span lang="ko">연구 장비</span><span lang="en">Equipment</span></h1></div></div>
 <div class="band"><div class="wrap">
 <h2><span lang="ko">연구 장비 및 해석 환경</span><span lang="en">Facilities &amp; Simulation Environment</span></h2>
 <div class="placeholder"><span lang="ko">보유 장비와 해석 소프트웨어 목록이 곧 업데이트됩니다.</span><span lang="en">The list of equipment and simulation software will be added soon.</span></div>
@@ -402,7 +501,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- GALLERY -->
 <section class="view" data-view="gallery">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Gallery</p><h1>Gallery</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">갤러리</span><span lang="en">Gallery</span></p><h1><span lang="ko">갤러리</span><span lang="en">Gallery</span></h1></div></div>
 <div class="band"><div class="wrap">
 <h2><span lang="ko">연구 갤러리</span><span lang="en">Research Gallery</span></h2>
 <p class="lead"><span lang="ko">해석 결과와 성형 시제품 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</span><span lang="en">Simulation results and formed prototypes. Click a picture to enlarge.</span></p>
@@ -412,7 +511,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 
 <!-- CONTACT -->
 <section class="view" data-view="contact">
-<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Contact</p><h1>Contact</h1></div></div>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연락처</span><span lang="en">Contact</span></p><h1><span lang="ko">연락처</span><span lang="en">Contact</span></h1></div></div>
 <div class="band"><div class="wrap">
 <h2><span lang="ko">오시는 길</span><span lang="en">Directions</span></h2>
 <p class="lead"><span lang="ko">재료 모델링, 성형 해석, 지능형 제조에 관심 있는 학생과 공동 연구를 원하는 기관·기업은 언제든 연락해 주세요.</span><span lang="en">Students interested in material modeling, forming simulation and intelligent manufacturing, and institutes or companies seeking collaboration, are welcome to get in touch.</span></p>
@@ -482,15 +581,15 @@ const TH=[
  kw:['FE-ANN Surrogate','Springback Compensation','Eddy Current','Uncertainty (DIC)','Digital Twin'],
  p:['FE-ANN surrogate modeling of springback and cross-sectional deformation in tubular stabilizer-bar bending (JKSPE, 2026)','Tool wear prediction in the forming of automotive DP980 steel sheet using statistical sensitivity analysis (Metals, 2021)']}];
 const PHC={frac:['충돌 해석: 측면에서 시작되는 파단','Crash simulation: fracture starting from the side'],spec:['충돌 시험 후 파단 시편','Fractured parts after a crash test'],fan:['점진 성형 시제품','Incrementally formed prototype'],door:['도어 패널 변형률: 해석과 실험 비교','Door panel strain: FEA vs. experiment'],rivet:['다층 SPR 접합 해석 모델','Multi-layer SPR joining model'],fds:['FDS 체결 CEL 해석','FDS driving simulated with CEL'],bolt:['나사 체결부 단면: 실험과 해석','Threaded joint section: test vs. FE']};
-$('themesHome').innerHTML=TH.map((t,n)=>`<article class="theme"><div class="tfig img"><img src="${IMG['t'+(n+1)]}" alt="${t.en}" loading="lazy"></div><span class="tn">Theme #${n+1}</span><h3>${L(t.ko,t.en)}</h3><p>${L(t.sk,t.se)}</p><a class="more" href="#theme-${n+1}">read more</a></article>`).join('');
-$('themesDetail').innerHTML=TH.map((t,n)=>`<article class="tdetail" id="theme-${n+1}"><div><span class="eyebrow">Theme #${n+1}</span><h3 style="font-size:26px">${L(t.ko,t.en)}</h3><p style="margin:0 0 6px;font-weight:700">${L(t.sk,t.se)}</p><p style="margin:0">${L(t.lk,t.le)}</p><div class="kw">${t.kw.map(k=>`<span>${k}</span>`).join('')}</div><p class="rel">${L('대표 논문','Representative papers')}</p><ul>${t.p.map(x=>`<li><i>${x}</i></li>`).join('')}</ul></div><div><figure class="dfig img"><img src="${IMG['t'+(n+1)]}" alt="${t.en}" loading="lazy"><figcaption>${L(...FC[n])}</figcaption></figure>${t.ph.length?`<div class="phs">${t.ph.map(k=>`<figure><img src="${IMG[k]}" alt="${PHC[k][1]}" loading="lazy"><figcaption>${L(...PHC[k])}</figcaption></figure>`).join('')}</div>`:''}</div></article>`).join('');
+$('themesHome').innerHTML=TH.map((t,n)=>`<article class="theme"><div class="tfig img"><img src="${IMG['t'+(n+1)]}" alt="${t.en}" loading="lazy"></div><span class="tn">${L('연구 테마 '+(n+1),'Theme #'+(n+1))}</span><h3>${L(t.ko,t.en)}</h3><p>${L(t.sk,t.se)}</p><a class="more" href="#theme-${n+1}">${L('자세히 보기','read more')}</a></article>`).join('');
+$('themesDetail').innerHTML=TH.map((t,n)=>`<article class="tdetail" id="theme-${n+1}"><div><span class="eyebrow">${L('연구 테마 '+(n+1),'Theme #'+(n+1))}</span><h3 style="font-size:26px">${L(t.ko,t.en)}</h3><p style="margin:0 0 6px;font-weight:700">${L(t.sk,t.se)}</p><p style="margin:0">${L(t.lk,t.le)}</p><div class="kw">${t.kw.map(k=>`<span>${k}</span>`).join('')}</div><p class="rel">${L('대표 논문','Representative papers')}</p><ul>${t.p.map(x=>`<li><i>${x}</i></li>`).join('')}</ul></div><div><figure class="dfig img"><img src="${IMG['t'+(n+1)]}" alt="${t.en}" loading="lazy"><figcaption>${L(...FC[n])}</figcaption></figure>${t.ph.length?`<div class="phs">${t.ph.map(k=>`<figure><img src="${IMG[k]}" alt="${PHC[k][1]}" loading="lazy"><figcaption>${L(...PHC[k])}</figcaption></figure>`).join('')}</div>`:''}</div></article>`).join('');
 $('rsub').innerHTML=TH.map((t,n)=>`<li><a href="#theme-${n+1}">${L(t.ko,t.en)}</a></li>`).join('')+`<li><a href="#projects">${L('연구 과제','Research Projects')}</a></li>`;
 
 const T=[
 {n:1,ko:'스마트 엔지니어링',en:'Smart Engineering Research',img:IMG.rivet,k:'Eddy Current, Mechanical Properties, ANN, CNC Bending, Springback Compensation',o:['지능형 금속 변형 제어 — 생산 공정의 인라인 예측 및 최적화','Intelligent metal deformation control — in-line prediction and optimization of production processes'],a:['머신러닝 기반 공정 변수 제어를 통한 지능형 생산','ML-based control of process parameters for intelligent production']},
 {n:2,ko:'이론 모델링',en:'Theoretical Modeling Research',img:IMG.frac,k:'Anisotropic/Asymmetric Yield, Temperature, Strain Rate, Fracture, FE Analysis, UMAT',o:['소성과 손상의 수학적 기술을 통한 재료 변형 고도화 모델링','Advanced modeling of material deformation — mathematical description of plasticity and damage'],a:['첨단 금속 성형 공정의 시뮬레이션 정확도 향상','Enhanced simulation accuracy for advanced metal forming processes']},
 {n:3,ko:'산업 응용',en:'Industrial Application Research',img:IMG.fan,k:'3D Digital Sheet Metal Printing, 3D-DIC, Defect, Tool Wear, Joining, Optimization',o:['공정 변수 최적화 — 장비 개발 및 결함 예측','Optimization of process parameters — machine development and defect prediction'],a:['결함 없는 품질 관리 / 다품종 맞춤형 대량 생산','Quality control without defects / mass customization']}];
-$('thrusts').innerHTML=T.map(t=>`<article class="thrust"><div class="ph"><img src="${t.img}" alt="${t.en}" loading="lazy"></div><div class="bd"><span class="num">${t.n}</span><h3>${L(t.ko,t.en)}</h3><dl><dt>Keyword</dt><dd>${t.k}</dd><dt>Objective</dt><dd>${L(...t.o)}</dd><dt>Application</dt><dd>${L(...t.a)}</dd></dl></div></article>`).join('');
+$('thrusts').innerHTML=T.map(t=>`<article class="thrust"><div class="ph"><img src="${t.img}" alt="${t.en}" loading="lazy"></div><div class="bd"><span class="num">${t.n}</span><h3>${L(t.ko,t.en)}</h3><dl><dt>${L('키워드','Keyword')}</dt><dd>${t.k}</dd><dt>${L('목표','Objective')}</dt><dd>${L(...t.o)}</dd><dt>${L('적용','Application')}</dt><dd>${L(...t.a)}</dd></dl></div></article>`).join('');
 
 $('exp').innerHTML=tl([
 [L('2025.03 – 현재','2025.03 – Present'),L('울산대학교 조교수','Assistant Professor, University of Ulsan')],
@@ -582,6 +681,30 @@ const closeLb=()=>{lb.classList.remove('on');last&&last.focus()};
 $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;last=b;const g=G[+b.dataset.n];$('lbi').src=g[0];$('lbi').alt=g[2];$('lbc').innerHTML=L(g[1],g[2]);lb.classList.add('on');$('lbx').focus()});
 $('lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+
+
+/* intro: count-up, reveal, animated lines */
+{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cnt=el=>{const t=+el.dataset.count;if(red){el.textContent=t.toLocaleString();return}const t0=performance.now(),d=1600;const st=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const introIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.count){cnt(el)}else el.classList.add('in');introIO.unobserve(el)}),{threshold:.3});
+document.querySelectorAll('[data-count],.flow2').forEach(el=>introIO.observe(el));
+const s=document.getElementById('ilines');let d='';for(let k=0;k<18;k++){const y=40+k*26;d+=`<path d="M0 ${y} C300 ${y-60+k*4} 700 ${y+80-k*5} 1200 ${y-20}" fill="none" stroke="rgba(127,255,212,${.05+.012*k})" stroke-width="1"/>`}
+for(let k=0;k<26;k++){const x=k*48;d+=`<path d="M${x} 0 C${x+40} 160 ${x-30} 340 ${x+20} 500" fill="none" stroke="rgba(127,255,212,.05)" stroke-width="1"/>`}
+s.innerHTML=d+(red?'':'<circle r="3" fill="#ffd27a"><animateMotion dur="9s" repeatCount="indefinite" path="M0 300 C300 240 700 380 1200 280"/></circle><circle r="2.5" fill="#7fffd4"><animateMotion dur="12s" repeatCount="indefinite" path="M0 170 C300 110 700 250 1200 150"/></circle>');}
+
+{const t=document.getElementById('mtl'),go=d=>t.scrollBy({left:d*t.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.getElementById('mPrev').addEventListener('click',()=>go(-1));document.getElementById('mNext').addEventListener('click',()=>go(1));t.tabIndex=0;t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})}
+
+/* home about: rotating words + card deck */
+{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rots=[...document.querySelectorAll('.rot')].map(el=>({el,w:el.dataset.words.split('|'),i:0}));
+const figs=[...document.querySelectorAll('#deck figure')],dots=document.getElementById('deckDots');let cur=0,tm=0;
+dots.innerHTML=figs.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
+const show=k=>{cur=(k+figs.length)%figs.length;figs.forEach((f,i)=>f.dataset.pos=(i-cur+figs.length)%figs.length);[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+[...dots.children].forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dots'))return;show(cur+1);restart()});
+const tick=()=>{show(cur+1);rots.forEach(r=>{r.el.classList.add('out');setTimeout(()=>{r.i=(r.i+1)%r.w.length;r.el.textContent=r.w[r.i];r.el.classList.remove('out')},350)})};
+const restart=()=>{clearInterval(tm);if(!red)tm=setInterval(tick,3200)};
+show(0);restart();}
 
 /* router */
 const alias={professor:'members','current-members':'members',alumni:'members',projects:'research','about-home':'home'};
