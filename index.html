@@ -59,13 +59,13 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 /* hero */
 .hero{position:relative;background:radial-gradient(120% 90% at 70% 40%,#123f2c 0%,#071c13 55%,#040d09 100%);color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:flex-end}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:relative;padding:clamp(32px,6vw,80px) max(5vw,16px) clamp(56px,7vw,96px);max-width:1240px;margin:0 auto;width:100%;pointer-events:none}
+.hero .txt{position:relative;padding:clamp(32px,6vw,80px) max(5vw,16px) clamp(96px,10vw,140px);max-width:1240px;margin:0 auto;width:100%;pointer-events:none}
 .kicker{font-size:15px;opacity:.85;margin:0 0 10px}
 .hero h1{font:800 clamp(40px,7vw,92px)/1 Archivo,sans-serif;font-stretch:118%;margin:0;letter-spacing:-.01em}
 .hero h1 sup{font-size:.5em;vertical-align:.85em}
 .hero .name{max-width:640px;font:700 clamp(20px,2.6vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:14px 0 6px}
 .hero .full{font-size:clamp(15px,1.5vw,18px);opacity:.9;max-width:54ch;margin:0}
-.scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 12px Archivo,sans-serif;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.scroll-cue{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);font:600 12px Archivo,sans-serif;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 .scroll-cue i{width:1px;height:26px;background:linear-gradient(#fff,transparent);animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .legend{position:absolute;right:max(5vw,16px);top:24px;display:flex;align-items:center;gap:8px;font:600 12px Archivo,sans-serif;color:rgba(255,255,255,.8)}
@@ -93,7 +93,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .fl{font:600 12px Archivo,'Noto Sans KR',sans-serif;fill:currentColor}
 .dfig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;color:var(--ink)}.dfig figcaption,.phs figcaption{font-size:12px;color:var(--mute);padding:6px 0}
 .phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.phs figure{margin:0}.phs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eef1ef}
-.hud{position:absolute;right:max(4vw,16px);bottom:28px;width:340px;padding:14px 16px;border:1px solid rgba(160,255,215,.28);border-radius:12px;background:rgba(4,20,13,.45);backdrop-filter:blur(6px);color:rgba(235,255,245,.92);font:600 12px Archivo,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.hud{position:absolute;right:max(4vw,16px);bottom:88px;width:340px;padding:14px 16px;border:1px solid rgba(160,255,215,.28);border-radius:12px;background:rgba(4,20,13,.45);backdrop-filter:blur(6px);color:rgba(235,255,245,.92);font:600 12px Archivo,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
 .hud p{padding-right:92px;margin:0 0 8px;color:#7fffd4;font-size:11px}.hud dl{grid-template-columns:auto 1fr auto 1fr;gap:3px 10px}.hud dt{color:rgba(235,255,245,.6);font-size:11px;font-weight:600}.hud dd{font-size:13px;text-align:right;white-space:nowrap}.hud canvas{position:static;display:block;width:100%;height:150px;margin-top:8px}.hud svg{position:absolute;right:12px;top:6px;width:84px;height:28px}.hud small{font-size:10px;opacity:.6}
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:s;list-style:none;margin:0;padding:0}
 .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;counter-increment:s}
@@ -196,6 +196,24 @@ footer .cr{max-width:1240px;margin:26px auto 0;padding-top:18px;border-top:1px s
 .icount b{display:block;font:800 clamp(30px,4vw,50px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;color:#fff}
 .icount span{font-size:14px;opacity:.7}
 .snote{font-size:12px;color:var(--mute);margin:8px 0 0;text-align:right}.ihero .snote{color:rgba(255,255,255,.6)}
+
+.kpiwrap{position:relative;z-index:2;max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px)}
+.kpi{display:grid;grid-template-columns:3fr 2fr 2fr;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(7,28,19,.12);overflow:hidden}
+.kg{padding:20px 24px 22px;border-right:1px solid var(--line)}.kg:last-child{border-right:0}
+.kg h4{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 13px Archivo,"Noto Sans KR",sans-serif;color:var(--mute);letter-spacing:.01em}
+.kg h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green2)}
+.kg.sch h4::before{background:var(--hot)}
+.kg h4 small{font-weight:500;font-size:12px;color:var(--mute);opacity:.85}
+.kc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.kc b{display:block;font:800 clamp(28px,3.2vw,42px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kc span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.kpi.dk{margin-top:8px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);box-shadow:none;backdrop-filter:blur(6px)}
+.kpi.dk .kg{border-color:rgba(255,255,255,.12)}.kpi.dk h4,.kpi.dk h4 small,.kpi.dk .kc span{color:rgba(235,255,245,.65)}.kpi.dk .kc b{color:#fff}.kpi.dk h4::before{background:#7fffd4}.kpi.dk .sch h4::before{background:#ff8a6b}
+@media(max-width:820px){.kpi{grid-template-columns:minmax(0,1fr)}.kg{border-right:0;border-bottom:1px solid var(--line)}.kg:last-child{border-bottom:0}.kpi.dk .kg{border-bottom-color:rgba(255,255,255,.12)}.kpiwrap{margin-top:-32px}}
+.cite{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font:600 12px Archivo,"Noto Sans KR",sans-serif;color:var(--green2);text-decoration:none;white-space:nowrap;vertical-align:1px}
+.cite::before{content:"❝";font-size:11px;color:var(--hot)}
+.cite:hover{border-color:var(--green2)}
+.fbar .sep{width:1px;height:28px;background:var(--line);margin:0 4px}
 .dark{background:#071c13;color:#e9f0ed}
 .flow2{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
 .flow2::before{content:"";position:absolute;left:4%;right:4%;top:44px;height:2px;background:linear-gradient(90deg,rgba(127,255,212,.15),rgba(127,255,212,.6),rgba(255,122,92,.6));}
@@ -301,15 +319,11 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 </div>
 <a class="scroll-cue" href="#about-home" aria-label="scroll down"><span lang="ko">아래로</span><span lang="en">scroll down</span><i></i></a>
 </div>
-<div class="stats wrap">
-<div><b>26</b><span lang="ko">SCI(E) 논문</span><span lang="en">SCI(E) papers</span></div>
-<div><b>14</b><span lang="ko">SCOPUS 논문</span><span lang="en">SCOPUS papers</span></div>
-<div><b>9</b><span lang="ko">KCI 논문</span><span lang="en">KCI papers</span></div>
-<div><b>60</b><span lang="ko">특허 출원</span><span lang="en">Patent applications</span></div>
-<div><b>33</b><span lang="ko">특허 등록</span><span lang="en">Granted patents</span></div>
-<div><b data-stat="citations">1,068</b><span lang="ko">피인용 · h-index <span data-stat="h_index">17</span></span><span lang="en">Citations · h-index <span data-stat="h_index">17</span></span></div>
-</div>
-<p class="snote wrap" data-stat-note hidden style="padding:0 20px"></p>
+<div class="kpiwrap"><div class="kpi ">
+<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26">26</b><span>SCI(E)</span></div><div><b data-k="14">14</b><span>SCOPUS</span></div><div><b data-k="9">9</b><span>KCI</span></div></div></section>
+<section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
+<section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
+</div></div>
 <div class="band ahome" id="about-home"><div class="wrap asplit">
 <div>
 <p class="eyebrow"><span lang="ko">연구실 소개 · Digital Engineering for Every Industry</span><span lang="en">ABOUT · DIGITAL ENGINEERING FOR EVERY INDUSTRY</span></p>
@@ -356,14 +370,11 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <p class="crumb"><a href="#home"><span lang="ko">홈</span><span lang="en">Home</span></a> / <span lang="ko">연구실 소개</span><span lang="en">Introduction</span></p>
 <h1 class="istate"><span lang="ko">재료의 거동을 <em>수식</em>으로,<br>수식을 <em>공정</em>으로,<br>공정을 <em>제품</em>으로.</span><span lang="en">Material behavior into <em>equations</em>,<br>equations into <em>processes</em>,<br>processes into <em>products</em>.</span></h1>
 <p class="isub"><span lang="ko">STEAM<sup>2</sup> Lab · 지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">STEAM<sup>2</sup> Lab · Smart Theoretical Engineering for Advanced Manufacturing and Modeling</span></p>
-<div class="icount">
-<div><b data-count="26">0</b><span><span lang="ko">SCI(E) 논문</span><span lang="en">SCI(E) papers</span></span></div>
-<div><b data-count="60">0</b><span><span lang="ko">특허 출원</span><span lang="en">patent applications</span></span></div>
-<div><b data-count="33">0</b><span><span lang="ko">특허 등록</span><span lang="en">granted patents</span></span></div>
-<div><b data-count="1068" data-stat="citations">0</b><span><span lang="ko">피인용</span><span lang="en">citations</span></span></div>
-<div><b data-count="17" data-stat="h_index">0</b><span>h-index</span></div>
-</div>
-<p class="snote" data-stat-note hidden></p></div></div>
+<div class="kpi dk">
+<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26">26</b><span>SCI(E)</span></div><div><b data-k="14">14</b><span>SCOPUS</span></div><div><b data-k="9">9</b><span>KCI</span></div></div></section>
+<section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
+<section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
+</div></div></div>
 
 <div class="band"><div class="wrap split">
 <div>
@@ -478,8 +489,12 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <input id="q" type="search" aria-label="Search publications">
 <button type="button" data-f="all" aria-pressed="true"><span lang="ko">전체</span><span lang="en">All</span></button>
 <button type="button" data-f="key" aria-pressed="false"><span lang="ko">대표 논문</span><span lang="en">Selected</span></button>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" data-s="year" aria-pressed="true"><span lang="ko">최신순</span><span lang="en">Newest</span></button>
+<button type="button" data-s="cite" aria-pressed="false"><span lang="ko">인용순</span><span lang="en">Most cited</span></button>
 </div>
 <ul class="pubs" id="pubs"></ul>
+<p class="note" data-cite-note hidden></p>
 <p class="note"><span lang="ko">* 교신저자. 전체 실적(SCOPUS, 학술대회 발표 포함)은 </span><span lang="en">* Corresponding author. For the full record (including SCOPUS and conference presentations), see </span><a href="https://scholar.google.co.kr/citations?user=9wyjxv8AAAAJ&hl=ko">Google Scholar</a><span lang="ko">에서 확인할 수 있습니다.</span><span lang="en">.</span></p>
 </div>
 <div id="patPane" hidden>
@@ -669,10 +684,15 @@ const DOM=[
 [2015,'Prediction of fracture strains for DP980 steel sheets at a wide range of loading paths','Park, N., Huh, H.*','Transactions of Materials Processing, 24(3), 176–180',0]];
 let data=INTL,f='all';const ul=$('pubs'),q=$('q');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const render=()=>{const s=q.value.trim().toLowerCase();const r=data.filter(b=>(f==='all'||b[4])&&(!s||(b[1]+b[2]+b[3]).toLowerCase().includes(s)));
-ul.innerHTML=r.length?r.map(b=>`<li><span class="y">${b[0]}</span><span><span class="t">${esc(b[1])}${b[4]?`<span class="tag">${L('대표','Selected')}</span>`:''}</span><span class="a">${esc(b[2])}</span><br><span class="j">${esc(b[3])}</span></span></li>`).join(''):`<li class="empty">${L('검색 결과가 없습니다.','No matching papers.')}</li>`};
+let SCH=[],sortBy='year';const nrm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const cite=t=>{if(!SCH.length)return null;const a=nrm(t),aw=new Set(a.split(' '));let best=null,bs=0;
+ for(const x of SCH){if(x.n===a||(a.length>40&&x.n.slice(0,40)===a.slice(0,40)))return x;let i=0;aw.forEach(w=>{if(x.w.has(w))i++});const j=i/(aw.size+x.w.size-i);if(j>bs){bs=j;best=x}}return bs>=.75?best:null};
+const render=()=>{const s=q.value.trim().toLowerCase();let r=data.filter(b=>(f==='all'||b[4])&&(!s||(b[1]+b[2]+b[3]).toLowerCase().includes(s))).map(b=>[b,cite(b[1])]);
+ if(sortBy==='cite')r=r.slice().sort((x,y)=>((y[1]&&y[1].c)||0)-((x[1]&&x[1].c)||0)||y[0][0]-x[0][0]);
+ ul.innerHTML=r.length?r.map(([b,c])=>`<li><span class="y">${b[0]}</span><span><span class="t">${esc(b[1])}${b[4]?`<span class="tag">${L('대표','Selected')}</span>`:''}</span><span class="a">${esc(b[2])}</span><br><span class="j">${esc(b[3])}</span>${c&&c.c>0?(c.l?`<a class="cite" href="${esc(c.l)}">${L('인용 '+c.c,'Cited by '+c.c)}</a>`:`<span class="cite">${L('인용 '+c.c,'Cited by '+c.c)}</span>`):''}</span></li>`).join(''):`<li class="empty">${L('검색 결과가 없습니다.','No matching papers.')}</li>`};
 q.addEventListener('input',render);
-document.querySelectorAll('.fbar button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.fbar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.querySelectorAll('.fbar [data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.fbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.querySelectorAll('.fbar [data-s]').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.s;document.querySelectorAll('.fbar [data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;$('patPane').hidden=t!=='pat';$('pubPane').hidden=t==='pat';if(t!=='pat'){data=t==='dom'?DOM:INTL;render()}}));
 render();
 
@@ -688,9 +708,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contai
 
 /* intro: count-up, reveal, animated lines */
 {const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cnt=el=>{el.dataset.done=1;const t=+el.dataset.count;if(red){el.textContent=t.toLocaleString();return}const t0=performance.now(),d=1600;const st=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-const introIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.count){cnt(el)}else el.classList.add('in');introIO.unobserve(el)}),{threshold:.3});
-document.querySelectorAll('[data-count],.flow2').forEach(el=>introIO.observe(el));
+const cnt=el=>{el.dataset.done=1;const t=+el.dataset.k;if(red){el.textContent=t.toLocaleString();return}const t0=performance.now(),d=1600;const st=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const introIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.k){cnt(el)}else el.classList.add('in');introIO.unobserve(el)}),{threshold:.3});
+document.querySelectorAll('.kpi.dk [data-k],.flow2').forEach(el=>introIO.observe(el));
 const s=document.getElementById('ilines');let d='';for(let k=0;k<18;k++){const y=40+k*26;d+=`<path d="M0 ${y} C300 ${y-60+k*4} 700 ${y+80-k*5} 1200 ${y-20}" fill="none" stroke="rgba(127,255,212,${.05+.012*k})" stroke-width="1"/>`}
 for(let k=0;k<26;k++){const x=k*48;d+=`<path d="M${x} 0 C${x+40} 160 ${x-30} 340 ${x+20} 500" fill="none" stroke="rgba(127,255,212,.05)" stroke-width="1"/>`}
 s.innerHTML=d+(red?'':'<circle r="3" fill="#ffd27a"><animateMotion dur="9s" repeatCount="indefinite" path="M0 300 C300 240 700 380 1200 280"/></circle><circle r="2.5" fill="#7fffd4"><animateMotion dur="12s" repeatCount="indefinite" path="M0 170 C300 110 700 250 1200 150"/></circle>');}
@@ -715,8 +735,10 @@ show(0);restart();}
 const urls=(m?[`https://raw.githubusercontent.com/${m[1]}/${host}/main/stats.json`]:[]).concat(['stats.json']);
 const apply=s=>{const fmt=n=>Number(n).toLocaleString('en-US');
  document.querySelectorAll('[data-stat]').forEach(el=>{const v=+s[el.dataset.stat];if(!Number.isFinite(v)||v<=0)return;
-  if(el.dataset.count!==undefined){el.dataset.count=v;if(el.dataset.done)el.textContent=fmt(v)}else el.textContent=fmt(v)});
- if(s.updated){const d=String(s.updated).replace(/-/g,'.');document.querySelectorAll('[data-stat-note]').forEach(p=>{p.innerHTML=`<span lang="ko">피인용·h-index: Google Scholar 기준, ${d} 갱신</span><span lang="en">Citations · h-index: Google Scholar, updated ${d}</span>`;p.hidden=false})}};
+  el.dataset.k=v;if(!el.closest('.kpi.dk')||el.dataset.done)el.textContent=fmt(v)});
+ if(s.updated){const d=String(s.updated).replace(/-/g,'.');document.querySelectorAll('[data-stat-date]').forEach(p=>{p.innerHTML=`<span lang="ko">· ${d} 갱신</span><span lang="en">· updated ${d}</span>`});
+  document.querySelectorAll('[data-cite-note]').forEach(p=>{p.innerHTML=`<span lang="ko">인용 수: Google Scholar 기준, ${d} 갱신 (Scholar에 등록된 논문만 표시)</span><span lang="en">Citation counts: Google Scholar, updated ${d} (shown for papers listed on Scholar)</span>`;p.hidden=false})}
+ if(Array.isArray(s.articles)){SCH=s.articles.filter(x=>x&&x.title).map(x=>{const n=nrm(x.title);const l=String(x.link||'');return{n,w:new Set(n.split(' ')),c:+x.cited_by||0,l:/^https:\/\/scholar\.google\./.test(l)?l:''}});render()}};
 const tryNext=i=>{if(i>=urls.length)return;fetch(urls[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(apply).catch(()=>tryNext(i+1))};
 tryNext(0);}
 
