@@ -195,6 +195,7 @@ footer .cr{max-width:1240px;margin:26px auto 0;padding-top:18px;border-top:1px s
 .icount div{padding:18px 16px 0;border-right:1px solid rgba(255,255,255,.12)}.icount div:last-child{border-right:0}
 .icount b{display:block;font:800 clamp(30px,4vw,50px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;color:#fff}
 .icount span{font-size:14px;opacity:.7}
+.snote{font-size:12px;color:var(--mute);margin:8px 0 0;text-align:right}.ihero .snote{color:rgba(255,255,255,.6)}
 .dark{background:#071c13;color:#e9f0ed}
 .flow2{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
 .flow2::before{content:"";position:absolute;left:4%;right:4%;top:44px;height:2px;background:linear-gradient(90deg,rgba(127,255,212,.15),rgba(127,255,212,.6),rgba(255,122,92,.6));}
@@ -306,8 +307,9 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <div><b>9</b><span lang="ko">KCI 논문</span><span lang="en">KCI papers</span></div>
 <div><b>60</b><span lang="ko">특허 출원</span><span lang="en">Patent applications</span></div>
 <div><b>33</b><span lang="ko">특허 등록</span><span lang="en">Granted patents</span></div>
-<div><b>1,068</b><span lang="ko">피인용 · h-index 17</span><span lang="en">Citations · h-index 17</span></div>
+<div><b data-stat="citations">1,068</b><span lang="ko">피인용 · h-index <span data-stat="h_index">17</span></span><span lang="en">Citations · h-index <span data-stat="h_index">17</span></span></div>
 </div>
+<p class="snote wrap" data-stat-note hidden style="padding:0 20px"></p>
 <div class="band ahome" id="about-home"><div class="wrap asplit">
 <div>
 <p class="eyebrow"><span lang="ko">연구실 소개 · Digital Engineering for Every Industry</span><span lang="en">ABOUT · DIGITAL ENGINEERING FOR EVERY INDUSTRY</span></p>
@@ -358,9 +360,10 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <div><b data-count="26">0</b><span><span lang="ko">SCI(E) 논문</span><span lang="en">SCI(E) papers</span></span></div>
 <div><b data-count="60">0</b><span><span lang="ko">특허 출원</span><span lang="en">patent applications</span></span></div>
 <div><b data-count="33">0</b><span><span lang="ko">특허 등록</span><span lang="en">granted patents</span></span></div>
-<div><b data-count="1068">0</b><span><span lang="ko">피인용</span><span lang="en">citations</span></span></div>
-<div><b data-count="17">0</b><span>h-index</span></div>
-</div></div></div>
+<div><b data-count="1068" data-stat="citations">0</b><span><span lang="ko">피인용</span><span lang="en">citations</span></span></div>
+<div><b data-count="17" data-stat="h_index">0</b><span>h-index</span></div>
+</div>
+<p class="snote" data-stat-note hidden></p></div></div>
 
 <div class="band"><div class="wrap split">
 <div>
@@ -685,7 +688,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contai
 
 /* intro: count-up, reveal, animated lines */
 {const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cnt=el=>{const t=+el.dataset.count;if(red){el.textContent=t.toLocaleString();return}const t0=performance.now(),d=1600;const st=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const cnt=el=>{el.dataset.done=1;const t=+el.dataset.count;if(red){el.textContent=t.toLocaleString();return}const t0=performance.now(),d=1600;const st=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 const introIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.count){cnt(el)}else el.classList.add('in');introIO.unobserve(el)}),{threshold:.3});
 document.querySelectorAll('[data-count],.flow2').forEach(el=>introIO.observe(el));
 const s=document.getElementById('ilines');let d='';for(let k=0;k<18;k++){const y=40+k*26;d+=`<path d="M0 ${y} C300 ${y-60+k*4} 700 ${y+80-k*5} 1200 ${y-20}" fill="none" stroke="rgba(127,255,212,${.05+.012*k})" stroke-width="1"/>`}
@@ -705,6 +708,17 @@ document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest
 const tick=()=>{show(cur+1);rots.forEach(r=>{r.el.classList.add('out');setTimeout(()=>{r.i=(r.i+1)%r.w.length;r.el.textContent=r.w[r.i];r.el.classList.remove('out')},350)})};
 const restart=()=>{clearInterval(tm);if(!red)tm=setInterval(tick,3200)};
 show(0);restart();}
+
+
+/* Google Scholar stats (citations, h-index) from stats.json, refreshed weekly by GitHub Actions */
+{const host=location.hostname,m=host.match(/^([^.]+)\.github\.io$/);
+const urls=(m?[`https://raw.githubusercontent.com/${m[1]}/${host}/main/stats.json`]:[]).concat(['stats.json']);
+const apply=s=>{const fmt=n=>Number(n).toLocaleString('en-US');
+ document.querySelectorAll('[data-stat]').forEach(el=>{const v=+s[el.dataset.stat];if(!Number.isFinite(v)||v<=0)return;
+  if(el.dataset.count!==undefined){el.dataset.count=v;if(el.dataset.done)el.textContent=fmt(v)}else el.textContent=fmt(v)});
+ if(s.updated){const d=String(s.updated).replace(/-/g,'.');document.querySelectorAll('[data-stat-note]').forEach(p=>{p.innerHTML=`<span lang="ko">피인용·h-index: Google Scholar 기준, ${d} 갱신</span><span lang="en">Citations · h-index: Google Scholar, updated ${d}</span>`;p.hidden=false})}};
+const tryNext=i=>{if(i>=urls.length)return;fetch(urls[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(apply).catch(()=>tryNext(i+1))};
+tryNext(0);}
 
 /* router */
 const alias={professor:'members','current-members':'members',alumni:'members',projects:'research','about-home':'home'};
