@@ -3,5 +3,367 @@
   "h_index": 17,
   "i10_index": 21,
   "updated": "2026-12-03",
-  "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi"
+  "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
+  "articles": [
+    {
+      "title": "Fracture-based forming limit criteria for anisotropic materials in sheet metal forming",
+      "year": "2017",
+      "cited_by": 218,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13155593169293621534"
+    },
+    {
+      "title": "A criterion for general description of anisotropic hardening considering strength differential effect with non-associated flow rule",
+      "year": "2019",
+      "cited_by": 138,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3111205267197056380"
+    },
+    {
+      "title": "Anisotropic fracture forming limit diagram considering non-directionality of the equi-biaxial fracture strain",
+      "year": "2018",
+      "cited_by": 116,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11899592200315053113"
+    },
+    {
+      "title": "A new approach for fracture prediction considering general anisotropy of metal sheets",
+      "year": "2020",
+      "cited_by": 89,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4972392385830278873"
+    },
+    {
+      "title": "A generalized, computationally versatile plasticity model framework-Part I: Theory and verification focusing on tension‒compression asymmetry",
+      "year": "2023",
+      "cited_by": 59,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=666911585976415529"
+    },
+    {
+      "title": "A generalized, computationally versatile plasticity model framework-Part II: Theory and verification focusing on shear anisotropy",
+      "year": "2024",
+      "cited_by": 41,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4859426247860300775"
+    },
+    {
+      "title": "Effect of evolutionary anisotropic hardening on the prediction of deformation and forming load in incremental sheet forming simulation",
+      "year": "2023",
+      "cited_by": 38,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4770468995160173294"
+    },
+    {
+      "title": "Process design of combined deep drawing and electromagnetic sharp edge forming of DP980 steel sheet",
+      "year": "2017",
+      "cited_by": 32,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9927999533610995046"
+    },
+    {
+      "title": "Anisotropy effect on the fracture model of DP980 sheets considering the loading path",
+      "year": "2015",
+      "cited_by": 31,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17524285499324700297"
+    },
+    {
+      "title": "Fracture envelopes on the 3D-DIC and hybrid inverse methods considering loading history",
+      "year": "2020",
+      "cited_by": 30,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14366394147614943625"
+    },
+    {
+      "title": "Comparative investigation of ductile fracture with 316L austenitic stainless steel in small punch tests: Experiments and simulations",
+      "year": "2018",
+      "cited_by": 30,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3005606826448732321"
+    },
+    {
+      "title": "Evaluation of deformation for titanium alloy sheet in single point incremental forming based on asymmetric yield function",
+      "year": "2022",
+      "cited_by": 25,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1287324547119212096"
+    },
+    {
+      "title": "Tool wear prediction in the forming of automotive DP980 steel sheet using statistical sensitivity analysis and accelerated U-bending based wear test",
+      "year": "2021",
+      "cited_by": 25,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17911646276558413009"
+    },
+    {
+      "title": "Ductile fracture predictions in small punch testing of cold-rolled aluminium alloy",
+      "year": "2019",
+      "cited_by": 21,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14080396131110498675"
+    },
+    {
+      "title": "Self-piercing rivet joining of multi-material including CFRP: Experiments and FE modeling",
+      "year": "2023",
+      "cited_by": 20,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2741184789447532759"
+    },
+    {
+      "title": "Incremental Tube Forming Process with a Novel Free Rotating Bearing Tool Tip: Experiment and FE Modeling with Anisotropic Plasticity Model",
+      "year": "2022",
+      "cited_by": 20,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=141525025485377901"
+    },
+    {
+      "title": "Recent Developments and Trends in Flexible Forming Technology",
+      "year": "2022",
+      "cited_by": 18,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15365450074871153851"
+    },
+    {
+      "title": "Effect of natural aging time on anisotropic plasticity and fracture limit of Al7075 alloy",
+      "year": "2022",
+      "cited_by": 16,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6064409285523547489"
+    },
+    {
+      "title": "Material properties of the nugget zone in resistance spot-welded DP980 steel joint at various strain rates",
+      "year": "2018",
+      "cited_by": 16,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17826999072360151511"
+    },
+    {
+      "title": "Numerical and Experimental Investigation on the Surface Defect Generation during the Hot Extrusion of Al6063 Alloy",
+      "year": "2021",
+      "cited_by": 11,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4906663157794131596"
+    },
+    {
+      "title": "A closed-form expression of a ductile Fracture Limit Surface (FLS) for general plane stress deformation paths",
+      "year": "2024",
+      "cited_by": 10,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13549051091782924486"
+    },
+    {
+      "title": "Springback Reduction of Ultra-High-Strength Martensitic Steel Sheet by Electrically Single-Pulsed Current",
+      "year": "2022",
+      "cited_by": 8,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6869907314261687683"
+    },
+    {
+      "title": "Modeling of a ductile fracture criterion for sheet metal considering anisotropy",
+      "year": "2016",
+      "cited_by": 8,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5357240770973671729"
+    },
+    {
+      "title": "Practical fracture limit function considering data flexibility under plane-stress conditions in Lagrangian formulation",
+      "year": "2024",
+      "cited_by": 7,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15276291074083922364"
+    },
+    {
+      "title": "Evaluation of the effect of ram speed for extrusion of Al6063 based on ALE-based finite element analysis of L-shaped sample",
+      "year": "2020",
+      "cited_by": 7,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2743185818901235331"
+    },
+    {
+      "title": "Quantitative evaluation of experimental wear behaviour for CrN-coated tool steels in sheet metal forming process of TRIP 1180",
+      "year": "2020",
+      "cited_by": 6,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15032534235862769907"
+    },
+    {
+      "title": "Prediction of fracture initiation in square cup drawing of DP980 using an anisotropic ductile fracture criterion",
+      "year": "2017",
+      "cited_by": 6,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13067515316082768506"
+    },
+    {
+      "title": "Influence of the flow stress of the rivet on the numerical prediction of the Self-Piercing Rivet (SPR) Joining",
+      "year": "2020",
+      "cited_by": 5,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14386739290219147578"
+    },
+    {
+      "title": "Prediction of fracture strains for DP980 steel sheets using a modified Lou–Huh ductile fracture criterion",
+      "year": "2015",
+      "cited_by": 5,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10548501382603263011"
+    },
+    {
+      "title": "Stretch-bending crack simulation for advanced high-strength thick steel sheets considering the contact pressure effect",
+      "year": "2020",
+      "cited_by": 3,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7483835338694239188"
+    },
+    {
+      "title": "Parametric Study of Steel-Al Alloy SPR Joint Process via Finite Element Analysis",
+      "year": "2020",
+      "cited_by": 2,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7474784123876718692"
+    },
+    {
+      "title": "Analysis of the Numerical Simulation Accuracy in the CFRP-Al Alloy SPR Joint Process According to the CFRP Modeling Method",
+      "year": "2020",
+      "cited_by": 2,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17569751892393068521"
+    },
+    {
+      "title": "Anisotropic fracture limit for the failure prediction of advanced high-strength steel sheets",
+      "year": "2017",
+      "cited_by": 2,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9222357466902648499"
+    },
+    {
+      "title": "Rapid multi-material joining via flow drill screw process: Experiment and FE analysis using the coupled Eulerian‒Lagrangian method",
+      "year": "2024",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13067829618699350910"
+    },
+    {
+      "title": "Evaluation of Sliding Wear Behaviour for STD11 Coated with TiCN Using the Pin-on-Disk Test",
+      "year": "2020",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2780526696872943821"
+    },
+    {
+      "title": "A new approach for advanced plasticity and fracture modelling",
+      "year": "2019",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=956675662980779781"
+    },
+    {
+      "title": "Prediction of Deformation Behavior of PBX Simulant in a Warhead During High Speed Crash",
+      "year": "2014",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13195857236275203577"
+    },
+    {
+      "title": "Anisotropy effect on the stress-based fracture forming limit diagram using a modified Lou-Huh ductile fracture criterion",
+      "year": "2013",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=805014432959763357"
+    },
+    {
+      "title": "Anisotropy Effect on the Fracture Model of DP980 Sheets Considering the Change of Loading",
+      "year": "2013",
+      "cited_by": 1,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17891586658909989125"
+    },
+    {
+      "title": "Effect of Tool Contact Geometry in a Hybrid Press-ISF Process for Sharp-edge Sheet-metal Components",
+      "year": "2026",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:blknAaTinKkC"
+    },
+    {
+      "title": "FE-ANN Surrogate Modeling of Springback and Cross-sectional Deformation in Tubular Stabilizer-bar Bending",
+      "year": "2026",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:JV2RwH3_ST0C"
+    },
+    {
+      "title": "Accuracy–Cost Assessment of FE Strategies for Springback Prediction in 30-Stage Roll Forming of DP980 Seat Rails",
+      "year": "2026",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:M3NEmzRMIkIC"
+    },
+    {
+      "title": "Plastic deformation of ultra-thin commercial-pure titanium sheets under equi-biaxial tension loading",
+      "year": "2025",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:k_IJM867U9cC"
+    },
+    {
+      "title": "Correction: Rapid multi-material joining via flow drill screw process: experiment and FE analysis using the coupled Eulerian‒Lagrangian method",
+      "year": "2024",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:maZDTaKrznsC"
+    },
+    {
+      "title": "Surface Quality of Products according to the Material and Coating Condition of the Forming Tool in Incremental Sheet Forming",
+      "year": "2023",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:j3f4tGmQtD8C"
+    },
+    {
+      "title": "Deformation Characteristics of an Automotive Outer Door Panel by Vacuum-assisted Incremental Sheet Forming Using Multi-tool Paths",
+      "year": "2023",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:e5wmG9Sq2KIC"
+    },
+    {
+      "title": "Deformation Prediction of Titanium Alloy in Incremental Sheet Forming with Anisotropic and Asymmetric Yield Function",
+      "year": "2023",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:TQgYirikUcIC"
+    },
+    {
+      "title": "Study of Element Effect on Incremental Tube Forming FE Simulation",
+      "year": "2022",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:HDshCWvjkbEC"
+    },
+    {
+      "title": "Design Guideline of the Bolt Hole Based on the Parametric Formability Analysis",
+      "year": "2022",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:qUcmZB5y_30C"
+    },
+    {
+      "title": "Modeling of the Anisotropic Evolution of Yield Surface Based on Non-associated Flow Rule",
+      "year": "2022",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:IWHjjKOFINEC"
+    },
+    {
+      "title": "Prediction of Hardening Behavior for Sheet Metals Based on Artificial Neural Network",
+      "year": "2022",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:mB3voiENLucC"
+    },
+    {
+      "title": "Springback Reduction of Ultra-High-Strength Martensitic Steel Sheet by Electrically Single-Pulsed Current. Materials 2022, 15, 2373",
+      "year": "2022",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:hFOr9nPyWt4C"
+    },
+    {
+      "title": "Enhancement of Edge Crack Predictability for Automotive High-Strength Thick Steel Sheets Considering the Pressure Effect",
+      "year": "2020",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:YOwf2qJgpHMC"
+    },
+    {
+      "title": "Tensile Properties of Auto-body Plastic with Various Strain Rates for FEM by Using The DIC Method and The Force Equilibrium Grid Method",
+      "year": "2016",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:5nxA0vEk-isC"
+    },
+    {
+      "title": "A method for evaluation of tensile properties of a nugget zone in a spot-welded joint considering the strain rate",
+      "year": "2016",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:LkGwnXOMwfcC"
+    },
+    {
+      "title": "Prediction of the onset of fracture of DP980 steel 1.2 t under typical loading conditions based on associated and non-associated flow rules",
+      "year": "2016",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:W7OEmFMy1HYC"
+    },
+    {
+      "title": "Prediction of Fracture Strains for DP980 Steel Sheets for a Wide Range of Loading Paths",
+      "year": "2015",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:bEWYMUwI8FkC"
+    },
+    {
+      "title": "DIC 기법과 하중평형 격자법을 고려한 자동차용 플라스틱 재료의 인장 물성 평가",
+      "year": "2015",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:qjMakFHDy7sC"
+    },
+    {
+      "title": "고속 충돌 시 탄두 내 복합화약 시뮬런트의 변형 거동 예측",
+      "year": "2014",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:_FxGoFyzp5QC"
+    },
+    {
+      "title": "Optimization of Combined Deep Drawing and Electromagnetic Corner Fill Process of DP980 steel sheet",
+      "year": "2014",
+      "cited_by": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:Tyk-4Ss8FVUC"
+    }
+  ]
 }
