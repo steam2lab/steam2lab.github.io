@@ -213,6 +213,7 @@ footer .cr{max-width:1240px;margin:26px auto 0;padding-top:18px;border-top:1px s
 .kpi.dk .kg,.kpi.dk .kc>div+div{border-color:rgba(255,255,255,.12)}.kpi.dk h4,.kpi.dk h4 small,.kpi.dk .kc span{color:rgba(235,255,245,.65)}.kpi.dk .kc b{color:#fff}.kpi.dk h4::before{background:#7fffd4}.kpi.dk .sch h4::before{background:#ff8a6b}
 @media(min-width:821px) and (max-width:1080px){.kpi{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.kg:nth-child(2){border-right:0}.kg.sch{grid-column:1/-1;border-top:1px solid var(--line)}.kpi.dk .kg.sch{border-top-color:rgba(255,255,255,.12)}.kg.sch .kc{max-width:60%}}
 @media(max-width:820px){.kpi{grid-template-columns:minmax(0,1fr)}.kg{border-right:0;border-bottom:1px solid var(--line)}.kg:last-child{border-bottom:0}.kpi.dk .kg{border-bottom-color:rgba(255,255,255,.12)}.kpiwrap{margin-top:-32px}}
+.newb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--hot);color:#fff;font:800 11px Archivo,sans-serif;letter-spacing:.04em;vertical-align:2px}
 .cite{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font:600 12px Archivo,"Noto Sans KR",sans-serif;color:var(--green2);text-decoration:none;white-space:nowrap;vertical-align:1px}
 .cite::before{content:"❝";font-size:11px;color:var(--hot)}
 .cite:hover{border-color:var(--green2)}
@@ -323,7 +324,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <a class="scroll-cue" href="#about-home" aria-label="scroll down"><span lang="ko">아래로</span><span lang="en">scroll down</span><i></i></a>
 </div>
 <div class="kpiwrap"><div class="kpi ">
-<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26">26</b><span>SCI(E)</span></div><div><b data-k="14">14</b><span>SCOPUS</span></div><div><b data-k="9">9</b><span>KCI</span></div></div></section>
+<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26" data-stat="c_SCIE">26</b><span>SCI(E)</span></div><div><b data-k="14" data-stat="c_SCOPUS">14</b><span>SCOPUS</span></div><div><b data-k="9" data-stat="c_KCI">9</b><span>KCI</span></div></div></section>
 <section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
 <section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
 </div></div>
@@ -374,7 +375,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 <h1 class="istate"><span lang="ko">재료의 거동을 <em>수식</em>으로,<br>수식을 <em>공정</em>으로,<br>공정을 <em>제품</em>으로.</span><span lang="en">Material behavior into <em>equations</em>,<br>equations into <em>processes</em>,<br>processes into <em>products</em>.</span></h1>
 <p class="isub"><span lang="ko">STEAM<sup>2</sup> Lab · 지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">STEAM<sup>2</sup> Lab · Smart Theoretical Engineering for Advanced Manufacturing and Modeling</span></p>
 <div class="kpi dk">
-<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26">26</b><span>SCI(E)</span></div><div><b data-k="14">14</b><span>SCOPUS</span></div><div><b data-k="9">9</b><span>KCI</span></div></div></section>
+<section class="kg"><h4><span lang="ko">논문</span><span lang="en">Publications</span></h4><div class="kc"><div><b data-k="26" data-stat="c_SCIE">26</b><span>SCI(E)</span></div><div><b data-k="14" data-stat="c_SCOPUS">14</b><span>SCOPUS</span></div><div><b data-k="9" data-stat="c_KCI">9</b><span>KCI</span></div></div></section>
 <section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
 <section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
 </div></div></div>
@@ -498,6 +499,7 @@ html[lang=en] .stack td::before{content:attr(data-en)}}
 </div>
 <ul class="pubs" id="pubs"></ul>
 <p class="note" data-cite-note hidden></p>
+<p class="note"><span class="newb" style="margin:0 6px 0 0">NEW</span><span lang="ko">Google Scholar에서 새로 발견되어 자동으로 추가된 논문입니다(90일간 표시). 저자 목록은 Scholar 표기를 따릅니다.</span><span lang="en">Added automatically from Google Scholar (badge shown for 90 days). Author lists follow Scholar.</span></p>
 <p class="note"><span lang="ko">* 교신저자. 전체 실적(SCOPUS, 학술대회 발표 포함)은 </span><span lang="en">* Corresponding author. For the full record (including SCOPUS and conference presentations), see </span><a href="https://scholar.google.co.kr/citations?user=9wyjxv8AAAAJ&hl=ko">Google Scholar</a><span lang="ko">에서 확인할 수 있습니다.</span><span lang="en">.</span></p>
 </div>
 <div id="patPane" hidden>
@@ -647,7 +649,7 @@ const P=[
 [['샤프 엣지 점진 성형 공정 설계 및 표면 품질 향상 기술 개발','Process design for sharp-edge incremental forming and surface quality improvement'],['LG전자','LG Electronics'],'2023.11 – 2024.03']];
 $('proj').innerHTML=P.map(p=>`<tr><td data-ko="과제명" data-en="Project">${L(...p[0])}</td><td data-ko="지원 기관" data-en="Sponsor">${L(...p[1])}</td><td class="d" data-ko="기간" data-en="Period">${p[2]}</td></tr>`).join('');
 
-const INTL=[
+let INTL=[
 [2027,'Cryogenic deformation of precipitation-hardening 6xxx and 7xxx aluminum alloys: strengthening mechanisms, ductility limits, and processing strategies','Zhao, Y., Moon, J.-H., Geng, M., Hong, S.-T., Park, N.*, Lee, J.*','Int. J. Precision Engineering and Manufacturing – Green Technology (in press)',0],
 [2026,'Accuracy–cost assessment of FE strategies for springback prediction in 30-stage roll forming of DP980 seat rails','Jung, G., Hou, Y., Jung, S.H., Choi, H., Lee, J.S., Park, N.*','Int. J. Advanced Manufacturing Technology (in press)',0],
 [2024,'A generalized, computationally versatile plasticity model framework – Part II: Theory and verification focusing on shear anisotropy','Hou, Y.*, Min, J., Ha, J., Park, N.*, Lee, M.G.','International Journal of Plasticity, 183, 104158',1],
@@ -674,7 +676,7 @@ const INTL=[
 [2017,'Fracture-based forming limit criteria for anisotropic materials in sheet metal forming','Park, N., Huh, H.*, Lou, Y., Lim, S.J., Kang, Y.S., Seo, M.H.','International Journal of Plasticity, 96, 1–35',1],
 [2017,'Process design of combined deep drawing and electromagnetic sharp edge forming of DP980 steel sheet','Choi, M.K., Huh, H.*, Park, N.','Journal of Materials Processing Technology, 244, 331–343',0],
 [2015,'Anisotropy effect on the fracture model of DP980 sheets considering the loading path','Park, N., Huh, H.*, Nam, J.B., Jung, C.G.','International Journal of Automotive Technology, 16(1), 73–81',0]];
-const DOM=[
+let DOM=[
 [2027,'Dissimilar-mesh mapping of roll-forming history fields for sequential 3D CNC bending analysis','Park, N.*','Journal of the Korean Society for Precision Engineering (in press)',0],
 [2026,'Effect of tool contact geometry in a hybrid press-ISF process for sharp-edge sheet metal components','Park, N.*','Journal of the Korean Society for Precision Engineering, 43(12), 1–9',0],
 [2026,'FE-ANN surrogate modeling of springback and cross-sectional deformation in tubular stabilizer-bar bending','Park, N.*','Journal of the Korean Society for Precision Engineering, 43(11), 1241–1250',1],
@@ -685,18 +687,22 @@ const DOM=[
 [2020,'Influence of the flow stress of the rivet on the numerical prediction of the self-piercing rivet (SPR) joining','Kim, S.H., Bae, G., Song, J.H., Park, K.Y., Park, N.*','Transactions of Materials Processing, 29(5), 257–264',0],
 [2016,'Modeling of a ductile fracture criterion for sheet metal considering anisotropy','Park, N., Huh, H.*','Transactions of Materials Processing, 25(2), 91–95',0],
 [2015,'Prediction of fracture strains for DP980 steel sheets at a wide range of loading paths','Park, N., Huh, H.*','Transactions of Materials Processing, 24(3), 176–180',0]];
-let data=INTL,f='all';const ul=$('pubs'),q=$('q');
+let tab='intl',f='all';const ul=$('pubs'),q=$('q');
+let CUR={intl:INTL.slice(),dom:DOM.slice()},NEWP=[];
+const NEWDAYS=90,isNew=d=>{if(!d)return false;const t=Date.parse(d);return Number.isFinite(t)&&(Date.now()-t)<NEWDAYS*864e5};
+const rebuild=()=>{const add=g=>NEWP.filter(p=>p.group===g&&p.title).map(p=>[+p.year||+String(p.first_seen).slice(0,4)||0,String(p.title),String(p.authors||''),String(p.publication||p.journal||''),0,p.first_seen]);
+ INTL=CUR.intl.concat(add('intl')).sort((a,b)=>b[0]-a[0]);DOM=CUR.dom.concat(add('dom')).sort((a,b)=>b[0]-a[0])};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let SCH=[],sortBy='year';const nrm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const cite=t=>{if(!SCH.length)return null;const a=nrm(t),aw=new Set(a.split(' '));let best=null,bs=0;
  for(const x of SCH){if(x.n===a||(a.length>40&&x.n.slice(0,40)===a.slice(0,40)))return x;let i=0;aw.forEach(w=>{if(x.w.has(w))i++});const j=i/(aw.size+x.w.size-i);if(j>bs){bs=j;best=x}}return bs>=.75?best:null};
-const render=()=>{const s=q.value.trim().toLowerCase();let r=data.filter(b=>(f==='all'||b[4])&&(!s||(b[1]+b[2]+b[3]).toLowerCase().includes(s))).map(b=>[b,cite(b[1])]);
+const render=()=>{const data=tab==='dom'?DOM:INTL;const s=q.value.trim().toLowerCase();let r=data.filter(b=>(f==='all'||b[4])&&(!s||(b[1]+b[2]+b[3]).toLowerCase().includes(s))).map(b=>[b,cite(b[1])]);
  if(sortBy==='cite')r=r.slice().sort((x,y)=>((y[1]&&y[1].c)||0)-((x[1]&&x[1].c)||0)||y[0][0]-x[0][0]);
- ul.innerHTML=r.length?r.map(([b,c])=>`<li><span class="y">${b[0]}</span><span><span class="t">${esc(b[1])}${b[4]?`<span class="tag">${L('대표','Selected')}</span>`:''}</span><span class="a">${esc(b[2])}</span><br><span class="j">${esc(b[3])}</span>${c&&c.c>0?(c.l?`<a class="cite" href="${esc(c.l)}">${L('인용 '+c.c,'Cited by '+c.c)}</a>`:`<span class="cite">${L('인용 '+c.c,'Cited by '+c.c)}</span>`):''}</span></li>`).join(''):`<li class="empty">${L('검색 결과가 없습니다.','No matching papers.')}</li>`};
+ ul.innerHTML=r.length?r.map(([b,c])=>`<li><span class="y">${b[0]}</span><span><span class="t">${esc(b[1])}${b[4]?`<span class="tag">${L('대표','Selected')}</span>`:''}${isNew(b[5])?`<span class="newb">NEW</span>`:''}</span><span class="a">${esc(b[2])}</span><br><span class="j">${esc(b[3])}</span>${c&&c.c>0?(c.l?`<a class="cite" href="${esc(c.l)}">${L('인용 '+c.c,'Cited by '+c.c)}</a>`:`<span class="cite">${L('인용 '+c.c,'Cited by '+c.c)}</span>`):''}</span></li>`).join(''):`<li class="empty">${L('검색 결과가 없습니다.','No matching papers.')}</li>`};
 q.addEventListener('input',render);
 document.querySelectorAll('.fbar [data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.fbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 document.querySelectorAll('.fbar [data-s]').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.s;document.querySelectorAll('.fbar [data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;$('patPane').hidden=t!=='pat';$('pubPane').hidden=t==='pat';if(t!=='pat'){data=t==='dom'?DOM:INTL;render()}}));
+document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;$('patPane').hidden=t!=='pat';$('pubPane').hidden=t==='pat';if(t!=='pat'){tab=t==='dom'?'dom':'intl';render()}}));
 render();
 
 /* gallery + lightbox */
@@ -735,17 +741,21 @@ show(0);restart();}
 
 /* Google Scholar stats (citations, h-index) from stats.json, refreshed weekly by GitHub Actions */
 {const host=location.hostname,m=host.match(/^([^.]+)\.github\.io$/);
-const urls=(m?[`https://raw.githubusercontent.com/${m[1]}/${host}/main/stats.json`]:[]).concat(['stats.json']);
-const apply=s=>{const fmt=n=>Number(n).toLocaleString('en-US');
+const getJSON=(name,cb)=>{const urls=(m?[`https://raw.githubusercontent.com/${m[1]}/${host}/main/${name}`]:[]).concat([name]);
+ const tryNext=i=>{if(i>=urls.length)return;fetch(urls[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(cb).catch(()=>tryNext(i+1))};tryNext(0)};
+const apply=s0=>{const s=Object.assign({},s0);if(s0.counts)for(const k in s0.counts)s['c_'+k]=s0.counts[k];const fmt=n=>Number(n).toLocaleString('en-US');
  document.querySelectorAll('[data-stat]').forEach(el=>{const v=+s[el.dataset.stat];if(!Number.isFinite(v)||v<=0)return;
   el.dataset.k=v;if(!el.closest('.kpi.dk')||el.dataset.done)el.textContent=fmt(v)});fitK();
  if(s.updated){const d=String(s.updated).replace(/-/g,'.');document.querySelectorAll('[data-stat-date]').forEach(p=>{p.innerHTML=`<span lang="ko">· ${d} 갱신</span><span lang="en">· updated ${d}</span>`});
   document.querySelectorAll('[data-cite-note]').forEach(p=>{p.innerHTML=`<span lang="ko">인용 수: Google Scholar 기준, ${d} 갱신 (Scholar에 등록된 논문만 표시)</span><span lang="en">Citation counts: Google Scholar, updated ${d} (shown for papers listed on Scholar)</span>`;p.hidden=false})}
- if(Array.isArray(s.articles)){SCH=s.articles.filter(x=>x&&x.title).map(x=>{const n=nrm(x.title);const l=String(x.link||'');return{n,w:new Set(n.split(' ')),c:+x.cited_by||0,l:/^https:\/\/scholar\.google\./.test(l)?l:''}});render()}};
+ if(Array.isArray(s.articles)){SCH=s.articles.filter(x=>x&&x.title).map(x=>{const n=nrm(x.title);const l=String(x.link||'');return{n,w:new Set(n.split(' ')),c:+x.cited_by||0,l:/^https:\/\/scholar\.google\./.test(l)?l:''}});render()}
+ if(Array.isArray(s.new_papers)){NEWP=s.new_papers;rebuild();render()}};
 const fitK=()=>document.querySelectorAll('.kpi').forEach(k=>{if(!k.offsetWidth)return;k.style.setProperty('--kfs','44px');let s=1;k.querySelectorAll('.kc b').forEach(b=>{const c=b.parentElement,cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(b.scrollWidth>av)s=Math.min(s,av/b.scrollWidth)});k.style.setProperty('--kfs',Math.max(20,Math.floor(44*s*.97))+'px')});
 window.__fitK=fitK;const kRO=new ResizeObserver(fitK);document.querySelectorAll('.kpi').forEach(k=>kRO.observe(k));if(document.fonts)document.fonts.ready.then(fitK);
-const tryNext=i=>{if(i>=urls.length)return;fetch(urls[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(apply).catch(()=>tryNext(i+1))};
-tryNext(0);}
+
+const toRows=a=>Array.isArray(a)?a.filter(p=>p&&p.title).map(p=>[+p.year||0,String(p.title),String(p.authors||''),String(p.venue||''),p.key?1:0]):null;
+getJSON('publications.json',p=>{const i=toRows(p.international),d=toRows(p.domestic);if(i&&i.length)CUR.intl=i;if(d&&d.length)CUR.dom=d;rebuild();render()});
+getJSON('stats.json',apply);}
 
 /* router */
 const alias={professor:'members','current-members':'members',alumni:'members',projects:'research','about-home':'home'};

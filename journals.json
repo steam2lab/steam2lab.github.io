@@ -1,0 +1,234 @@
+{
+ "_readme": "학술지 분류표입니다. Scholar에 새 학술지가 나타나면 GitHub 이슈로 알려드립니다. 아래 형식으로 한 덩어리를 추가하세요. index: SCIE / SCOPUS / KCI 중 해당하는 것 모두, group: intl(국제 학술지 목록) / dom(국내 학술지 목록) / none(목록에는 안 보이고 편수만 집계).",
+ "journals": [
+  {
+   "name": "International Journal of Plasticity",
+   "aliases": [
+    "Int J Plast"
+   ],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "International Journal of Precision Engineering and Manufacturing-Green Technology",
+   "aliases": [
+    "International Journal of Precision Engineering and Manufacturing Green Technology",
+    "Int. J. Precision Engineering and Manufacturing – Green Technology",
+    "IJPEM-GT"
+   ],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "International Journal of Precision Engineering and Manufacturing",
+   "aliases": [
+    "IJPEM"
+   ],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "The International Journal of Advanced Manufacturing Technology",
+   "aliases": [
+    "International Journal of Advanced Manufacturing Technology",
+    "Int. J. Advanced Manufacturing Technology",
+    "Int J Adv Manuf Technol"
+   ],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Applied Mathematical Modelling",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "International Journal of Material Forming",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Thin-Walled Structures",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Composite Structures",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Metals and Materials International",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "International Journal of Automotive Technology",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Materials Today Communications",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Materials & Design",
+   "aliases": [
+    "Materials and Design"
+   ],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Materials",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Metals",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Engineering Fracture Mechanics",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Theoretical and Applied Fracture Mechanics",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "International Journal of Solids and Structures",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Science and Technology of Welding and Joining",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Journal of Materials Processing Technology",
+   "aliases": [],
+   "index": [
+    "SCIE"
+   ],
+   "group": "intl"
+  },
+  {
+   "name": "Journal of the Korean Society for Precision Engineering",
+   "aliases": [
+    "한국정밀공학회지",
+    "J. Korean Soc. Precis. Eng.",
+    "JKSPE"
+   ],
+   "index": [
+    "SCOPUS",
+    "KCI"
+   ],
+   "group": "dom"
+  },
+  {
+   "name": "Transactions of Materials Processing",
+   "aliases": [
+    "소성·가공",
+    "소성가공",
+    "소성∙가공",
+    "Trans. Mater. Process."
+   ],
+   "index": [
+    "KCI"
+   ],
+   "group": "dom"
+  },
+  {
+   "name": "IOP Conference Series: Materials Science and Engineering",
+   "aliases": [
+    "IOP Conference Series Materials Science and Engineering"
+   ],
+   "index": [
+    "SCOPUS"
+   ],
+   "group": "none"
+  },
+  {
+   "name": "Journal of Physics: Conference Series",
+   "aliases": [],
+   "index": [
+    "SCOPUS"
+   ],
+   "group": "none"
+  }
+ ],
+ "ignore_keywords": [
+  "proceedings",
+  "conference on",
+  "symposium",
+  "workshop",
+  "학술대회",
+  "춘계",
+  "추계",
+  "dissertation",
+  "thesis",
+  "학위논문",
+  "arxiv",
+  "ssrn",
+  "preprint",
+  "patent",
+  "특허",
+  "kaist",
+  "한국과학기술원"
+ ]
+}

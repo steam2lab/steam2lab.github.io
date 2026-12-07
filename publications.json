@@ -1,0 +1,259 @@
+{
+ "_readme": "정리된 논문 목록입니다. 새 논문을 정리해 넣을 때는 같은 형식으로 한 줄을 추가하세요. key=true면 '대표 논문'으로 표시됩니다. * 는 교신저자.",
+ "international": [
+  {
+   "year": 2027,
+   "title": "Cryogenic deformation of precipitation-hardening 6xxx and 7xxx aluminum alloys: strengthening mechanisms, ductility limits, and processing strategies",
+   "authors": "Zhao, Y., Moon, J.-H., Geng, M., Hong, S.-T., Park, N.*, Lee, J.*",
+   "venue": "Int. J. Precision Engineering and Manufacturing – Green Technology (in press)",
+   "key": false
+  },
+  {
+   "year": 2026,
+   "title": "Accuracy–cost assessment of FE strategies for springback prediction in 30-stage roll forming of DP980 seat rails",
+   "authors": "Jung, G., Hou, Y., Jung, S.H., Choi, H., Lee, J.S., Park, N.*",
+   "venue": "Int. J. Advanced Manufacturing Technology (in press)",
+   "key": false
+  },
+  {
+   "year": 2024,
+   "title": "A generalized, computationally versatile plasticity model framework – Part II: Theory and verification focusing on shear anisotropy",
+   "authors": "Hou, Y.*, Min, J., Ha, J., Park, N.*, Lee, M.G.",
+   "venue": "International Journal of Plasticity, 183, 104158",
+   "key": true
+  },
+  {
+   "year": 2024,
+   "title": "Practical fracture limit function considering data flexibility under plane-stress conditions in Lagrangian formulation",
+   "authors": "Lim, J.H., Park, N., Lee, E.H.*",
+   "venue": "Applied Mathematical Modelling, 132, 702–723",
+   "key": false
+  },
+  {
+   "year": 2024,
+   "title": "A closed-form expression of a ductile Fracture Limit Surface (FLS) for general plane stress deformation paths",
+   "authors": "Lee, E.H., Rubin, M.B.*, Lim, J.H., Park, N.",
+   "venue": "Applied Mathematical Modelling, 129, 733–753",
+   "key": false
+  },
+  {
+   "year": 2024,
+   "title": "Rapid multi-material joining via flow drill screw process: Experiment and FE analysis using the coupled Eulerian–Lagrangian method",
+   "authors": "Kim, M., Kim, S., Park, N.*",
+   "venue": "International Journal of Material Forming, 17(1), 6",
+   "key": false
+  },
+  {
+   "year": 2023,
+   "title": "A generalized, computationally versatile plasticity model framework – Part I: Theory and verification focusing on tension–compression asymmetry",
+   "authors": "Hou, Y., Du, K., Lee, H.R., Min, J., Lou, Y., Park, N.*, Lee, M.G.*",
+   "venue": "International Journal of Plasticity, 171, 103818",
+   "key": true
+  },
+  {
+   "year": 2023,
+   "title": "Effect of evolutionary anisotropic hardening on the prediction of deformation and forming load in incremental sheet forming simulation",
+   "authors": "Lee, H.R., Lee, M.G., Park, N.*",
+   "venue": "Thin-Walled Structures, 193, 111231",
+   "key": true
+  },
+  {
+   "year": 2023,
+   "title": "Self-piercing rivet joining of multi-material including CFRP: Experiments and FE modeling",
+   "authors": "Park, N.*, Kim, S., Kim, M.",
+   "venue": "Composite Structures, 321, 117341",
+   "key": true
+  },
+  {
+   "year": 2022,
+   "title": "Evaluation of deformation for titanium alloy sheet in single point incremental forming based on asymmetric yield function",
+   "authors": "Kim, M., Lee, H., Park, N.*",
+   "venue": "International Journal of Material Forming, 15(5), 1–12",
+   "key": false
+  },
+  {
+   "year": 2022,
+   "title": "Incremental tube forming process with a novel free rotating bearing tool tip: Experiment and FE modeling with anisotropic plasticity model",
+   "authors": "Lee, H., Lee, M.G.*, Park, N.*",
+   "venue": "Metals and Materials International, 28(10), 2356–2370",
+   "key": false
+  },
+  {
+   "year": 2022,
+   "title": "Recent developments and trends in flexible forming technology",
+   "authors": "Lee, H., Park, N., Lee, M.G., Song, J.H.*",
+   "venue": "International Journal of Automotive Technology, 23(3), 739–761",
+   "key": false
+  },
+  {
+   "year": 2022,
+   "title": "Effect of natural aging time on anisotropic plasticity and fracture limit of Al 7075 alloy",
+   "authors": "Jung, S.H., Bae, G., Kim, M.K., Lee, J.S., Song, J.H., Park, N.*",
+   "venue": "Materials Today Communications, 31, 103553",
+   "key": false
+  },
+  {
+   "year": 2022,
+   "title": "Springback reduction of ultra-high-strength martensitic steel sheet by electrically single-pulsed current",
+   "authors": "Kim, M., Bae, G., Park, N., Song, J.H.*",
+   "venue": "Materials, 15(7), 2373",
+   "key": false
+  },
+  {
+   "year": 2021,
+   "title": "Numerical and experimental investigation on the surface defect generation during the hot extrusion of Al6063 alloy",
+   "authors": "Park, N.*, Song, Y.H., Jung, S.H., Song, J.H., Lee, J.S., Lee, H.J., Sung, H.M., Bae, G.**",
+   "venue": "Materials, 14(22), 6768",
+   "key": false
+  },
+  {
+   "year": 2021,
+   "title": "Tool wear prediction in the forming of automotive DP980 steel sheet using statistical sensitivity analysis and accelerated U-bending based wear test",
+   "authors": "Bang, J.H., Park, N., Song, J.H., Kim, H.G., Bae, G.*, Lee, M.G.**",
+   "venue": "Metals, 11(2), 306",
+   "key": false
+  },
+  {
+   "year": 2020,
+   "title": "Fracture envelopes on the 3D-DIC and hybrid inverse methods considering loading history",
+   "authors": "Jang, I.J., Bae, G.H., Song, J.H., Kim, H.S., Park, N.*",
+   "venue": "Materials & Design, 194, 108934",
+   "key": true
+  },
+  {
+   "year": 2020,
+   "title": "A new approach for fracture prediction considering general anisotropy of metal sheets",
+   "authors": "Park, N., Stoughton, T.B., Yoon, J.W.*",
+   "venue": "International Journal of Plasticity, 124, 199–225",
+   "key": true
+  },
+  {
+   "year": 2019,
+   "title": "A criterion for general description of anisotropic hardening considering strength differential effect with non-associated flow rule",
+   "authors": "Park, N., Stoughton, T.B., Yoon, J.W.*",
+   "venue": "International Journal of Plasticity, 121, 79–100",
+   "key": true
+  },
+  {
+   "year": 2019,
+   "title": "Ductile fracture predictions in small punch testing of cold-rolled aluminium alloy",
+   "authors": "Šebek, F.*, Park, N., Petruška, J., Kubík, P., Zapletal, J.",
+   "venue": "Engineering Fracture Mechanics, 206, 509–525",
+   "key": false
+  },
+  {
+   "year": 2018,
+   "title": "Comparative investigation of ductile fracture with 316L austenitic stainless steel in small punch tests: Experiments and simulations",
+   "authors": "Kubík, P., Šebek, F.*, Petruška, J., Hůlka, J., Park, N., Huh, H.",
+   "venue": "Theoretical and Applied Fracture Mechanics, 98, 186–198",
+   "key": false
+  },
+  {
+   "year": 2018,
+   "title": "Anisotropic fracture forming limit diagram considering non-directionality of the equi-biaxial fracture strain",
+   "authors": "Park, N., Huh, H.*, Yoon, J.W.",
+   "venue": "International Journal of Solids and Structures, 151, 181–194",
+   "key": true
+  },
+  {
+   "year": 2018,
+   "title": "Material properties of the nugget zone in resistance spot-welded DP980 steel joint at various strain rates",
+   "authors": "Park, N., Park, M., Kwon, J.B., Huh, H.*",
+   "venue": "Science and Technology of Welding and Joining, 23(1), 7–12",
+   "key": false
+  },
+  {
+   "year": 2017,
+   "title": "Fracture-based forming limit criteria for anisotropic materials in sheet metal forming",
+   "authors": "Park, N., Huh, H.*, Lou, Y., Lim, S.J., Kang, Y.S., Seo, M.H.",
+   "venue": "International Journal of Plasticity, 96, 1–35",
+   "key": true
+  },
+  {
+   "year": 2017,
+   "title": "Process design of combined deep drawing and electromagnetic sharp edge forming of DP980 steel sheet",
+   "authors": "Choi, M.K., Huh, H.*, Park, N.",
+   "venue": "Journal of Materials Processing Technology, 244, 331–343",
+   "key": false
+  },
+  {
+   "year": 2015,
+   "title": "Anisotropy effect on the fracture model of DP980 sheets considering the loading path",
+   "authors": "Park, N., Huh, H.*, Nam, J.B., Jung, C.G.",
+   "venue": "International Journal of Automotive Technology, 16(1), 73–81",
+   "key": false
+  }
+ ],
+ "domestic": [
+  {
+   "year": 2027,
+   "title": "Dissimilar-mesh mapping of roll-forming history fields for sequential 3D CNC bending analysis",
+   "authors": "Park, N.*",
+   "venue": "Journal of the Korean Society for Precision Engineering (in press)",
+   "key": false
+  },
+  {
+   "year": 2026,
+   "title": "Effect of tool contact geometry in a hybrid press-ISF process for sharp-edge sheet metal components",
+   "authors": "Park, N.*",
+   "venue": "Journal of the Korean Society for Precision Engineering, 43(12), 1–9",
+   "key": false
+  },
+  {
+   "year": 2026,
+   "title": "FE-ANN surrogate modeling of springback and cross-sectional deformation in tubular stabilizer-bar bending",
+   "authors": "Park, N.*",
+   "venue": "Journal of the Korean Society for Precision Engineering, 43(11), 1241–1250",
+   "key": true
+  },
+  {
+   "year": 2023,
+   "title": "Surface quality of products according to the material and coating condition of the forming tool in incremental sheet forming",
+   "authors": "Youn, H.W., Park, N.*",
+   "venue": "Transactions of Materials Processing, 32(6), 360–366",
+   "key": false
+  },
+  {
+   "year": 2023,
+   "title": "Deformation characteristics of an automotive outer door panel by vacuum-assisted incremental sheet forming using multi-tool paths",
+   "authors": "Youn, H.W., Park, N.*",
+   "venue": "Transactions of Materials Processing, 32(4), 208–214",
+   "key": true
+  },
+  {
+   "year": 2020,
+   "title": "Parametric study of Steel-Al alloy SPR joint process via finite element analysis",
+   "authors": "Kim, S.H., Park, N., Song, J.H., Noh, W., Park, K.Y., Bae, G.*",
+   "venue": "Transactions of Materials Processing, 29(6), 231–237",
+   "key": false
+  },
+  {
+   "year": 2020,
+   "title": "Analysis of the numerical simulation accuracy in the CFRP-Al SPR joint process according to the CFRP modeling method",
+   "authors": "Kim, S.H., Park, N., Song, J.H., Noh, W., Park, K.Y., Bae, G.*",
+   "venue": "Transactions of Materials Processing, 29(5), 265–271",
+   "key": false
+  },
+  {
+   "year": 2020,
+   "title": "Influence of the flow stress of the rivet on the numerical prediction of the self-piercing rivet (SPR) joining",
+   "authors": "Kim, S.H., Bae, G., Song, J.H., Park, K.Y., Park, N.*",
+   "venue": "Transactions of Materials Processing, 29(5), 257–264",
+   "key": false
+  },
+  {
+   "year": 2016,
+   "title": "Modeling of a ductile fracture criterion for sheet metal considering anisotropy",
+   "authors": "Park, N., Huh, H.*",
+   "venue": "Transactions of Materials Processing, 25(2), 91–95",
+   "key": false
+  },
+  {
+   "year": 2015,
+   "title": "Prediction of fracture strains for DP980 steel sheets at a wide range of loading paths",
+   "authors": "Park, N., Huh, H.*",
+   "venue": "Transactions of Materials Processing, 24(3), 176–180",
+   "key": false
+  }
+ ]
+}
