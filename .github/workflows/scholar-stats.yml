@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
@@ -18,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch citations and h-index
+      - name: Fetch Scholar data and classify papers
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python scripts/update_scholar_stats.py
@@ -29,3 +30,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json
           git diff --cached --quiet || (git commit -m "Update Google Scholar stats" && git push)
+
+      - name: Open an issue for journals that need a category
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s unclassified.txt ]; then
+            TITLE="학술지 분류 필요 (journals.json)"
+            if [ -z "$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number')" ]; then
+              { echo "Google Scholar에서 분류표(journals.json)에 없는 학술지가 발견되었습니다."
+                echo "각 학술지의 index(SCIE/SCOPUS/KCI)와 group(intl/dom/none)을 journals.json에 추가해 주세요."
+                echo "학회 발표 등 집계하지 않을 항목이면 ignore_keywords에 단어를 추가하면 됩니다."
+                echo
+                cat unclassified.txt; } > issue.md
+              gh issue create --title "$TITLE" --body-file issue.md
+            fi
+          fi
