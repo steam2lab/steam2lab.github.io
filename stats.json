@@ -2,6 +2,11 @@
   "citations": 1074,
   "h_index": 17,
   "i10_index": 21,
+  "counts": {
+    "SCIE": 26,
+    "SCOPUS": 9,
+    "KCI": 10
+  },
   "updated": "2026-12-07",
   "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
   "articles": [
@@ -365,5 +370,13 @@
       "cited_by": 0,
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=9wyjxv8AAAAJ&pagesize=100&citation_for_view=9wyjxv8AAAAJ:Tyk-4Ss8FVUC"
     }
+  ],
+  "new_papers": [],
+  "unclassified": [
+    "AEPA",
+    "ICT",
+    "Procedia Manufacturing",
+    "WCCM",
+    "WCCM XII & APCOM VI"
   ]
 }
