@@ -1021,6 +1021,265 @@ html:has(.lb.on){overflow:hidden}
 @media(max-width:420px){.logo .lg{width:33px;height:33px}.logo{gap:5px}}
 @media(prefers-reduced-motion:reduce){.hero .aur,.hero .wm,.tk{animation:none}.hero .txt>*,#stage{animation:none}.rv{opacity:1;transform:none}}
 @media print{.rv{opacity:1;transform:none}#prog,.ticker{display:none}}
+/* STEAM² Lab / interactive forming and research index */
+:root{--pri2:light-dark(#185b9f,#8cd3ec);--ink:light-dark(#0d223b,#edf5ff)}
+
+header.top{border-bottom-color:color-mix(in srgb,var(--line) 68%,transparent);background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px)}
+header .menu>li>a[data-v=join]{background:light-dark(#102e55,#a8edee);color:light-dark(#fff,#0a2343);border-radius:7px;padding-inline:14px;margin-inline:6px}
+header .menu>li>a[data-v=join]::before{display:none}
+header .menu>li>a[data-v=join]:hover{background:light-dark(#126891,#d7fafa)}
+header .menu>li>a:hover{color:var(--pri2)}
+header .menu .sub{box-shadow:0 20px 48px #081b3c1c}
+header .menu .sub a{border-radius:6px}
+header .menu .sub a:hover{color:var(--pri2)}
+.moreNav{display:none}
+@media(min-width:1180px) and (max-width:1280px){
+ .bar1{gap:9px}.menu>li>a,html[lang=en] .menu>li>a{font-size:14px;padding-inline:8px}
+}
+@media(max-width:1179px){
+ #menu>li{flex-shrink:0}
+ #menu>li:has(.sub)>a{padding-right:54px}
+ #menu>li:has(.sub)>a::after{display:none}
+ #menu .moreNav{position:absolute;right:0;top:1px;width:48px;height:38px;background:transparent;color:var(--pri2);border:none;display:grid;place-items:center;border-radius:7px;cursor:pointer}
+ #menu .moreNav[aria-expanded=true]{background:var(--soft)}
+ #menu .moreNav[aria-expanded=true] svg{transform:rotate(180deg)}
+ #menu .moreNav+.sub{display:none;box-shadow:none;background:var(--soft);margin:4px 0;padding:5px}
+ #menu>li>.moreNav[aria-expanded=true]+.sub,#menu>li>.moreNav[aria-expanded=true]+.sub li:not([hidden]){display:block}
+ #menu .sub a{padding-left:15px;white-space:normal;color:var(--ink)}
+ header #menu>li>a[data-v=join]{margin:11px 0 0}
+}
+.hero{background:radial-gradient(66% 116% at 77% 16%,#103869 0%,transparent 73%),linear-gradient(110deg,#051328,#091d3e 61%,#0a2446)}
+.hero .wm{left:-110px;bottom:-212px;opacity:.42;animation:none}
+.hero .aur{opacity:.58;animation-duration:25s}
+.hero::before{background-size:52px 52px;opacity:.73;mask-image:linear-gradient(108deg,transparent 24%,#000 74%)}
+.formingLines{position:absolute;bottom:-26px;left:0;width:100%;height:63%;stroke:#54d6ef;stroke-width:.83;opacity:.3;pointer-events:none;mask-image:linear-gradient(98deg,#000 2%,#0004 31%,#000 45%,#0002 54%,#0001 84%,#000 100%)}
+.formingLines.onSub{bottom:-32%;height:173%;width:91%;left:9%;opacity:.22;mask-image:linear-gradient(95deg,transparent 8%,#000 84%)}
+.pagehead{overflow:hidden}
+.hero::after{height:1px;background:#59e4f05c}
+.pagehead::after,#prog,.ihero::after{height:2px;background:linear-gradient(90deg,#2762bb,#3dd9d9)}
+.hero-inner{grid-template-columns:44.5% 55.5%;min-height:clamp(546px,43.8vw,654px);padding:45px 0 109px}
+.hero h1{font-size:clamp(46px,6.03vw,84px);font-weight:825;letter-spacing:-.026em;background-image:linear-gradient(100deg,#fff 42%,#d9f4ff 70%,#a3eef0)}
+.hero h1 sup{font-size:.48em;vertical-align:.86em;-webkit-text-fill-color:#60ede8}
+.hero .name{font-weight:680;margin-bottom:11px;color:white}
+.hero .kicker{color:#b8d9ef;letter-spacing:.025em;margin-bottom:18px}
+.hero .kicker::before{background:#58e6eb;height:1px;width:32px}
+.hero .full{color:#bcd1e5;max-width:42ch;line-height:1.55}
+.hero .acta .btn{border-radius:7px;min-height:49px;padding-inline:22px;font-weight:660}
+.hero .btn.pri{color:#042443;background:linear-gradient(102deg,#63e9ea,#8df5dc);box-shadow:0 12px 30px #33ccda20;border:0}
+.hero .btn.pri:hover{background:#bdfbf4;box-shadow:0 10px 32px #33ccda40}
+.hero .glass{background:#0c2748ab;border-color:#7d9ab9aa}
+.hero .btn::after,.more::after{transition:transform .22s}
+.hero .btn:hover::after,.more:hover::after{transform:translateX(4px)}
+/* The canvas is deliberately frameless except for four registration marks. */
+#stage{width:96%;justify-self:end;--ctrl-top:46px;--ctrl-bottom:74px;--mark:linear-gradient(#a7e8f485 0 0);--rim:12px;color:white;min-height:393px;animation:none}
+.meshWindow{position:absolute;inset:var(--ctrl-top) 0 var(--ctrl-bottom);background:var(--mark) top left,var(--mark) top left,var(--mark) top right,var(--mark) top right,var(--mark) bottom left,var(--mark) bottom left,var(--mark) bottom right,var(--mark) bottom right;background-size:var(--rim) 1px,1px var(--rim),var(--rim) 1px,1px var(--rim),var(--rim) 1px,1px var(--rim),var(--rim) 1px,1px var(--rim);background-repeat:no-repeat}
+#mesh{width:100%;height:100%;inset:0;cursor:grab;mask-image:none;touch-action:pan-y;user-select:none}
+#mesh.dragging{cursor:grabbing}
+#mesh:focus-visible{outline-color:#78efed;outline-width:1px}
+#stage .stage-caption{left:0;top:0;height:34px;color:#c4dbea;line-height:1.25}
+#stage .stage-caption>span:first-child{color:#65ece7;font-weight:720}
+.renderModes{display:flex;gap:1px;position:absolute;top:0;right:0;padding:3px;background:#04163088;border:1px solid #a4e5fb44;border-radius:8px}
+.renderModes button{font:610 12px/1.2 Archivo,"Pretendard Variable","Noto Sans CJK KR",sans-serif;color:#c0d6ee;padding:5px 14px;border-radius:5px;min-height:26px;background:none;border:none;cursor:pointer}
+.renderModes button:hover{background:#adffff19;color:white}
+.renderModes button[aria-pressed=true]{background:#cefeff;color:#062d45}
+#strainScale,.orbitHint{position:absolute;font:520 11px/1.3 Archivo,"Pretendard Variable","Noto Sans CJK KR",sans-serif;top:auto;bottom:calc(var(--ctrl-bottom) + 11px);right:14px;color:#c3dcef;gap:6px}
+#strainScale b{color:#e1efff;font-size:15px;margin-right:2px}
+#strainScale i{height:5px;width:82px;background:linear-gradient(90deg,#154ddd,#10c0eb,#46dd8d,#ffd933,#ff441e)}
+.orbitHint{display:flex;align-items:center;top:10px;bottom:auto;right:14px;user-select:none;pointer-events:none}
+.orbitHint svg{color:#78e3ef}
+#stage .stage-foot{bottom:21px;left:0;gap:5px;right:0}
+#stageRange{width:100%;bottom:-3px;left:0}
+#stage .stage-read strong{font:675 20px/1.25 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#stage .stage-read>span{color:#b7cde2;font-size:12px}
+.stage-controls button{background:#09254495;border-color:#b1def94a;color:#def8ff;border-radius:7px;transition:background-color .2s}
+.stage-controls button:hover,.stage-controls button[aria-expanded=true]{background:#216084;color:#fff;border-color:#8af5f5}
+.stage-controls button:not(#fldBtn){width:36px;padding:0}
+#stage .stage-controls #playBtn{border-color:#b1def98a;background:#b4ffff19;color:white}
+#stage .stage-controls #playBtn:hover{background:#50dfe7;color:#102540}
+#demoPanel{right:0;bottom:68px;max-height:min(78vh,calc(100% - 32px));overflow:auto;background:#071b34f7;backdrop-filter:blur(14px);border:1px solid #82cadd66}
+#demoPanel canvas{position:static;width:100%}
+#demoPanel dd,#demoPanel dt{font-variant-numeric:tabular-nums}
+#modelViewer{padding:clamp(14px,3vw,36px);border:1px solid #78ffff42;background:radial-gradient(76% 102% at 50% 32%,#174375,#05132b);color:white;width:min(1540px,95vw);height:min(92dvh,1000px);border-radius:17px;overflow:hidden}
+#modelViewer::backdrop{background:#010816d9;backdrop-filter:blur(10px)}
+#modelViewer #stage{height:100%;width:100%;margin:0;min-height:0}
+html.viewingSheet{overflow:hidden}
+.still .hero .aur,.still .hero .wm,.still .mq,.still .flow2::after{animation-play-state:paused!important}
+body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:paused}
+@media(max-width:1080px){
+ .hero-inner{min-height:490px;padding-top:37px;grid-template-columns:46% 54%}
+ .hero .acta .btn{padding-inline:14px}
+ #stage{min-height:346px}
+ #stage .stage-caption,.renderModes button{font-size:11px}
+ .renderModes button{padding-inline:10px}
+ .stage-read{flex-direction:column;gap:0}
+ .stage-controls{gap:5px}
+}
+@media(max-width:900px){
+ .hero-inner{padding-bottom:32px;min-height:423px}
+ .hero .acta .btn{padding-inline:11px;font-size:13px}
+ .hero .full{font-size:14px;max-width:38ch}
+ .hero .kicker{font-size:13px}
+ .renderModes button{padding:5px 8px}
+}
+@media(max-width:760px){
+ .hero-inner{padding:36px 0 19px;gap:27px;grid-template-columns:100%;min-height:0}
+ .hero h1{font-size:clamp(42px,13.6vw,73px);margin-bottom:10px}
+ .hero .full{font-size:14px;max-width:46ch}
+ .hero .kicker{margin-bottom:13px}
+ .hero .acta .btn{font-size:14px;padding:9px 15px;min-height:44px}
+ .hero .acta{margin-top:22px}
+ .hero .wm{width:420px;height:420px;bottom:auto;top:-32px;left:auto;right:-192px;opacity:.58}
+ .hero .aur{opacity:.65}
+ .hero .formingLines{height:42%;width:112%;opacity:.22;top:19%;mask-image:linear-gradient(90deg,#0003,#000)}
+ #stage{width:100%;min-height:0;height:clamp(316px,83vw,422px);margin:0;--ctrl-top:43px;--ctrl-bottom:69px}
+ #demoPanel{max-height:calc(100% - 29px)}
+ #stage .stage-read strong{font-size:16px}
+ #stage .stage-read>span{font-size:10.5px}
+ .stage-controls button:not(#fldBtn){width:35px}
+ #strainScale{right:10px;gap:5px;bottom:calc(var(--ctrl-bottom) + 8px);font-size:10px}
+ #strainScale i{width:48px;height:4px}
+ .orbitHint{top:7px;right:9px;font-size:10px;gap:4px}
+ #stage .stage-caption{font-size:11px;max-width:47%}
+ #stage .stage-caption>span:last-child{max-width:116px}
+ #modelViewer{max-height:84dvh;height:min(128vw,84dvh)}
+}
+@media(max-width:365px){
+ .hero .acta .btn{font-size:13px;padding:9px 11px}
+ .hero .name{font-size:16px}
+ .hero h1{font-size:13.55vw}
+ #stage .stage-caption{font-size:10px;gap:5px}
+ .renderModes button{padding:4px 6px;font-size:10.5px}
+ .stage-controls button:not(#fldBtn){width:32px}
+ #stage .stage-controls button{min-height:33px}
+ #stage .stage-read strong{font-size:15px}
+ #stage .stage-read>span{font-size:10px}
+ #stage .stage-foot,#stage .stage-controls{gap:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #modelViewer{padding:9px 22px;height:99dvh}
+ #modelViewer #stage{--ctrl-bottom:58px;--ctrl-top:34px}
+ #modelViewer #demoPanel{max-height:calc(100% - 60px);bottom:59px}
+}
+/* Publication totals and navigable topics */
+.kpiwrap .kpi:not(.dk){border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 16px 44px rgba(4,27,59,.105),0 2px 6px #07153704}
+.kpiwrap .kpi:not(.dk) .kg .kc b{color:var(--ink);-webkit-text-fill-color:currentColor;background:none;font-weight:705}
+.kpiwrap .kpi:not(.dk) .kg:nth-child(2) .kc b{color:light-dark(#106782,#77d7e7)}
+.kpiwrap .kpi:not(.dk) .kg.sch .kc b{color:light-dark(#1a5899,#a1c8ff)}
+.kg.sch h4 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.kg.sch h4 a:hover{color:var(--pri2);text-decoration:underline}
+.kg.sch h4 a svg{color:var(--pri2)}
+.kg.sch h4::before{background:var(--pri2)}
+.kpiwrap .pi-note{padding:12px 3px 16px}
+.ticker{max-width:var(--content);margin:7px auto 23px;width:calc(100% - 2 * var(--edge));mask:none;display:flex;align-items:center;gap:7px;padding:3px 0}
+#researchIndex{display:flex;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none;gap:0;mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent);padding:0 40px 0 0;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+#researchIndex::-webkit-scrollbar{display:none}
+#researchIndex a{display:flex;align-items:center;gap:22px;text-decoration:none;white-space:nowrap;font:650 clamp(17px,1.56vw,21px)/1.2 Archivo,sans-serif;letter-spacing:-.02em;color:var(--mute);scroll-snap-align:start;min-height:44px;transition:color .2s}
+#researchIndex a::after{content:"";display:block;height:5px;width:5px;background:#37b7c1;border-radius:1px;transform:rotate(45deg);margin-right:22px}
+#researchIndex a:last-child::after{opacity:0}
+#researchIndex a:focus-visible{outline-offset:-2px}
+#researchIndex a:hover,#researchIndex a:focus-visible{color:var(--pri2)}
+.ticker button{flex:none;background:var(--bg);color:var(--ink);border-radius:50%;border:1px solid var(--line);width:35px;height:35px;cursor:pointer;display:grid;place-items:center}
+.ticker button:hover{background:var(--soft)}
+.ticker button:disabled{color:var(--mute);opacity:.48;cursor:default}
+.ticker button:focus-visible{outline-offset:-2px}
+.ahome{background:var(--soft)}
+#latest{background:var(--bg);padding-bottom:12px}
+#highlights .hlc{border:1px solid var(--line);background:var(--card);border-radius:13px}
+#highlights .hlc:hover{border-color:color-mix(in srgb,var(--pri2) 48%,var(--line));box-shadow:0 14px 36px #102c5018}
+#highlights .hlc .im{border-bottom:1px solid var(--line)}
+#highlights .hlc .tg{color:var(--pri2)}
+.eyebrow::before{background:linear-gradient(90deg,#1875ba,#43c6bc);height:2px}
+.ahome h2{letter-spacing:-.046em}
+.deck{cursor:pointer}
+.deck figure[data-pos="0"]{box-shadow:0 17px 42px #051e3a24}
+#latest .section-row .eyebrow,#highlights .wrap>.eyebrow,.labThemes .wrap>.eyebrow{color:var(--pri2)}
+/* Detailed research selector */
+.labThemes{background:light-dark(#eef4f8,#111e2e)}
+.labThemes h2{margin-bottom:12px}
+.labThemes .lead{margin:0 0 34px}
+#themesHome{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);grid-template-rows:repeat(7,minmax(68px,1fr));gap:0 clamp(26px,5.5vw,86px);align-items:stretch}
+#themesHome>button{display:grid;grid-template-columns:27px 1fr 24px;align-items:center;gap:12px;background:transparent;border:none;border-top:1px solid var(--line);padding:15px 12px 15px 0;text-align:left;cursor:pointer;line-height:1.4;font-size:clamp(16px,1.42vw,21px);letter-spacing:-.03em;color:var(--mute);font-weight:590;grid-column:1;transition:color .25s}
+#themesHome>button:last-of-type{border-bottom:1px solid var(--line)}
+#themesHome>button:first-child{border-top-color:var(--ink)}
+#themesHome>button svg{justify-self:end;opacity:.36;transition:transform .25s;transform:rotate(-45deg)}
+#themesHome>button .ixnum{font:570 13px/1.25 Archivo,sans-serif;color:var(--mute);letter-spacing:.06em}
+#themesHome>button:is([aria-expanded=true],:hover){color:var(--pri2)}
+#themesHome>button[aria-expanded=true]{font-weight:740}
+#themesHome>button[aria-expanded=true] svg{opacity:1;transform:none}
+#themesHome>button[aria-expanded=true] .ixnum{color:var(--pri2);font-weight:740}
+.subjectpane{grid-column:2;grid-row:1/8;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 35px #0d345510;border-radius:14px;overflow:hidden;animation:subjectIn .3s ease-out both;min-width:0}
+@keyframes subjectIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.subjectimg{flex:1;position:relative;min-height:250px;background:#fff;border-bottom:1px solid var(--line)}
+.subjectimg img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.subjectbody{position:relative;padding:22px 28px 23px}
+.subjectbody h3{font-size:clamp(19px,1.58vw,24px);margin:0 62px 9px 0}
+.subjectbody .idx{position:absolute;top:27px;right:26px;font:700 13px/1.25 Archivo,sans-serif;color:var(--pri2);letter-spacing:.045em}
+.subjectbody .idx span{font-weight:490;color:var(--mute)}
+.subjectbody p{font-size:15px;margin:0 0 12px;color:var(--mute);line-height:1.55;min-height:3.1em}
+.subjectbody .more{font-size:14px}
+html[lang=en] #themesHome>button{letter-spacing:-.015em;font-size:clamp(16px,1.39vw,20px)}
+.teamRows[hidden]+.teamIntro{margin-top:0;padding-top:8px;border-top:0}
+@media(max-width:980px){
+ #themesHome{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:repeat(7,minmax(64px,1fr));gap:0 26px}
+ #themesHome>button{gap:6px;grid-template-columns:24px 1fr 18px}
+ .subjectbody{padding:20px 22px}
+ .subjectbody .idx{right:22px;top:25px}
+ .subjectimg{min-height:190px}
+}
+@media(max-width:760px){
+ .ticker{margin:0 auto 15px;gap:5px}
+ #researchIndex a{gap:14px;font-size:16px}
+ #researchIndex a::after{margin-right:14px}
+ .ticker button{width:32px;height:32px}
+ .kpiwrap .kpi:not(.dk){box-shadow:0 7px 18px #0b325410;border-radius:12px}
+ .labThemes .lead{margin-bottom:22px}
+ #themesHome{display:flex;flex-direction:column;gap:0}
+ #themesHome>button{font-size:16px;grid-template-columns:24px 1fr 18px;gap:7px;padding:15px 2px}
+ #themesHome>button svg{transform:rotate(90deg) scale(.88)}
+ #themesHome>button[aria-expanded=true] svg{transform:rotate(-90deg) scale(.88)}
+ .subjectpane{margin:2px 0 16px;border-radius:11px}
+ .subjectimg{aspect-ratio:1.84;min-height:0}
+ .subjectimg img{position:static;display:block}
+ .subjectbody{padding:15px 17px}
+ .subjectbody :is(.idx,h3){display:none}
+ .subjectbody p{min-height:0;font-size:14px;margin-bottom:7px}
+}
+@media print{#themesHome{display:block}#themesHome>button{display:none}.subjectpane,.subjectpane[hidden]{display:block!important;break-inside:avoid}.subjectimg{min-height:165px}#stage,.ticker{display:none!important}}
+#researchIndex a,#researchIndex a::after{flex:none}
+#mesh{position:absolute}
+#stage .stage-caption>span:first-child{white-space:nowrap;flex:none}
+#stage:has(#demoPanel:not([hidden])) .orbitHint{visibility:hidden}
+.modelZoom{display:none}
+#modelViewer .modelZoom{display:flex;align-items:center;position:absolute;left:12px;top:8px;gap:2px;color:#d7ecff;background:#081a37db;border-radius:7px;border:1px solid #d3edf63b;padding:1px}
+.modelZoom button{display:grid;place-items:center;width:32px;height:30px;border:none;background:transparent;cursor:pointer;color:inherit;border-radius:6px}
+.modelZoom button:hover{background:#1f4767}
+.modelZoom button:disabled{opacity:.42;cursor:default}
+.modelZoom output{font:600 12px Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+#modelViewer #mesh{touch-action:none}
+#modelViewer .orbitHint{background:#071e3880;border-radius:5px;padding:5px}
+#modelViewer #strainScale{background:#061a34ce;padding:6px;border-radius:5px}
+@media(max-width:760px){
+ #modelViewer{width:100vw;max-width:none;height:94dvh;max-height:100dvh;box-sizing:border-box;padding:17px 11px;border-radius:10px}
+ #modelViewer .modelZoom{left:7px}
+ #modelViewer .orbitHint{right:7px}
+ #stage .stage-caption>span:last-child{word-break:normal;overflow-wrap:normal}
+}
+@media(max-width:440px){
+ #modelViewer{height:min(144vw,94dvh)}
+}
+@media(max-width:360px){
+ #stage .stage-caption{max-width:48%;font-size:10px}
+ #stage .stage-caption>span:first-child{letter-spacing:.065em}
+ #modelViewer .orbitHint{font-size:9px}
+ #demoPanel{padding:10px 9px}
+ #demoPanel dt,#demoPanel dd{font-size:9px}
+ #demoPanel .hud{font-size:9px}
+ #demoPanel dl{grid-template-columns:1fr auto 1fr auto;gap:4px}
+ .hero .full{font-size:13px}
+}
+@media(max-width:760px) and (orientation:landscape){#modelViewer{height:100dvh;max-height:100dvh;padding:7px 20px}}
+@media(prefers-reduced-motion:reduce){.subjectpane{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1043,7 +1302,7 @@ html:has(.lb.on){overflow:hidden}
 <main id="mainarea" tabindex="-1"><!-- HOME -->
 <section class="view" data-view="home">
 <div class="hero"><span class="aur" aria-hidden="true"></span><span class="wm" aria-hidden="true"></span>
-<div class="hero-inner"><div class="txt">
+<svg class="formingLines" aria-hidden="true" viewBox="0 0 1440 340" preserveAspectRatio="none" fill="none"></svg><div class="hero-inner"><div class="txt">
 <p class="kicker"><span lang="ko">울산대학교 미래모빌리티공학부</span><span lang="en">University of Ulsan · School of Future Mobility Engineering</span></p>
 <h1>STEAM<sup>2</sup> Lab<span>.</span></h1>
 <p class="name"><span lang="ko">지능형 재료 성형 및 시뮬레이션 연구실</span><span lang="en">Smart Theoretical Engineering for Advanced Manufacturing and Modeling</span></p>
@@ -1051,23 +1310,26 @@ html:has(.lb.on){overflow:hidden}
 <div class="acta"><a class="btn pri" href="#research" ><span lang="ko">연구 분야 보기</span><span lang="en">Our research</span></a><a class="btn glass" href="#join" ><span lang="ko">연구실 참여 안내</span><span lang="en">Join the lab</span></a></div></div>
 <div id="stage">
 <div class="stage-caption"><span>ISF</span><span lang="ko">점진 판재 성형</span><span lang="en">Incremental sheet forming</span></div>
-<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="renderModes" role="group" aria-label="표시 방식 / Display mode"><button type="button" aria-pressed="true" data-surface="strain"><span lang="ko">변형률</span><span lang="en">Strain</span></button><button type="button" aria-pressed="false" data-surface="metal"><span lang="ko">금속</span><span lang="en">Metal</span></button><button type="button" aria-pressed="false" data-surface="wire"><span lang="ko">격자</span><span lang="en">Mesh</span></button></div>
+<div class="meshWindow">
+<canvas id="mesh" tabindex="0" role="img" aria-label="점진 판재 성형 모형. 드래그 또는 방향키로 회전, Home 키로 시점 초기화. / Sheet forming model. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+<div class="modelZoom"><button id="zoomOut" type="button" title="축소 / Zoom out" aria-label="축소 / Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><output id="zoomValue">100%</output><button id="zoomIn" type="button" title="확대 / Zoom in" aria-label="확대 / Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div><div class="orbitHint"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2.2 2.1 5.1 3.2 9 3.2 6 0 10-2.8 10-6.2s-4-6.2-10-6.2S2 8.6 2 12M8 14l-5 1-1 5"/><path d="M12 2v20" stroke-dasharray="2 3"/></svg><span lang="ko">드래그로 회전</span><span lang="en">Drag to rotate</span></div></div>
 <div id="strainScale"><b>ε₁</b> 0 <i></i> 0.8</div>
-<div class="hud" id="demoPanel" hidden><p>ISF · OUTER DOOR PANEL<br>ILLUSTRATIVE MODEL</p><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 30 L8 22 Q14 19 30 17 L44 8 Q50 5 62 5 L80 6 Q88 7 96 16 L110 19 Q116 21 116 28 L116 30 Z" fill="none" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/><path d="M47 16 L58 7 L74 7 L74 30 L47 30 Z" fill="rgba(229,72,47,.55)" stroke="#ff8a6b" stroke-width="1.2"/><circle cx="26" cy="31" r="6" fill="#0a0f1d" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/><circle cx="96" cy="31" r="6" fill="#0a0f1d" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/></svg><dl><dt>CONTOUR LEVEL</dt><dd id="hLvl">01 / 16</dd><dt>STEP-DOWN Δz</dt><dd>2.5 mm</dd><dt>TOOL DEPTH</dt><dd id="hDepth">0.0 mm</dd><dt>ε₁ max (major)</dt><dd id="hE1">0.000</dd><dt>ε₂ at max (minor)</dt><dd id="hE2">0.000</dd><dt>MARGIN TO FFL</dt><dd id="hMargin">—</dd></dl><canvas id="hFld"></canvas><small><span lang="ko">성형한계도 · 모든 수치는 개념 설명을 위한 예시입니다.</span><span lang="en">Forming limit diagram · illustrative values only</span></small></div>
+<div class="hud" id="demoPanel" hidden><p>ISF · OUTER DOOR PANEL<br>ILLUSTRATIVE MODEL</p><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M4 30 L8 22 Q14 19 30 17 L44 8 Q50 5 62 5 L80 6 Q88 7 96 16 L110 19 Q116 21 116 28 L116 30 Z" fill="none" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/><path d="M47 16 L58 7 L74 7 L74 30 L47 30 Z" fill="rgba(229,72,47,.55)" stroke="#ff8a6b" stroke-width="1.2"/><circle cx="26" cy="31" r="6" fill="#0a0f1d" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/><circle cx="96" cy="31" r="6" fill="#0a0f1d" stroke="rgba(232,238,255,.55)" stroke-width="1.4"/></svg><dl><dt>CONTOUR LEVEL</dt><dd id="hLvl">01 / 16</dd><dt>STEP DOWN Δz</dt><dd>2.5 mm</dd><dt>DEPTH</dt><dd id="hDepth">0.0 mm</dd><dt>ε₁ max (major)</dt><dd id="hE1">0.000</dd><dt>ε₂ at max (minor)</dt><dd id="hE2">0.000</dd><dt>MARGIN TO FFL</dt><dd id="hMargin">—</dd></dl><canvas role="img" aria-label="성형한계도 예시 / Illustrative forming limit diagram" id="hFld"></canvas><small><span lang="ko">성형한계도 · 모든 수치는 개념 설명을 위한 예시입니다.</span><span lang="en">Forming limit diagram · illustrative values only</span></small></div>
 
 <div class="stage-foot">
-<div class="stage-read"><strong id="outerDepth">32.0 mm</strong><span><span lang="ko">성형 깊이 · 개념 시각화</span><span lang="en">Depth · illustration</span></span></div>
+<div class="stage-read"><strong id="outerDepth">31.2 mm</strong><span><span lang="ko">성형 깊이 · 예시</span><span lang="en">Depth · illustration</span></span></div>
 <div class="stage-controls">
-<button id="fldBtn" aria-expanded="false" aria-controls="demoPanel" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2v15h16M5 12l4-6 4 4 5-6"/></svg> FLD</button>
+<button id="homeAngle" type="button" title="시점 초기화 / Reset view" aria-label="시점 초기화 / Reset view"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6 M3.5 10a8.7 8.7 0 1 1 1.6 7.5"/></svg></button><button aria-controls="modelViewer" aria-haspopup="dialog" id="expandModel" type="button" title="크게 보기 / Expand model" aria-label="크게 보기 / Expand model"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><button id="fldBtn" title="성형한계도 / Forming limit diagram" aria-expanded="false" aria-controls="demoPanel" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2v15h16M5 12l4-6 4 4 5-6"/></svg> FLD</button>
 <button id="playBtn" type="button" aria-label="Pause"></button>
 </div></div>
-<input id="stageRange" aria-label="Forming depth" type="range" min="0" max="40" step="0.1" value="32"></div>
+<input id="stageRange" aria-label="성형 깊이 / Forming depth (mm)" type="range" min="0" max="40" step="0.1" value="31.2"></div>
 </div></div>
 <div class="kpiwrap"><div class="kpi ">
 <section class="kg"><h4><span lang="ko">학술지 논문</span><span lang="en">Journal articles</span></h4><div class="kc"><div><b data-k="26" data-stat="c_SCIE">26</b><span>SCI(E)</span></div><div><b data-k="3" data-stat="c_SCOPUS">3</b><span>Scopus*</span></div><div><b data-k="10" data-stat="c_KCI">10</b><span>KCI</span></div></div></section>
 <section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
-<section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
-</div><div class="pi-note"><div class="pi-record"><span lang="ko">지도교수 누적 연구 실적</span><span lang="en">Cumulative record of the principal investigator</span></div><div><span lang="ko">* Scopus는 SCI(E) 제외 · KCI 중복 및 게재 예정 논문 포함</span><span lang="en">* Scopus excludes SCI(E). KCI overlaps. Includes papers in press.</span></div></div></div><div class="ticker" aria-hidden="true"><div class="tk"><span>Plasticity</span><span>Ductile Fracture</span><span>Incremental Forming</span><span>FE-ANN</span><span>Digital Twin</span><span>Roll Forming</span><span>3D-DIC</span><span>UMAT · VUMAT</span><span>Springback</span><span>SPR · FDS Joining</span><span>Cryogenic Forming</span><span>Forming Limit</span><span>Plasticity</span><span>Ductile Fracture</span><span>Incremental Forming</span><span>FE-ANN</span><span>Digital Twin</span><span>Roll Forming</span><span>3D-DIC</span><span>UMAT · VUMAT</span><span>Springback</span><span>SPR · FDS Joining</span><span>Cryogenic Forming</span><span>Forming Limit</span></div></div><div class="band ahome" id="about-home"><div class="wrap asplit">
+<section class="kg sch"><h4><a href="https://scholar.google.com/citations?user=9wyjxv8AAAAJ" target="_blank" rel="noopener">Google Scholar <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg></a><small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
+</div><div class="pi-note"><div class="pi-record"><span lang="ko">지도교수 누적 연구 실적</span><span lang="en">Cumulative record of the principal investigator</span></div><div><span lang="ko">* Scopus는 SCI(E) 제외 · KCI 중복 및 게재 예정 논문 포함</span><span lang="en">* Scopus excludes SCI(E). KCI overlaps. Includes papers in press.</span></div></div></div><div class="ticker"><nav id="researchIndex" aria-label="연구 키워드 / Topics"><a href="#theme-1">Plasticity</a><a href="#theme-2">Ductile Fracture</a><a href="#theme-4">Incremental Forming</a><a href="#theme-6">FE-ANN</a><a href="#theme-6">Digital Twin</a><a href="#theme-5">Roll Forming</a><a href="#theme-7">3D-DIC</a><a href="#theme-5">UMAT · VUMAT</a><a href="#theme-5">Springback</a><a href="#theme-5">SPR · FDS Joining</a><a href="#theme-3">Cryogenic Forming</a><a href="#theme-2">Forming Limit</a></nav><button id="backTags" type="button" title="이전 키워드 / Previous keywords" aria-label="이전 키워드 / Previous keywords"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button id="nextTags" type="button" title="다음 키워드 / More keywords" aria-label="다음 키워드 / More keywords"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="band ahome" id="about-home"><div class="wrap asplit">
 <div>
 <p class="eyebrow"><span lang="ko">연구실 소개</span><span lang="en">ABOUT THE LAB</span></p><h2><span lang="ko">금속은 어떻게 변형되고<br>언제 파단될까요?</span><span lang="en">How do metals deform<br>and when do they fail?</span></h2><p class="alead"><span lang="ko">재료 시험으로 금속의 변형을 측정하고, 그 거동을 수식으로 표현합니다. 이를 유한요소해석에 적용해 성형 중 생기는 결함을 예측하고, AI로 원하는 형상을 얻기 위한 공정 조건을 찾습니다.</span><span lang="en">We measure how metals deform, describe their behavior with constitutive models, and implement these models in finite element simulations. We use the results to predict forming defects and find process settings with AI.</span></p><ul class="pillars">
 <li><i>01</i><b><span lang="ko">이론</span><span lang="en">Theory</span></b><span><span lang="ko">이방성·비대칭 소성 및 파단 모델링</span><span lang="en">Modeling of anisotropic plasticity and fracture</span></span></li>
@@ -1086,7 +1348,7 @@ html:has(.lb.on){overflow:hidden}
 <div class="band soft" id="latest"><div class="wrap"><div class="section-row"><div><p class="eyebrow"><span lang="ko">새 소식</span><span lang="en">LAB NEWS</span></p><h2><span lang="ko">연구실 소식</span><span lang="en">Latest news</span></h2></div><a class="more" href="#news" ><span lang="ko">소식 전체 보기</span><span lang="en">All news</span></a></div><div id="homeNews" class="news-list"></div></div></div>
 <div class="band " id="highlights"><div class="wrap"><p class="eyebrow"><span lang="ko">주요 성과</span><span lang="en">RESEARCH HIGHLIGHTS</span></p><h2><span lang="ko">최근 연구 하이라이트</span><span lang="en">Research highlights</span></h2><div class="hl" id="hl"></div>
 </div></div>
-<div class="band soft"><div class="wrap"><p class="eyebrow"><span lang="ko">연구 테마</span><span lang="en">RESEARCH THEMES</span></p><h2><span lang="ko">연구 분야</span><span lang="en">Research themes</span></h2><p class="lead"><span lang="ko">소재의 물성 평가부터 성형 공정 설계까지 일곱 가지 주제를 연구합니다.</span><span lang="en">Seven research themes span experimental mechanics, material modeling and manufacturing.</span></p><div class="themes" id="themesHome"></div>
+<div class="band soft labThemes"><div class="wrap"><p class="eyebrow"><span lang="ko">연구 테마</span><span lang="en">RESEARCH THEMES</span></p><h2><span lang="ko">연구 분야</span><span lang="en">Research themes</span></h2><p class="lead"><span lang="ko">소재의 물성 평가부터 성형 공정 설계까지 일곱 가지 주제를 연구합니다.</span><span lang="en">Seven research themes span experimental mechanics, material modeling and manufacturing.</span></p><div class="themes" id="themesHome"></div>
 </div></div>
 <div class="band paths"><div class="wrap"><div class="path-grid"><article><p class="eyebrow"><span lang="ko">기업·기관</span><span lang="en">INDUSTRY COLLABORATION</span></p><h2><span lang="ko">산학협력</span><span lang="en">Industry collaboration</span></h2><p><span lang="ko">시험과 해석이 필요한 제조 현장의 문제를 함께 검토합니다.</span><span lang="en">Discuss a manufacturing problem that requires testing, modeling or simulation.</span></p><a class="more" href="#industry" ><span lang="ko">협력 분야 보기</span><span lang="en">Explore collaboration</span></a></article><article><p class="eyebrow"><span lang="ko">학생 모집</span><span lang="en">JOIN OUR LAB</span></p><h2><span lang="ko">연구실 참여</span><span lang="en">Join our lab</span></h2><p><span lang="ko">학부연구생과 대학원생이 참여할 수 있는 연구 주제와 문의 방법을 안내합니다.</span><span lang="en">Explore undergraduate and graduate research opportunities and learn how to get in touch.</span></p><a class="more" href="#join" ><span lang="ko">학생 모집 안내</span><span lang="en">Research opportunities</span></a></article></div></div></div>
 <div class="band contact"><div class="wrap">
@@ -1111,7 +1373,7 @@ html:has(.lb.on){overflow:hidden}
 <div class="pi-record"><span lang="ko">지도교수 누적 연구 실적</span><span lang="en">Cumulative record of the principal investigator</span></div><div class="kpi dk">
 <section class="kg"><h4><span lang="ko">학술지 논문</span><span lang="en">Journal articles</span></h4><div class="kc"><div><b data-k="26" data-stat="c_SCIE">26</b><span>SCI(E)</span></div><div><b data-k="3" data-stat="c_SCOPUS">3</b><span>Scopus*</span></div><div><b data-k="10" data-stat="c_KCI">10</b><span>KCI</span></div></div></section>
 <section class="kg"><h4><span lang="ko">특허</span><span lang="en">Patents</span></h4><div class="kc"><div><b data-k="60">60</b><span><span lang="ko">출원</span><span lang="en">Filed</span></span></div><div><b data-k="33">33</b><span><span lang="ko">등록</span><span lang="en">Granted</span></span></div></div></section>
-<section class="kg sch"><h4>Google Scholar<small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
+<section class="kg sch"><h4><a href="https://scholar.google.com/citations?user=9wyjxv8AAAAJ" target="_blank" rel="noopener">Google Scholar <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg></a><small data-stat-date></small></h4><div class="kc"><div><b data-k="1068" data-stat="citations">1,068</b><span><span lang="ko">피인용</span><span lang="en">Citations</span></span></div><div><b data-k="17" data-stat="h_index">17</b><span>h-index</span></div></div></section>
 </div></div></div>
 
 <div class="band"><div class="wrap split">
@@ -1296,7 +1558,7 @@ html:has(.lb.on){overflow:hidden}
 </div>
 <div class="acta" style="margin-top:30px"><a class="more" href="#join" ><span lang="ko">연구실 참여 안내</span><span lang="en">Join the lab</span></a><a class="more" href="#industry" ><span lang="ko">산학협력 문의</span><span lang="en">Industry inquiries</span></a></div></div></div>
 </section>
-</main>
+</main><dialog id="modelViewer" aria-label="점진 판재 성형 / Incremental sheet forming"></dialog>
 
 <footer>
 <div class="fw">
@@ -1391,7 +1653,30 @@ b:[['3D-DIC와 역해석을 이용한 네킹 이후의 경화 곡선 및 파단 
 kw:['3D-DIC','Sub-size Testing','Inverse Identification','Modulus Degradation','Uncertainty'],p:[]});
 IMG.t7=IMG.g_dic;
 FC.push(['변형 집중과 파단을 평가하는 국부 변형률 계측','Local strain mapping for strain localization and fracture']);
-$('themesHome').innerHTML=TH.map((t,n)=>`<article class="theme"><div class="tfig img"><img src="${IMG['t'+(n+1)]}" alt="${t.en}" loading="lazy"></div><span class="tn">${L('연구 테마 '+(n+1),'Theme #'+(n+1))}</span><h3>${L(t.ko,t.en)}</h3><p>${L(t.sk,t.se)}</p><a class="more" href="#theme-${n+1}">${L('자세히 보기','read more')}</a></article>`).join('');
+/* Navigable research index. Use the same TH and IMG data as the long-form research page. */
+{
+ const root=$('themesHome'),number=i=>String(i+1).padStart(2,'0');
+ const rows=TH.map((t,i)=>`<button type="button" id="subject${i}" aria-controls="panel${i}" aria-expanded="${!i}"><span class="ixnum">${number(i)}</span><span>${L(t.ko,t.en)}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>`);
+ const panes=TH.map((t,i)=>`<article id="panel${i}" class="subjectpane" aria-labelledby="subject${i}" ${i?'hidden':''}><div class="subjectimg"><img src="${IMG['t'+(i+1)]}" alt="${FC[i][1].replaceAll('"','&quot;')}" loading="lazy"></div><div class="subjectbody"><div class="idx">${number(i)} <span> / 07</span></div><h3>${L(t.ko,t.en)}</h3><p>${L(t.sk,t.se)}</p><a class="more" href="#theme-${i+1}">${L('연구 내용과 논문 보기','Explore research and papers')}</a></div></article>`);
+ root.innerHTML=rows.map((row,i)=>row+panes[i]).join('');
+ const buttons=[...root.querySelectorAll('button')],panels=[...root.querySelectorAll('article')],compact=matchMedia('(max-width:760px)');
+ function activate(n){
+  if(buttons[n].getAttribute('aria-expanded')==='true')return;
+  buttons.forEach((b,i)=>{b.setAttribute('aria-expanded',i===n);panels[i].hidden=i!==n});
+  if(compact.matches){
+    const top=buttons[n].getBoundingClientRect().top;
+    if(top<74||top>innerHeight*.5)buttons[n].scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ buttons.forEach((b,i)=>{
+   b.onclick=()=>activate(i);
+   b.onkeydown=e=>{
+     const n=({ArrowUp:(i+6)%7,ArrowDown:(i+1)%7,Home:0,End:6})[e.key];
+     if(typeof n==='number'){e.preventDefault();buttons[n].focus({preventScroll:true});activate(n)}
+   };
+ });
+}
+
 const HL=[
 {img:'h_bar',th:6,tag:['스마트 엔지니어링','Smart engineering'],t:['FE-ANN으로 스태빌라이저 바 벤딩의 스프링백을 예측하고 보정','Predicting and compensating springback in stabilizer-bar bending with FE-ANN'],
  d:['벤딩 각도와 금형 이송량에 따른 스프링백·직경 감소·두께 변화를 FE 해석 60건으로 학습한 인공신경망으로 예측하고, 목표 각도에 맞는 지령 각도를 계산합니다.','A neural network trained on 60 FE cases predicts springback, diameter reduction and wall-thickness change from bending angle and die-feed offset, then computes the command angle for a target angle.'],
@@ -1526,7 +1811,7 @@ function byYear(rows){
   const buckets=axis.map(y=>rows.filter(p=>p.year===y).length),max=Math.max(1,...buckets);
   trends.innerHTML=axis.map((y,i)=>`<button type="button" data-y="${y}" aria-pressed="false" ${buckets[i]?'':'disabled'}><b>${buckets[i]}</b><i aria-hidden="true" style="height:${Math.round(62*buckets[i]/max)}px"></i><span>${y}</span></button>`).join('');
 }
-trends.addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(!b)return;year.value=b.dataset.y===year.value?'':b.dataset.y;render()});
+trends.addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(!b)return;year.value=b.dataset.y===year.value?'':b.dataset.y;editSearch()});
 function fitK(){document.querySelectorAll('.kpi').forEach(k=>{
   if(!k.offsetWidth)return;
   const base=44;
@@ -1550,7 +1835,7 @@ function reflectStats(counts){
     el.textContent=v.toLocaleString('en-US');
   });
   const stamp=validDate(stats.updated)?stats.updated.replace(/-/g,'.'):'';
-  document.querySelectorAll('[data-stat-date]').forEach(el=>el.innerHTML=stamp?L('· '+stamp+' 기준','· '+stamp):(stats.unavailable?L('· 내장값','· Saved values'):L('· 초기값','· Initial values')));
+  document.querySelectorAll('[data-stat-date]').forEach(el=>el.innerHTML=stamp?L('· '+stamp+' 기준','· '+stamp):(stats.unavailable?L('· 저장값','· Saved figures'):L('· 저장값','· Saved figures')));
   fitK();
 }
 function calc(){
@@ -1581,6 +1866,8 @@ function calc(){
   if(Array.isArray(stats.new_papers))stats.new_papers.forEach(p=>{if(p?.title&&['intl','dom'].includes(p.group))append(p,p.group,true)});
   for(const rs of Object.values(records))rs.sort((a,b)=>(b.year||0)-(a.year||0));
   reflectStats(counts);
+  // A hosted JSON refresh can move a paper between lists or update its title.
+  if(detail){openDetail(detail.hash);return}
   if(active!=='pat'){byYear(records[active]);render()}
 }
 function render(){
@@ -1592,7 +1879,7 @@ function render(){
   sorts.forEach(b=>{b.hidden=!canSort;b.setAttribute('aria-pressed',b.dataset.s===sort)});
   bar.querySelector('.sep').hidden=!canSort;
   trends.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));
-  visible=group.filter(r=>(!y||r.year===+y)&&(filter==='all'||r.key)&&(!query||norm([r.title,r.authors,r.venue,r.journal,r.year,r.doi,...(r.tags||[])].join(' ')).includes(query)));
+  visible=detail?.paper?group.filter(r=>r===detail.row):group.filter(r=>(!y||r.year===+y)&&(filter==='all'||r.key)&&(!query||norm([r.title,r.authors,r.venue,r.journal,r.year,r.doi,...(r.tags||[])].join(' ')).includes(query)));
   if(sort==='cite')visible.sort((a,b)=>(b.cited??-1)-(a.cited??-1)||(b.year||0)-(a.year||0));
   const planned=visible.filter(r=>r.planned).length,press=visible.filter(r=>r.press).length;
   count.innerHTML=L('총 '+visible.length+'건',visible.length+(visible.length===1?' record':' records'));
@@ -1659,33 +1946,67 @@ async function copyText(b,text){
 }
 ul.addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
-  if(b.dataset.act==='reset'){reset();render();q.focus();return}
+  if(b.dataset.act==='reset'){reset();editSearch();q.focus();return}
   const p=visible[+b.closest('li').dataset.pos];if(!p)return;
   if(b.dataset.act==='copy')copyText(b,citation(p));
   else if(b.dataset.act==='bib')bibtex(p);
 });
 function reset(){filter='all';sort='year';year.value='';q.value=''}
-q.addEventListener('input',render);year.addEventListener('change',render);
-filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;render()}));
+// Legacy #paper-N numbers belong to the embedded bibliography, never to a
+// sorted, refreshed or filtered list. Resolve the live record by DOI or title.
+let detail=null;
+function openDetail(hash){
+  const index=hash.match(/^paper-(\d+)$/)?.[1];
+  const paper=index!=null&&allPapers[+index],conference=Object.hasOwn(confLinks,hash);
+  if(!paper&&!conference){
+    if(detail){detail=null;reset();render()}
+    return null;
+  }
+  let g=conference?'ic':+index<PUBDATA.international.length?'intl':'dom',row;
+  if(paper){
+    const title=norm(paper.title),doi=(doiText(paper.doi)||doiText(DOIS[paper.title])).toLowerCase();
+    const pairs=['intl','dom'].flatMap(tab=>records[tab].map(r=>[tab,r]));
+    const match=(doi&&pairs.find(([,r])=>r.doi.toLowerCase()===doi))||pairs.find(([,r])=>norm(r.title)===title);
+    if(match)[g,row]=match;
+  }
+  detail={hash,paper:!!paper,row};
+  select(g,conference?confLinks[hash]:row?.title||paper.title);
+  return g;
+}
+function replaceTab(g){
+  const hash='#pub-'+g;
+  if(hash===location.hash)return;
+  window.lastLocation=hash;
+  try{history.replaceState(history.state,'',hash)}catch{location.hash=hash}
+}
+function editSearch(){
+  if(detail){detail=null;replaceTab(active)}
+  render()
+}
+q.addEventListener('input',editSearch);year.addEventListener('change',editSearch);
+filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;editSearch()}));
 sorts.forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.s;render()}));
-function select(g){
+function select(g,title){
   if(!['intl','dom','ic','dc','pat'].includes(g))return;
-  if(active!==g)reset();active=g;
+  if(active!==g||title!==undefined)reset();
+  if(title!==undefined)q.value=String(title||'');
+  active=g;
   tabs.querySelectorAll('button[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===g));
   $('patPane').hidden=g!=='pat';pane.hidden=g==='pat';
   if(g!=='pat'){byYear(records[g]);render()}
 }
 tabs.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>{
-  const g=b.dataset.t;select(g);
-  const hash='#pub-'+g;
-  if(location.hash.startsWith('#pub')&&hash!==location.hash){try{history.replaceState(null,'',hash)}catch{location.hash=hash}}
+  const g=b.dataset.t,wasDetail=!!detail;
+  detail=null;
+  if(wasDetail||location.hash.startsWith('#pub'))replaceTab(g);
+  select(g,wasDetail?'':undefined)
 }));
 function show(g,title=''){
   if(!['intl','dom','ic','dc','pat'].includes(g))return;
   const h='#pub-'+g;
+  detail=null;
   if(location.hash!==h)location.hash=h;
-  reset();select(g);
-  if(g!=='pat'){q.value=String(title||'');render()}
+  select(g,title)
 }
 async function refresh(){
   if(!/^https?:$/.test(location.protocol))return;
@@ -1704,7 +2025,9 @@ window.steamPubs={
     const pending=new Set([...records.intl,...records.dom].filter(p=>p.auto).map(p=>norm(p.title)));
     return Array.isArray(stats.new_papers)?stable(stats.new_papers.filter(p=>p&&['intl','dom'].includes(p.group)&&pending.delete(norm(p.title)))):[];
   },
-  getTab:()=>active,show,ready:refresh()
+  getTab:()=>active,show,openDetail,
+  clearSearch:()=>{if(!detail){q.value='';year.value='';filter='all';render()}},
+  ready:refresh()
 };
 }
 
@@ -1739,8 +2062,8 @@ const show=k=>{cur=(k+figs.length)%figs.length;figs.forEach((f,i)=>f.dataset.pos
 [...dots.children].forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));
 document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('.dots'))return;show(cur+1);restart()});
 const tick=()=>{show(cur+1);rots.forEach(r=>{r.el.classList.add('out');setTimeout(()=>{r.i=(r.i+1)%r.w.length;r.el.textContent=r.w[r.i];r.el.classList.remove('out')},350)})};
-const restart=()=>{clearInterval(tm);if(!red)tm=setInterval(()=>{if(!document.hidden&&document.getElementById('deck').getBoundingClientRect().bottom>0&&document.getElementById('deck').getBoundingClientRect().top<innerHeight)tick()},6200)};
-show(0);restart();}
+const restart=()=>{clearInterval(tm);if(!red)tm=setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('still')&&!document.getElementById('deck').matches(':hover,:focus-within')&&document.getElementById('deck').getBoundingClientRect().bottom>0&&document.getElementById('deck').getBoundingClientRect().top<innerHeight)tick()},6200)};
+show(1);restart();}
 
 /* Local news and team directory, with optional hosted updates */
 const htmlSafe=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1779,8 +2102,8 @@ function renderLab(){
  });
  const row=m=>`<article><small>${L(...roles[m.role])}</small><h3>${trans(m.ko,m.en)}</h3><p>${trans(m.topicKo,m.topicEn)}</p></article>`;
  const team=data.members.filter(m=>m.role!=='alumni'),alum=data.members.filter(m=>m.role==='alumni');
- $('researchers').innerHTML=team.map(row).join('')||'<p class="teamEmpty">'+L('구성원 소개를 준비하고 있습니다.','Member profiles are coming soon.')+'</p>';$('pastMembers').innerHTML=alum.map(row).join('');
- $('alumni').hidden=!alum.length;
+ $('researchers').innerHTML=team.map(row).join('');$('pastMembers').innerHTML=alum.map(row).join('');
+ $('researchers').hidden=!team.length;$('alumni').hidden=!alum.length;
  document.querySelector('a[href="#alumni"]').parentElement.hidden=!alum.length;
  if(location.hash==='#alumni'&&alum.length)$('alumni').scrollIntoView();
 }
@@ -1850,16 +2173,7 @@ const route=()=>{
  if(h==='mainarea'){history.replaceState(null,'',window.lastLocation||'#home');$('mainarea').focus();return}
  window.lastLocation='#'+h;
  if(lb.classList.contains('on'))closeLb();
- const target=h.match(/^paper-(\d+)$/)?.[1];
- if((target!=null&&allPapers[+target])||Object.hasOwn(confLinks,h)){
-  const conf=Object.hasOwn(confLinks,h);
-  const g=conf?'ic':+target<PUBDATA.international.length?'intl':'dom',query=conf?confLinks[h]:allPapers[+target].title;
-  try{history.replaceState(null,'','#pub-'+g)}catch{}
-  window.steamPubs.show(g,query);
-  if(location.hash==='#pub-'+g)route();
-  return
- }
- const pt=h.match(/^pub-(intl|dom|ic|dc|pat)$/)?.[1];
+ const pt=window.steamPubs.openDetail(h)||h.match(/^pub-(intl|dom|ic|dc|pat)$/)?.[1];
  const v=pt?'publications':Object.hasOwn(alias,h)?alias[h]:views.some(x=>x.dataset.view===h)?h:'home';
  views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));
  document.querySelectorAll('.menu>li>a').forEach(a=>{if(a.dataset.v===(v==='gallery'?'news':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1883,8 +2197,7 @@ document.addEventListener('click',e=>{
  if(a.closest('header')){
   collapse();a.blur();
   if(a.hash==='#publications'||a.hash.startsWith('#pub-')){
-    $('q').value=''; $('pubYear').value='';
-    document.querySelector('.fbar [data-f=all]').click()
+    window.steamPubs.clearSearch()
   }
  }
  if(a.hash===location.hash&&a.id!=='skipmain'){e.preventDefault();if(a.hash.startsWith('#pub-')&&a.hash!=='#pub-pat')window.steamPubs.show(a.hash.slice(5));route()}
@@ -2130,17 +2443,21 @@ window.addEventListener('hashchange',routeEditor);window.addEventListener('steam
 const cp=$('cp');const cpTxt=cp.innerHTML;cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('npark@ulsan.ac.kr');cp.innerHTML=L('복사됨','Copied')}catch(e){cp.innerHTML=L('복사 실패','Failed')}setTimeout(()=>cp.innerHTML=cpTxt,1600)});
 /* hero: incremental sheet forming of an automotive outer door panel + live FLD */
 const cv=document.getElementById('mesh'),ctx=cv.getContext('2d');
-const stops=[[43,76,201],[37,182,201],[93,209,107],[244,210,60],[229,72,47]];
+const stops=[[21,77,221],[16,192,235],[70,221,141],[255,217,51],[255,68,30]];
 const cmap=(v,k,a)=>{v=Math.max(0,Math.min(.999,v))*4;const i=Math.floor(v),t=v-i,A=stops[i],B=stops[i+1];return `rgba(${A.map((x,j)=>Math.round(Math.min(255,(x+(B[j]-x)*t)*k))).join(',')},${a})`};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NX=72,NY=46,UM=1.2,AX=1.25,AY=.78,DM=.27,WALL=.46,NL=16,CYCLE=17000,HOLD=2800,SCAN=2200,DMM=40;
 const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const sup=(u,v)=>Math.pow(Math.pow(Math.abs(u),4)+Math.pow(Math.abs(v),4),.25);
 const zf=(u,v)=>{const s=sup(u,v),w=ss((1-s)/WALL);let z=-DM*w*(1+.16*(1-u*u));z-=.035*w*Math.exp(-Math.pow((v-.34)/.05,2));z-=.05*Math.exp(-((u-.5)*(u-.5)/.012+(v-.08)*(v-.08)/.004));return z};
-const K=.02,zc=(u,v,d)=>{const a=-zf(u,v),b=d+1e-4;return K*Math.log(Math.exp(-a/K)+Math.exp(-b/K))};
-let W=0,H=0,cx=0,cy=0,sc=1,vis=true,raf=0,lastT=performance.now(),mx=0,my=0,px=0,py=0;
+const K=.009,zc=(u,v,d)=>{
+ const a=Math.max(0,-zf(u,v));
+ return -Math.max(0,Math.min(a,d)-K*Math.log1p(Math.exp(-Math.abs(a-d)/K))*(1-Math.exp(-Math.min(a,d)/K)));
+};
+let surface='strain',azimuth=-.405,elevation=.977,zoom=1;
+let W=0,H=0,cx=0,cy=0,sc=1,vis=true,raf=0,lastT=performance.now();
 const $h=id=>document.getElementById(id),hL=$h('hLvl'),hD=$h('hDepth'),hE1=$h('hE1'),hE2=$h('hE2'),hM=$h('hMargin'),hF=$h('hFld'),fx=hF.getContext('2d');
-const resize=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;const d=Math.min(devicePixelRatio||1,1.8);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);sc=Math.min(W*.274,H*.45);cx=W*.5;cy=H*.494;
+const resize=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;const d=Math.min(Math.max(1.5,devicePixelRatio||1),2,2100/W);cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);cx=W*.5;cy=H*.492;
 if(hF.clientWidth){hF.width=hF.clientWidth*d;hF.height=hF.clientHeight*d;fx.setTransform(d,0,0,d,0,0)}
 frame(performance.now())};
 const proj=(x,y,z,a,el)=>{const ca=Math.cos(a),sa=Math.sin(a),X=x*ca-y*sa,Y=x*sa+y*ca;return [cx+X*sc,cy-(Y*Math.sin(el)*.7+z*Math.cos(el)*1.6)*sc,Y*Math.cos(el)-z*Math.sin(el)]};
@@ -2148,8 +2465,9 @@ const onPath=(s,ph)=>{const c=Math.cos(ph),n=Math.sin(ph);return [Math.sign(c)*M
 const FFL=e2=>.98-.9*e2,FLC=e2=>e2<0?.3-1.0*e2:.3+.45*e2;
 function frame(now){
  if(!W)return;const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
- px+=(mx-px)*.04;py+=(my-py)*.04;
- const tt=timeInCycle,p=Math.min(1,tt/(CYCLE-HOLD)),ang=-.39+.09*Math.sin(tt/CYCLE*2*Math.PI)+px*.22,el=.98-py*.22,reveal=1;
+ const tt=timeInCycle,p=Math.min(1,tt/(CYCLE-HOLD)),ang=azimuth,el=elevation;
+ const extent=UM*(AX*Math.abs(Math.sin(ang))+AY*Math.abs(Math.cos(ang)))*Math.sin(el)*.7;
+ sc=zoom*Math.min(W*.263,H*.421/Math.max(.856,extent));
  const lv=Math.min(NL-1,Math.floor(p*NL)),lp=Math.min(1,p*NL-lv),depth=DM*1.2*Math.min(1,(lv+lp)/NL);
  ctx.clearRect(0,0,W,H);
  const gg=ctx.createRadialGradient(cx,cy+sc*.2,0,cx,cy+sc*.2,sc*2.2);gg.addColorStop(0,'rgba(95,130,255,.24)');gg.addColorStop(.5,'rgba(37,182,201,.06)');gg.addColorStop(1,'rgba(95,130,255,0)');ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
@@ -2158,28 +2476,62 @@ function frame(now){
  for(let i=0;i<=NX;i++){const r1=[],r2=[];for(let j=0;j<=NY;j++){const a=G[Math.max(0,i-1)][j],b=G[Math.min(NX,i+1)][j],c=G[i][Math.max(0,j-1)],d=G[i][Math.min(NY,j+1)];
   const gx=(b[2]-a[2])/(b[0]-a[0]),gy=(d[2]-c[2])/(d[1]-c[1]),sl=Math.min(1.06,Math.atan(Math.hypot(gx,gy)*1.5)),e3=Math.log(Math.max(.25,Math.cos(sl)));
   const u=G[i][j][3],v=G[i][j][4],u4=u**4,v4=v**4,cn=(u4+v4)>1e-6?1-Math.abs(u4-v4)/(u4+v4):0,e2=-e3*.5*cn;r1.push(-e3-e2);r2.push(e2)}E1.push(r1);E2.push(r2)}
+  /* A stylized studio reflection on the deformed sheet. The colors in the
+    strain view use the illustrative strain field calculated above. */
+ const cosA=Math.cos(ang),sinA=Math.sin(ang);
+ const shadow=ctx.createRadialGradient(cx,cy+sc*.27,0,cx,cy+sc*.22,sc*1.65);
+ shadow.addColorStop(0,'#010b22aa');shadow.addColorStop(1,'#020c2200');
+ ctx.save();ctx.translate(cx,cy);ctx.scale(1,.38);ctx.translate(-cx,-cy);ctx.fillStyle=shadow;ctx.fillRect(0,-H,W,H*3);ctx.restore();
+ const silver=(nx,ny,nz,x,y,fr)=>{
+   const a=nx*cosA-ny*sinA,b=nx*sinA+ny*cosA;
+   const r=(a*.71+b*.44+nz*.08)*4.1+(.58*x-.34*y)*1.7+el*.33;
+   const t=Math.cos(r),o=Math.sin(r*2+.82);
+   const spec=86*Math.pow(Math.max(0,t*.5+.5),18)+44*Math.pow(Math.max(0,o),10);
+   const z=86+28*t+22*o+26*nz+spec-40*b;
+   const l=Math.min(248,(fr&&surface!=='metal'?.64:1)*z);
+   return 'rgb('+Math.round(l*.87)+','+Math.round(l*1.01+5)+','+Math.round(l*1.08+14)+')';
+ };
+
  const quads=[];for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const a=G[i][j],b=G[i+1][j],c=G[i+1][j+1],e=G[i][j+1];
   const ux=c[0]-a[0],uy=c[1]-a[1],uz=c[2]-a[2],vx=b[0]-e[0],vy=b[1]-e[1],vz=b[2]-e[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;if(nz<0){nx=-nx;ny=-ny;nz=-nz}
   const light=Math.max(0,nx*-.32+ny*-.35+nz*.93),spec=Math.pow(Math.max(0,nx*-.15+ny*-.35+nz*.92),36);
   const frame_=Math.abs(a[3])>1.07||Math.abs(a[4])>1.07||Math.abs(c[3])>1.07||Math.abs(c[4])>1.07;
   const eq=(E1[i][j]+E1[i+1][j+1])/2;
-  const P=[a,b,c,e].map(q=>proj(q[0],q[1],q[2],ang,el));quads.push([(P[0][2]+P[1][2]+P[2][2]+P[3][2])/4,P,eq/.8,.64+.48*light+spec*.45,(a[3]+UM)/(2*UM)<reveal,frame_])}
- quads.sort((u,v)=>v[0]-u[0]);ctx.lineWidth=.45;
- for(const [,P,s,k,on,fr] of quads){ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(let n=1;n<4;n++)ctx.lineTo(P[n][0],P[n][1]);ctx.closePath();
-  if(fr){const g=Math.round(42+49*k);ctx.fillStyle=`rgb(${g},${g+26},${g+50})`;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)'}
-  else if(on){ctx.fillStyle=cmap(s,Math.min(1.25,k),1);ctx.fill();ctx.strokeStyle='rgba(4,10,38,.45)'}
-  else{ctx.fillStyle='rgba(14,22,60,.35)';ctx.fill();ctx.strokeStyle='rgba(120,170,255,.35)'}ctx.stroke()}
+  const P=[a,b,c,e].map(q=>proj(q[0],q[1],q[2],ang,el));quads.push([(P[0][2]+P[1][2]+P[2][2]+P[3][2])/4,P,eq/.8,.64+.48*light+spec*.45,frame_,nx,ny,nz,a[0]*cosA-a[1]*sinA,a[0]*sinA+a[1]*cosA,i,j])}
+ quads.sort((u,v)=>v[0]-u[0]);
+ ctx.lineJoin='round';
+ const hull=[[0,0],[NX,0],[NX,NY],[0,NY]].map(([i,j])=>proj(...G[i][j].slice(0,3),ang,el));
+ function outline(offset){
+    ctx.beginPath();hull.forEach(([x,y],i)=>{if(i)ctx.lineTo(x,y+offset);else ctx.moveTo(x,y+offset)});ctx.closePath();
+ }
+ ctx.save();outline(3.5);ctx.fillStyle='#041638';ctx.shadowColor='#06102c';ctx.shadowBlur=15;ctx.shadowOffsetY=7;ctx.fill();ctx.restore();
+ ctx.lineWidth=1;for(let l=3;l>0;l--){outline(l);ctx.strokeStyle=['','#678aa5','#183c5e','#69acc9'][l];ctx.stroke()}
+ for(const [,P,s,k,fr,nx,ny,nz,x,y,i,j] of quads){
+    ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(let n=1;n<4;n++)ctx.lineTo(P[n][0],P[n][1]);ctx.closePath();
+    if(surface==='wire'){
+      ctx.fillStyle=fr?'#0e2841':'#09234a';ctx.fill();
+      ctx.strokeStyle=fr?'#3a7e9e':'rgba(77,228,252,'+Math.min(.92,.36+.57*s)+')';ctx.lineWidth=.59;
+    }else if(fr||surface==='metal'){
+      ctx.fillStyle=silver(nx,ny,nz,x,y,fr);ctx.fill();
+      ctx.strokeStyle=surface==='metal'?ctx.fillStyle:'rgba(7,29,52,.58)';ctx.lineWidth=surface==='metal'?1.15:.55;
+    }else{
+      ctx.fillStyle=cmap(s,Math.min(1.18,k),1);ctx.fill();
+      ctx.strokeStyle='rgba(0,19,72,.48)';ctx.lineWidth=W<420?.38:.54;
+    }
+    ctx.stroke();
+ }
+ outline(0);ctx.lineWidth=.86;ctx.strokeStyle=surface==='wire'?'#6feaff':'#b5e5fa';ctx.stroke();
  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
- if(reveal<1){const u=-UM+2*UM*reveal;ctx.beginPath();for(let j=0;j<=NY;j++){const v=-UM+2*UM*j/NY,q=proj(u*AX,v*AY,zc(u,v,depth)+.01,ang,el);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.strokeStyle='rgba(185,215,255,.95)';ctx.lineWidth=2.5;ctx.shadowColor='#6fe0f2';ctx.shadowBlur=18;ctx.stroke();ctx.shadowBlur=0}
+
  /* completed contour tool paths + active one */
  let tip=null;
  for(let k=0;k<=lv;k++){const s=1-WALL*((k+1)/NL)*.96,act=k===lv,M=act?Math.max(2,Math.floor(lp*120)):120;ctx.beginPath();
   for(let n=0;n<=M;n++){const ph=n/120*2*Math.PI+Math.PI*.25,[u,v]=onPath(s,ph),q=proj(u*AX,v*AY,zc(u,v,depth)+.012,ang,el);n?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);if(act&&n===M)tip=q}
-  ctx.strokeStyle=act?'rgba(255,236,170,.9)':`rgba(255,236,170,${.06+.13*k/NL})`;ctx.lineWidth=act?1.8:1;if(act){ctx.shadowColor='#ffd27a';ctx.shadowBlur=12}ctx.stroke();ctx.shadowBlur=0}
+  ctx.strokeStyle=act?(surface==='strain'?'#ffe99b':'#51f0fc'):`rgba(222,240,255,${surface==='strain'?(.038+.07*k/NL):.035})`;ctx.lineWidth=act?1.65:.9;if(act){ctx.shadowColor='#ffd27a';ctx.shadowBlur=12}ctx.stroke();ctx.shadowBlur=0}
 
   ctx.restore();
   if(tip&&p<1){
-    const x=tip[0],y=tip[1],r=Math.max(sc*.042,4),yt=Math.max(r*2.8+6,y-sc*.94);
+    const x=tip[0],y=tip[1],r=Math.max(sc*.047,4),yt=Math.max(r*2.8+6,y-sc*.94);
     ctx.save();
     const metal=ctx.createLinearGradient(x-r,0,x+r,0);
     [['0','#697987'],['.22','#bfcddd'],['.39','#f8fcff'],['.72','#92a8bf'],['1','#40526a']].forEach(([f,c])=>metal.addColorStop(+f,c));
@@ -2191,6 +2543,18 @@ function frame(now){
     ctx.globalCompositeOperation='lighter';
     const halo=ctx.createRadialGradient(x,y,0,x,y,r*2.5);halo.addColorStop(0,'#ffc362');halo.addColorStop(.24,'#fd752586');halo.addColorStop(1,'#fe9b3900');ctx.fillStyle=halo;ctx.fillRect(x-r*3,y-r*3,r*6,r*6);ctx.restore()
   }
+  if(W>465&&H>235){
+    const a=38,b=H-41;
+    ctx.save();ctx.translate(a,b);ctx.font='550 10px Archivo, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=1.3;
+    for(const [x,y,z,color,label] of [[1,0,0,'#ff9986','X'],[0,1,0,'#88ead0','Y'],[0,0,1,'#a7c7ff','Z']]){
+      const tx=(x*cosA-y*sinA)*21,ty=-((x*sinA+y*cosA)*Math.sin(el)*.79+z)*21;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(tx,ty);ctx.strokeStyle=color;ctx.stroke();
+      ctx.beginPath();ctx.arc(tx,ty,1.8,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+      ctx.fillText(label,tx*1.49,ty*1.49);
+    }
+    ctx.beginPath();ctx.arc(0,0,2.7,0,Math.PI*2);ctx.fillStyle='#d4f7ff';ctx.fill();ctx.restore();
+  }
+
   const showing=(depth/DM/1.2*DMM).toFixed(1);
   slider.value=showing;slider.style.setProperty('--value',showing/DMM*100+'%');$('outerDepth').textContent=showing+' mm';
   if(panel.hidden)return;
@@ -2211,8 +2575,9 @@ function frame(now){
 const controls=$('playBtn'),slider=$('stageRange'),panel=$('demoPanel');
 let timeInCycle=(CYCLE-HOLD)*.78,playing=!reduce,prevDraw=0,previous=0;
 function playState(){
+ document.documentElement.classList.toggle('still',!playing);
  controls.innerHTML=playing?'<svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15"><path d="M4 1L15 8 4 15Z"/></svg>';
- const t=playing?'일시정지 / Pause':'재생 / Play';controls.setAttribute('aria-label',t);controls.title=t;
+ const t=playing?'일시정지 / Pause':'재생 / Play';controls.setAttribute('aria-label',t);controls.title=playing?'화면 움직임 일시정지 / Pause motion':'화면 움직임 재생 / Play motion';
 }
 function redraw(now){
  raf=0;
@@ -2226,12 +2591,118 @@ function requeue(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0;if(vis&&pla
 controls.onclick=()=>{playing=!playing;playState();requeue()};
 slider.addEventListener('input',()=>{playing=false;playState();requeue();timeInCycle=(CYCLE-HOLD)*(+slider.value/DMM);frame(performance.now())});
 $('fldBtn').onclick=()=>{panel.hidden=!panel.hidden;$('fldBtn').setAttribute('aria-expanded',!panel.hidden);resize()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)$('fldBtn').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();$('fldBtn').click()}});
 const heroRO=new ResizeObserver(()=>{resize();requeue()});heroRO.observe(cv);
 const heroIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting;requeue()});heroIO.observe(cv);
 document.addEventListener('visibilitychange',requeue);
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||reduce)return;const r=cv.getBoundingClientRect();mx=e.clientX/r.width-.5;my=e.clientY/r.height-.5});
-cv.addEventListener('pointerleave',()=>{mx=0;my=0});
+/* Sheet viewpoint and surface controls */
+{
+ const stage=$('stage'),home=stage.parentElement,viewer=$('modelViewer'),exp=$('expandModel');
+ const update=()=>frame(performance.now());
+ const rotate=(a,e)=>{azimuth=a; elevation=Math.max(.49,Math.min(1.38,e));update()};
+ const setZoom=z=>{
+    zoom=Math.max(.75,Math.min(2.25,z));
+    $('zoomValue').value=Math.round(zoom*100)+'%';
+    $('zoomIn').disabled=zoom>=2.25;
+    $('zoomOut').disabled=zoom<=.75;
+    update();
+ };
+ $('zoomIn').onclick=()=>setZoom(zoom+.25);
+ $('zoomOut').onclick=()=>setZoom(zoom-.25);
+ $('homeAngle').onclick=()=>{if(zoom!==1)setZoom(1);rotate(-.405,.977)};
+ const startButtons=[...stage.querySelectorAll('[data-surface]')];
+ for(const btn of startButtons)btn.onclick=()=>{
+   surface=btn.dataset.surface;
+   for(const b of startButtons)b.setAttribute('aria-pressed',btn===b);
+   $('strainScale').hidden=surface!=='strain';update()
+ };
+ let drag=null;
+ cv.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    drag={x:e.clientX,y:e.clientY,a:azimuth,b:elevation,id:e.pointerId};
+    cv.setPointerCapture(e.pointerId);cv.classList.add('dragging');
+ });
+ cv.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    rotate(drag.a+(e.clientX-drag.x)*4.3/W,drag.b-(e.clientY-drag.y)*1.1/H)
+ });
+ const stop=e=>{if(drag?.id===e.pointerId){drag=null;cv.classList.remove('dragging')}};
+ for(const type of ['pointerup','lostpointercapture','pointercancel'])cv.addEventListener(type,stop);
+ cv.addEventListener('dblclick',()=>$('homeAngle').click());
+ cv.addEventListener('keydown',e=>{
+    const repeat=e.shiftKey ? .38 : .15;
+    if(e.key==='Home')$('homeAngle').click();
+    else if(e.key==='ArrowRight'||e.key==='ArrowLeft')rotate(azimuth+(e.key==='ArrowRight'?repeat:-repeat),elevation);
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown')rotate(azimuth,elevation+(e.key==='ArrowUp'?repeat:-repeat));
+    else return;e.preventDefault()
+ });
+ const expandIcon=exp.innerHTML;
+ function sizeButton(large){
+   exp.setAttribute('aria-expanded',large);
+   exp.title=large?'닫기 / Close':'크게 보기 / Expand model';
+   exp.setAttribute('aria-label',exp.title);
+   exp.innerHTML=large?'<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>':expandIcon;
+ }
+ sizeButton(false);
+ const restore=()=>{
+    if(stage.parentElement!==viewer)return;
+    zoom=1;home.appendChild(stage);home.style.removeProperty('min-height');sizeButton(false);
+    document.documentElement.classList.remove('viewingSheet');
+    resize();requeue();if(location.hash==='#home'||!location.hash)exp.focus({preventScroll:true});
+ };
+ exp.onclick=()=>{
+    if(viewer.open){viewer.close();restore();return}
+    home.style.minHeight=home.offsetHeight+'px';
+    document.documentElement.classList.add('viewingSheet');
+    viewer.appendChild(stage);sizeButton(true);viewer.showModal();exp.focus({preventScroll:true});resize();setZoom(innerWidth<600?1.1:1);requeue();
+ };
+ viewer.addEventListener('close',restore);
+ viewer.addEventListener('click',e=>{if(e.target===viewer){viewer.close();restore()}});
+ window.addEventListener('hashchange',()=>{if(viewer.open){viewer.close();restore()}});
+}
+/* Topic navigation and mobile sections */
+{
+ const rail=$('researchIndex');
+ function availability(){
+    $('backTags').disabled=rail.scrollLeft<=1;
+    $('nextTags').disabled=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<=1;
+ }
+ for(const [k,id] of [[1,'nextTags'],[-1,'backTags']])$(id).onclick=()=>rail.scrollBy({left:k*rail.clientWidth*.76,behavior:reduce?'instant':'smooth'});
+ rail.onscroll=availability;new ResizeObserver(availability).observe(rail);availability();
+ const menu=$('menu'),burger=$('burger'),sections=[];
+ for(const [i,list] of [...menu.querySelectorAll('.sub')].entries()){
+   const anchor=list.parentElement.firstElementChild,button=document.createElement('button');
+   if(!list.id)list.id='subnav'+i;
+   button.type='button';button.className='moreNav';
+   button.setAttribute('aria-controls',list.id);button.setAttribute('aria-expanded','false');
+   button.setAttribute('aria-label',anchor.querySelector('[lang=ko]').textContent+' 하위 메뉴 / '+anchor.querySelector('[lang=en]').textContent+' submenu');
+   button.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m4 7 6 6 6-6"/></svg>';
+   list.before(button);sections.push(button);
+   button.onclick=()=>{
+     const open=button.getAttribute('aria-expanded')!=='true';
+     for(const b of sections)b.setAttribute('aria-expanded',b===button&&open);
+     if(open)button.scrollIntoView({block:'nearest',behavior:'instant'})
+   };
+ }
+ new MutationObserver(()=>{if(!menu.classList.contains('open'))sections.forEach(b=>b.setAttribute('aria-expanded','false'))}).observe(menu,{attributes:true,attributeFilter:['class']});
+ burger.addEventListener('click',()=>{if(menu.classList.contains('open'))menu.scrollTop=0});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&menu.classList.contains('open')){collapse();burger.focus()}
+ },true);
+}
+/* A family of design curves like the contours of a formed blank. */
+{
+ const curves=document.querySelector('.formingLines');let lines='';
+ for(let j=0;j<=25;j++){
+   const t=j/25;
+   lines+='<path d="M -20 '+(88+174*t)+' C 177 '+(326+45*t)+' 391 '+(172-74*t)+' 610 '+(214+90*t)+' S 930 '+(356-182*t)+' 1195 '+(203+88*t)+' Q 1360 '+(154+105*t)+' 1490 '+(36+172*t)+'"/>';
+ }
+ curves.innerHTML=lines;
+ document.querySelectorAll('.pagehead').forEach(head=>{
+   const set=curves.cloneNode(true);set.classList.add('onSub');head.prepend(set);
+ });
+}
+
 playState();resize();requeue();
 }
 </script>
