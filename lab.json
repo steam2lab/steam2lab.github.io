@@ -1,0 +1,50 @@
+{
+  "news": [
+    {
+      "date": "2026-12",
+      "type": "paper",
+      "ko": "프레스·점진 성형으로 판재 모서리를 다듬는 공구 형상 연구",
+      "en": "How tool geometry shapes sharp edges in hybrid sheet forming",
+      "bodyKo": "한국정밀공학회지 12월호에 실린 연구입니다. 프레스로 예비 성형한 스테인리스 판재에 세 가지 형상의 공구를 적용하고 모서리의 형상 편차를 비교했습니다.",
+      "bodyEn": "The December issue of JKSPE features a comparison of three tools for refining the edges of press-formed stainless steel sheets by incremental forming.",
+      "href": "https://doi.org/10.7736/JKSPE.026.00095"
+    },
+    {
+      "date": "2026-11",
+      "type": "award",
+      "ko": "튜브 벤딩 예측 논문, 한국정밀공학회지 편집위원장 추천 논문 선정",
+      "en": "JKSPE Editor-in-Chief’s Choice for the study on tube bending",
+      "bodyKo": "유한요소해석 결과로 학습한 인공신경망을 이용해 스태빌라이저 바의 스프링백과 단면 변형을 예측한 논문이 11월호 추천 논문으로 선정되었습니다.",
+      "bodyEn": "Our study on predicting springback and cross-sectional deformation in stabilizer bars with a neural network trained on finite element results was selected for the November issue.",
+      "href": "https://doi.org/10.7736/JKSPE.026.00083"
+    },
+    {
+      "date": "2026-11",
+      "type": "conference",
+      "ko": "ICEM–iDICs 2026에서 탄성계수 저하와 동적 변형 시효 연구 발표",
+      "en": "Two studies on material characterization at ICEM–iDICs 2026",
+      "bodyKo": "베트남 호찌민에서 열린 공동 학술대회에서 단일 인장시험을 이용한 탄성계수 저하 평가와 조선용 AH36 강의 고온·고속 변형 거동에 관한 연구를 발표했습니다.",
+      "bodyEn": "Presentations in Ho Chi Minh City covered Young’s modulus degradation from a single tensile test and dynamic strain aging in AH36 steel at elevated temperatures and high strain rates.",
+      "href": "#idics-2026"
+    },
+    {
+      "date": "2026-10",
+      "type": "conference",
+      "ko": "ICTP 2026에서 알루미늄 튜브 굽힘 시 국부 냉각 효과 발표",
+      "en": "Localized cooling during aluminum tube bending at ICTP 2026",
+      "bodyKo": "제주에서 열린 국제소성가공학회에서 AA6061-T6 튜브의 인장 굽힘 중 국부 냉각이 두께 감소와 표면 상태에 미치는 영향을 다뤘습니다.",
+      "bodyEn": "The presentation in Jeju examined how localized subzero cooling affects wall thinning and surface integrity during stretch bending of AA6061-T6 tubes.",
+      "href": "#ictp-2026"
+    },
+    {
+      "date": "2026-06",
+      "type": "conference",
+      "ko": "PRESM 2026에서 AA6061-T6 합금의 저온 변형 거동 발표",
+      "en": "Low-temperature deformation of AA6061-T6 at PRESM 2026",
+      "bodyKo": "싱가포르에서 열린 학술대회에서 알루미늄 합금이 저온과 초저온에서 변형되는 과정과 미세조직의 변화를 소개했습니다.",
+      "bodyEn": "The study presented in Singapore examined the deformation and microstructural mechanisms of an aluminum alloy at subzero and cryogenic temperatures.",
+      "href": "#presm-2026"
+    }
+  ],
+  "members": []
+}
