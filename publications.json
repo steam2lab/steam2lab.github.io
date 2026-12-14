@@ -16,6 +16,16 @@
    "key": false
   },
   {
+   "year": 2025,
+   "title": "Plastic deformation of ultra-thin commercial-pure titanium sheets under equi-biaxial tension loading",
+   "authors": "Hou, Y.*, Trask, M., Korkolis, Y.P., Min, J., Park, N., Tekkaya, A.E.",
+   "venue": "Journal of Physics: Conference Series, 3104(1), 012039",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
    "year": 2024,
    "title": "A generalized, computationally versatile plasticity model framework – Part II: Theory and verification focusing on shear anisotropy",
    "authors": "Hou, Y.*, Min, J., Ha, J., Park, N.*, Lee, M.G.",
@@ -72,6 +82,16 @@
    "doi": "10.1016/j.compstruct.2023.117341"
   },
   {
+   "year": 2023,
+   "title": "Deformation prediction of titanium alloy in incremental sheet forming with anisotropic and asymmetric yield function",
+   "authors": "Kim, M., Park, N.*",
+   "venue": "IOP Conference Series: Materials Science and Engineering, 1284(1), 012068",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
    "year": 2022,
    "title": "Evaluation of deformation for titanium alloy sheet in single point incremental forming based on asymmetric yield function",
    "authors": "Kim, M., Lee, H., Park, N.*",
@@ -112,6 +132,26 @@
    "doi": "10.3390/ma15072373"
   },
   {
+   "year": 2022,
+   "title": "Design guideline of the bolt hole based on the parametric formability analysis",
+   "authors": "Jang, I.J., Bae, G.*, Song, J.H., Park, N., Lee, J.S., Jung, S.H., Lee, H.J.",
+   "venue": "The Minerals, Metals & Materials Series, Springer, 841–847",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
+   "year": 2022,
+   "title": "Modeling of the anisotropic evolution of yield surface based on non-associated flow rule",
+   "authors": "Park, N., Bae, G., Song, J.H., Lee, J.S., Stoughton, T.B., Yoon, J.W.*",
+   "venue": "The Minerals, Metals & Materials Series, Springer, 355–364",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
    "year": 2021,
    "title": "Numerical and experimental investigation on the surface defect generation during the hot extrusion of Al6063 alloy",
    "authors": "Park, N.*, Song, Y.H., Jung, S.H., Song, J.H., Lee, J.S., Lee, H.J., Sung, H.M., Bae, G.**",
@@ -144,6 +184,56 @@
    "doi": "10.1016/j.ijplas.2019.08.011"
   },
   {
+   "year": 2020,
+   "title": "Evaluation of sliding wear behaviour for STD11 coated with TiCN using the pin-on-disk test",
+   "authors": "Bang, J.H., Song, J.H., Bae, G., Park, N., Choi, S.O., Lee, M.G., Kim, H.G.",
+   "venue": "IOP Conference Series: Materials Science and Engineering, 967, 012061",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Enhancement of edge crack predictability for automotive high-strength thick steel sheets considering the pressure effect",
+   "authors": "Bae, G., Park, N., Song, J.H., Lee, J.S., Jang, I.J., Park, K.Y.",
+   "venue": "IOP Conference Series: Materials Science and Engineering, 967, 012043",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Quantitative evaluation of experimental wear behaviour for CrN-coated tool steels in sheet metal forming process of TRIP 1180",
+   "authors": "Bang, J.H., Song, J.H., Bae, G., Park, N., Lee, M.G., Kim, H.G.",
+   "venue": "Procedia Manufacturing, 50, 791–794",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Stretch-bending crack simulation for advanced high-strength thick steel sheets considering the contact pressure effect",
+   "authors": "Bae, G.*, Park, N., Song, J.H., Lee, J.S., Jang, I.J., Park, K.Y., Seo, Y.H., Oh, K.S.",
+   "venue": "Procedia Manufacturing, 50, 574–578",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Evaluation of the effect of ram speed for extrusion of Al6063 based on ALE-based finite element analysis of L-shaped sample",
+   "authors": "Park, N.*, Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Jung, S.H., Choi, S.O., Lee, H.J., Sung, H.M.",
+   "venue": "Procedia Manufacturing, 50, 673–676",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
    "year": 2019,
    "title": "A criterion for general description of anisotropic hardening considering strength differential effect with non-associated flow rule",
    "authors": "Park, N., Stoughton, T.B., Yoon, J.W.*",
@@ -158,6 +248,16 @@
    "venue": "Engineering Fracture Mechanics, 206, 509–525",
    "key": false,
    "doi": "10.1016/j.engfracmech.2018.11.045"
+  },
+  {
+   "year": 2019,
+   "title": "A new approach for advanced plasticity and fracture modelling",
+   "authors": "Park, N., Stoughton, T.B., Yoon, J.W.*",
+   "venue": "IOP Conference Series: Materials Science and Engineering, 651(1), 012097",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
   },
   {
    "year": 2018,
@@ -200,12 +300,32 @@
    "doi": "10.1016/j.jmatprotec.2017.01.035"
   },
   {
+   "year": 2017,
+   "title": "Prediction of fracture initiation in square cup drawing of DP980 using an anisotropic ductile fracture criterion",
+   "authors": "Park, N., Huh, H.*, Yoon, J.W.",
+   "venue": "Journal of Physics: Conference Series, 896(1), 012111",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
+  },
+  {
    "year": 2015,
    "title": "Anisotropy effect on the fracture model of DP980 sheets considering the loading path",
    "authors": "Park, N., Huh, H.*, Nam, J.B., Jung, C.G.",
    "venue": "International Journal of Automotive Technology, 16(1), 73–81",
    "key": false,
    "doi": "10.1007/s12239-015-0008-3"
+  },
+  {
+   "year": 2015,
+   "title": "Prediction of fracture strains for DP980 steel sheets using a modified Lou–Huh ductile fracture criterion",
+   "authors": "Park, N., Huh, H.*",
+   "venue": "Key Engineering Materials, 626, 347–352",
+   "key": false,
+   "index": [
+    "SCOPUS"
+   ]
   }
  ],
  "domestic": [
