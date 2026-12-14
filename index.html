@@ -1348,6 +1348,8 @@ footer p a:hover{text-decoration:underline}
 }
 
 .stage-controls button:disabled{opacity:.38;cursor:default;pointer-events:none}
+
+#pubs .a .me,.me{font-weight:750;color:var(--ink)}
 </style>
 <script>
 /* Colour fallback for browsers without light-dark(): pick the light or dark value up front. */
@@ -1981,7 +1983,7 @@ function render(){
     const cited=validCount(r.cited)?L('인용 '+r.cited,'Cited by '+r.cited):'';
     return `<li data-title="${html(r.title)}" data-pos="${i}"><span class="y">${r.year||'—'}</span><div>
     <div class="pub-meta">${badges.join('')}</div><span class="t">${html(r.title)}</span>
-    <span class="a">${html(r.authors).replace(/†/g,'<sup class="am">†</sup>')}</span><span class="j">${html(r.venue.replace(/\s*\(in press\)/gi,''))}</span>
+    <span class="a">${html(r.authors).replace(/(Park,\s*N\.(?:\s*S\.)?(?![A-Za-z-])|N\.\s*(?:S\.\s*)?Park\b|Namsu\s+Park|Park,\s*Namsu|박남수)(\*{0,2})/g,'<b class="me">$1$2</b>').replace(/†/g,'<sup class="am">†</sup>')}</span><span class="j">${html(r.venue.replace(/\s*\(in press\)/gi,''))}</span>
     <div class="pub-actions">${url(browse,r.doi?'DOI':L('Scholar 검색','Scholar search'))}
     <button type="button" data-act="copy" aria-live="polite">${copy}${L('인용 복사','Copy citation')}</button>
     <button type="button" data-act="bib">${save}BibTeX</button>
@@ -2363,7 +2365,7 @@ function draw(){
    }
   }
   function count(){$('seCount').textContent=tt('선택 ','Selected ')+picks.filter(r=>r.p.key).length+' / '+picks.length}
-  list.innerHTML=picks.map(({p,i,extra},at)=>'<label class="se-paper"><input type="checkbox" data-at="'+at+'" '+(p.key?'checked':'')+'><span>'+html(p.title)+'<small>'+(extra?'NEW · ':'')+labels[i]+' · '+html(p.year)+' · '+html(p.venue)+'<br>'+html(p.authors)+'</small></span></label>').join('');
+  list.innerHTML=picks.map(({p,i,extra},at)=>'<label class="se-paper"><input type="checkbox" data-at="'+at+'" '+(p.key?'checked':'')+'><span>'+html(p.title)+'<small>'+(extra?'NEW · ':'')+labels[i]+' · '+html(p.year)+' · '+html(p.venue)+'<br>'+html(p.authors).replace(/(Park,\s*N\.(?:\s*S\.)?(?![A-Za-z-])|N\.\s*(?:S\.\s*)?Park\b|Namsu\s+Park|Park,\s*Namsu|박남수)(\*{0,2})/g,'<b class="me">$1$2</b>')+'</small></span></label>').join('');
   count();
   list.onchange=e=>{const {p,g,extra}=picks[+e.target.dataset.at];p.key=e.target.checked;
    if(extra){if(p.key)draft.papers[g].push(p);else draft.papers[g]=draft.papers[g].filter(x=>x!==p)}
