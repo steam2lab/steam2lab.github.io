@@ -562,7 +562,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 #pubPane .pub-summary .note{margin-right:auto}
 @media(max-width:760px){#pubPane .pub-summary .note{margin-right:0}}
 
-/* Site editor, available only via the #admin route. */
+/* News and member form, opened from the #edit bar. */
 html:has(#steamEdit[open]){overflow:hidden}
 #steamEdit{padding:0;width:min(850px,calc(100% - 24px));max-width:none;max-height:none;margin:auto;color:var(--ink);background:var(--card);border:none;border-radius:18px;box-shadow:0 30px 90px #02081955;letter-spacing:0}
 #steamEdit::backdrop{background:#02091ac2;backdrop-filter:blur(5px)}
@@ -1363,6 +1363,58 @@ footer p a:hover{text-decoration:underline}
 .eqc .specs dt,.eqc .specs dd{font-size:13.5px;padding:8px 0}
 .eqc .specs dt{padding-right:14px}
 @media(max-width:1000px){.eqgrid{grid-template-columns:1fr;max-width:560px}}
+
+/* Page content editor (#edit). Overrides are stored in content.json. */
+html:not(.cms-on) [data-cms-hidden]{display:none!important}
+html.cms-on body{padding-bottom:104px}
+html.cms-on [data-cms-u]{outline:1px dashed transparent;outline-offset:2px;border-radius:2px;cursor:text}
+html.cms-on [data-cms-u]:hover{outline-color:#e0962f}
+html.cms-on [data-cms-u][contenteditable]{outline:2px solid #e0962f;background:light-dark(#fff6df,#3a2e10);color:var(--ink);-webkit-text-fill-color:currentColor}
+html.cms-on [data-cms-u]:empty::before{content:"(빈 글)";opacity:.5;font-weight:400}
+html.cms-on :is(main,footer) img[data-cms-img]{cursor:pointer}
+html.cms-on :is(main,footer) img[data-cms-img]:hover{outline:2px dashed #e0962f;outline-offset:-2px}
+html.cms-on [data-cms-sel]{outline:2px solid #2f7de0!important;outline-offset:3px}
+html.cms-on [data-cms-hidden]{opacity:.3;outline:2px dashed #d0473a;outline-offset:2px}
+html.cms-on [data-cms-add]{box-shadow:-4px 0 0 #2aa876}
+.cms-pic{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
+.eqi .cms-pic{width:auto;max-height:240px;border-radius:0}
+html.cms-on :is(main,footer) svg:not(#stage svg){cursor:pointer}
+#cmsBar,#cmsPanel,#cmsTip{font:14px/1.45 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:0;word-break:keep-all}
+#cmsBar{position:fixed;z-index:9000;left:50%;bottom:14px;translate:-50% 0;width:min(940px,calc(100% - 20px));display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-radius:14px;background:#0f1a33;color:#fff;box-shadow:0 14px 44px #0208195c}
+#cmsBar strong{font-weight:750}
+#cmsBar .n{color:#b9c6e6;font-size:13px;margin-right:auto}
+#cmsBar .n.d{color:#ffd27a}
+:is(#cmsBar,#cmsTip,#cmsPanel) button{font:inherit;font-weight:650;cursor:pointer;border-radius:8px;padding:7px 12px;border:1px solid #ffffff38;background:none;color:inherit}
+:is(#cmsBar,#cmsTip) button:hover{background:#ffffff1f}
+:is(#cmsBar,#cmsTip,#cmsPanel) button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+:is(#cmsBar,#cmsPanel) button.pri{background:#2546e8;border-color:#2546e8;color:#fff}
+:is(#cmsBar,#cmsTip,#cmsPanel) button[disabled]{opacity:.5;cursor:default}
+#cmsTip{position:fixed;z-index:9001;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:6px 8px 6px 12px;border-radius:10px;background:#0f1a33;color:#fff;box-shadow:0 8px 26px #02081959;font-size:13px}
+#cmsTip button{padding:5px 10px}
+#cmsTip button.warn{border-color:#ff9b9080;color:#ffc2ba}
+#cmsTip .nm{color:#b9c6e6;margin-right:2px}
+#cmsPanel{position:fixed;z-index:9000;left:50%;bottom:78px;translate:-50% 0;width:min(940px,calc(100% - 20px));max-height:min(58vh,520px);overflow:auto;overscroll-behavior:contain;padding:16px 18px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 44px #02081940}
+#cmsPanel h3{margin:0 0 6px;font-size:17px}
+#cmsPanel p{margin:0 0 10px;color:var(--mute)}
+#cmsPanel button{border-color:var(--line)}
+#cmsPanel button:hover{border-color:var(--pri2)}
+#cmsPanel .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+#cmsPanel .row>span{flex:1;overflow-wrap:anywhere}
+#cmsPanel .row small{display:block;color:var(--mute)}
+#cmsPanel .row img{width:54px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+#cmsPanel .row .miss{color:light-dark(#b13629,#ff9b90)}
+#cmsPanel .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#cmsPanel .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cmsPanel .f label{display:block;font-size:13px;color:var(--mute)}
+#cmsPanel .f label.w{grid-column:1/-1}
+#cmsPanel .f input{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#cmsPanel .msg{margin:10px 0 0;min-height:1.4em;color:var(--ink)}
+#cmsPanel .msg.err{color:light-dark(#b13629,#ff9b90)}
+@media(max-width:600px){#cmsBar{font-size:13px;gap:6px;padding:8px 10px}#cmsBar button{padding:6px 9px}#cmsPanel{bottom:112px}#cmsPanel .f{grid-template-columns:1fr}html.cms-on body{padding-bottom:150px}}
+@media print{#cmsBar,#cmsPanel,#cmsTip{display:none!important}}
+#pubs .cms-star{font:inherit;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;margin:0 10px 0 0;padding:3px 10px;border-radius:999px;border:1px solid #e0962f;background:none;color:light-dark(#9a5b00,#ffd27a)}
+#pubs .cms-star[aria-pressed=true]{background:#e0962f;color:#1b1300}
+#pubs .cms-star:hover{box-shadow:0 0 0 3px #e0962f40}
 </style>
 <script>
 /* Colour fallback for browsers without light-dark(): pick the light or dark value up front. */
@@ -2155,7 +2207,7 @@ const G=[['map','연구 포트폴리오: 실험·모델링 × 학계·산업','R
 $('gal').innerHTML=G.map((g,n)=>`<button type="button" data-n="${n}"><img src="${g[0]}" alt="${g[2]}" loading="lazy"><span>${L(g[1],g[2])}</span></button>`).join('');
 const lb=$('lb');let last=null;
 const closeLb=()=>{lb.classList.remove('on');last&&last.focus()};
-$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;last=b;const g=G[+b.dataset.n];$('lbi').src=g[0];$('lbi').alt=g[2];$('lbc').innerHTML=L(g[1],g[2]);lb.classList.add('on');$('lbx').focus()});
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;last=b;const gi=b.querySelector('img'),gc=b.querySelector('span');$('lbi').src=gi.src;$('lbi').alt=gi.alt;$('lbc').innerHTML=gc?gc.innerHTML:'';lb.classList.add('on');$('lbx').focus()});
 $('themesDetail').addEventListener('click',e=>{const im=e.target.closest('figure img');if(!im)return;last=im;const c=im.closest('figure').querySelector('figcaption');$('lbi').src=im.src;$('lbi').alt=im.alt;$('lbc').innerHTML=c?c.innerHTML:'';lb.classList.add('on');$('lbx').focus()});
 $('lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
@@ -2255,16 +2307,18 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
   tr.dataset.phase=active?'active':'done';
   tr.querySelector('td.d').insertAdjacentHTML('beforeend','<small class="phase '+tr.dataset.phase+'">'+(active?L('수행 중','Ongoing'):L('완료','Completed'))+'</small>');
  });
+ rows.forEach((r,i)=>r.dataset.prior=+(P[i][2].split(' – ')[1]<='2025.02'||/KITECH/.test(P[i][1][1])));
  const pr=[['all','전체','All'],['active','수행 중','Ongoing'],['done','완료','Completed'],['prior','이전 소속기관 연구','Previous Appointment']];
  makeFilters('projectTabs',pr.filter(([v])=>v!=='active'||rows.some(r=>r.dataset.phase===v)),v=>{
-  rows.forEach((r,i)=>r.hidden=!(v==='all'||v===r.dataset.phase||(v==='prior'&&(P[i][2].split(' – ')[1]<='2025.02'||/KITECH/.test(P[i][1][1])))));
+  $('proj').querySelectorAll('tr').forEach(r=>r.hidden=!(v==='all'||v===r.dataset.phase||(v==='prior'&&r.dataset.prior==='1')));
  });
 }
 {
  const list=[...$('gal').querySelectorAll('button')];
  const cats=['map','model','model','model','model','test','form','form','form','form','form','sim','sim','sim','sim','sim','sim','test','test','form'];
+ list.forEach((b,i)=>b.dataset.cat=cats[i]);
  makeFilters('galleryTabs',[['all','전체','All'],['model','재료 모델','Material Models'],['test','시험·계측','Testing'],['form','성형·시제품','Forming'],['sim','전산해석','Simulations']],v=>{
-   list.forEach((b,i)=>b.hidden=v!=='all'&&cats[i]!==v)
+   $('gal').querySelectorAll('button').forEach(b=>b.hidden=v!=='all'&&b.dataset.cat!==v)
  });
  const detail=[...document.querySelectorAll('#themesDetail figure img')];
  for(const im of detail){im.tabIndex=0;im.setAttribute('role','button');im.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();im.click()}}}
@@ -2272,7 +2326,7 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
  const turn=d=>{if(!items.length)return;current=(current+items.length+d)%items.length;const it=items[current],im=it.matches('img')?it:it.querySelector('img');$('lbi').src=im.src;$('lbi').alt=im.alt;$('lbc').innerHTML=it.matches('img')?it.nextElementSibling.innerHTML:it.querySelector('span').innerHTML};
  document.addEventListener('click',e=>{
   const im=e.target.closest('#themesDetail figure img,#gal button');if(!im)return;
-  items=im.matches('img')?[...im.closest('.tdetail').querySelectorAll('img')]:list.filter(x=>!x.hidden);
+  items=(im.matches('img')?[...im.closest('.tdetail').querySelectorAll('figure img')]:[...$('gal').querySelectorAll('button')].filter(x=>!x.hidden)).filter(x=>!x.closest('[data-cms-hidden]'));
   current=items.indexOf(im);
  });
  $('lbPrev').onclick=()=>turn(-1);$('lbNext').onclick=()=>turn(1);
@@ -2283,7 +2337,7 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
 }
 /* Navigation and language */
 const views=[...document.querySelectorAll('.view')];
-const alias={professor:'members','current-members':'members',alumni:'members',projects:'research','about-home':'home',latest:'home',highlights:'home',framework:'introduction',vision:'introduction',milestones:'introduction',partners:'introduction',admin:'publications'};
+const alias={professor:'members','current-members':'members',alumni:'members',projects:'research','about-home':'home',latest:'home',highlights:'home',framework:'introduction',vision:'introduction',milestones:'introduction',partners:'introduction'};
 TH.forEach((_,i)=>alias['theme-'+(i+1)]='research');
 const confLinks={'idics-2026':'ICEM-iDICs 2026','ictp-2026':'ICTP 2026','presm-2026':'PRESM 2026'};
 const collapse=()=>{$('menu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')};
@@ -2359,12 +2413,12 @@ const types={paper:['논문','Publication'],conference:['학술대회','Conferen
 const roles={undergrad:['학부연구생','Undergraduate'],ms:['석사과정','Master’s student'],phd:['박사과정','Doctoral student'],combined:['석박사통합과정','Combined MS/PhD'],researcher:['연구원','Researcher'],alumni:['졸업생','Alumni']};
 const groups=['international','domestic'];
 const dataFile={news:'lab.json',members:'lab.json',papers:'publications.json'};
-dialog.innerHTML='<div class="se-head"><div class="se-pair"><h2 id="seHeading">'+L('연구실 홈페이지 편집','Edit Lab Website')+'</h2><button type="button" data-act="exit" aria-label="닫기 / Close">×</button></div><div class="se-tabs">'+
- button('papers','대표 논문','Selected papers')+button('news','소식','News')+button('members','구성원','Members')+'</div></div>'+
+dialog.innerHTML='<div class="se-head"><div class="se-pair"><h2 id="seHeading">'+L('소식·구성원 편집','Edit News and Members')+'</h2><button type="button" data-act="exit" aria-label="닫기 / Close">×</button></div><div class="se-tabs">'+
+ button('news','소식','News')+button('members','구성원','Members')+'</div></div>'+
  '<div class="se-main"><div id="seBody"></div><div id="seGH" hidden><strong id="seFile"></strong><p>'+L('main 브랜치에 저장합니다. 저장소의 콘텐츠 쓰기 권한이 있는 토큰을 입력하세요. 토큰은 이번 요청에만 사용합니다.','This writes to the main branch. Enter a token with Contents write access for this repository. The token is used only for this request.')+'</p>'+
  '<div class="se-fields"><label>'+L('GitHub 사용자 또는 조직','GitHub user or organization')+'<input id="seOwner" spellcheck="false" autocomplete="off"></label><label>'+L('저장소 이름','Repository')+'<input id="seRepo" autocomplete="off" spellcheck="false"></label><label class="wideField">'+L('GitHub 토큰','GitHub token')+'<input type="password" id="seToken" autocomplete="off" spellcheck="false"></label></div>'+
  '<div class="se-flex">'+button('back','돌아가기','Back')+button('push','저장 확인','Commit changes')+'</div></div></div>'+
- '<div class="se-foot"><p class="se-alert" role="status" aria-live="polite" id="seMsg"></p><div class="se-flex" id="seActs">'+button('apply','미리보기','Preview')+button('export','JSON 받기','Save JSON')+button('github','GitHub에 저장','Save to GitHub')+'</div></div>';
+ '<div class="se-foot"><p class="se-alert" role="status" aria-live="polite" id="seMsg"></p><div class="se-flex" id="seActs">'+button('apply','적용','Apply')+'</div></div>';
 document.body.appendChild(dialog);
 const body=$('seBody'),gh=$('seGH'),acts=$('seActs'),main=dialog.querySelector('.se-main');
 const api=kind=>kind==='papers'?window.steamPubs:window.steamLab;
@@ -2405,7 +2459,7 @@ function draw(){
    count();status()};
   $('seFind').oninput=e=>{const s=e.target.value.trim().toLowerCase();for(const l of list.children)l.hidden=!l.textContent.toLowerCase().includes(s)};
  }else{
-  body.innerHTML='<div class="se-block"><div class="se-pair"><p>'+L('소식과 구성원은 lab.json에 함께 저장됩니다.','News and members are saved together in lab.json.')+'</p>'+button('add',tab==='news'?'+ 소식 추가':'+ 구성원 추가',tab==='news'?'+ Add news':'+ Add member')+'</div><div class="se-block" id="seEntries"></div></div>';
+  body.innerHTML='<div class="se-block"><div class="se-pair"><p>'+L('고친 뒤 “적용”을 누르고, 편집 막대의 “GitHub에 저장”으로 저장하세요.','Press “Apply” when done, then use “Save to GitHub” on the editor bar.')+'</p>'+button('add',tab==='news'?'+ 소식 추가':'+ 구성원 추가',tab==='news'?'+ Add news':'+ Add member')+'</div><div class="se-block" id="seEntries"></div></div>';
   if(!draft.lab[tab].length)$('seEntries').innerHTML='<p>'+L('등록한 항목이 없습니다.','No entries yet.')+'</p>';
   draft.lab[tab].forEach((row,index)=>{
    const item=document.createElement('details');
@@ -2508,7 +2562,6 @@ async function push(){
 function exit(preview=false){
  if(busy||(!preview&&!abandon()))return;
  $('seToken').value='';dialog.close();
- if(!preview&&location.hash==='#admin')location.replace('#pub-intl');
 }
 dialog.addEventListener('cancel',e=>{e.preventDefault();exit()});
 dialog.addEventListener('close',()=>{$('seToken').value='';active=false});
@@ -2541,7 +2594,7 @@ dialog.addEventListener('click',e=>{
 });
 async function enter(){
  if(dialog.open)return;
- tab='papers';body.replaceChildren();showGit(false);acts.hidden=true;dialog.showModal();
+ tab=window.__steamEditTab==='members'?'members':'news';body.replaceChildren();showGit(false);acts.hidden=true;dialog.showModal();
  status(tt('홈페이지 자료를 불러오고 있습니다.','Loading site data…'));
  try{
   await Promise.allSettled([api('papers')?.ready,api('lab')?.ready]);
@@ -2554,8 +2607,7 @@ async function enter(){
  }catch{status(tt('데이터를 준비하지 못했습니다. 다시 열어 주세요.','Data is unavailable. Please reopen this editor.'),true)}
 }
 function routeEditor(){
- if(location.hash==='#admin')enter();
- else if(dialog.open&&!busy){if(!active||abandon())dialog.close();else location.hash='#admin'}
+ if(dialog.open&&!busy&&(!active||abandon()))dialog.close();
 }
 window.addEventListener('hashchange',routeEditor);window.addEventListener('steam-admin-open',enter);setTimeout(routeEditor,0);
 })();
@@ -2866,6 +2918,644 @@ document.addEventListener('visibilitychange',requeue);
 }
 
 playState();resize();requeue();
+
+const CONTENT={"version":1,"text":[],"images":{},"hidden":[],"added":[]};
+
+/* Page content editor. Open with #edit.
+   Text, pictures, removed blocks and duplicated blocks are kept as overrides in
+   content.json, keyed by the original wording, so they survive later page updates.
+   Nothing is written anywhere until "JSON 받기" or "GitHub에 저장" is pressed. */
+;(()=>{
+if(typeof IMG==='undefined')return;
+const D=document,R=D.documentElement;
+const Lx=(k,e)=>'<span lang="ko">'+k+'</span><span lang="en">'+e+'</span>';
+const tt=(k,e)=>R.lang==='en'?e:k;
+const copy=x=>JSON.parse(JSON.stringify(x));
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const UI='#cmsBar,#cmsTip,#cmsPanel,#steamEdit,#modelViewer';
+const SKIP=UI+',#stage,svg,script,style,noscript,template,.kpiwrap,#pubs,#pubTrends,#pcount,#pubBasis';
+const DATA='#homeNews,#allNews,#researchers,#pastMembers,#pubs,#pubTrends,.kpiwrap';
+const NOEDIT='header,#lb,'+DATA+',button:not(#gal button),select,label,summary,input,textarea';
+const AREA='main,footer';
+const BLK='li,tr,article,figure,p,h1,h2,h3,h4,dt,dd,blockquote,.eqc,.band';
+const BAD=new Set(['SCRIPT','STYLE','TEMPLATE','OPTION','INPUT','TEXTAREA','SELECT','CANVAS','NOSCRIPT','IMG','BR','HR','OUTPUT','IFRAME','VIDEO','PROGRESS']);
+const TP1=D.createElement('template'),TP2=D.createElement('template');
+const ORIG=new Map(),S2K=new Map(),preview=new Map();
+for(const k in IMG){ORIG.set(k,IMG[k]);S2K.set(IMG[k],k)}
+const gh=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+let RAW='',OWNER='',REPO='';
+if(gh&&/^https?:$/.test(location.protocol)){
+ const part=location.pathname.split('/').filter(Boolean);
+ const repo=part.length&&(part.length>1||location.pathname.endsWith('/'))?part[0]:location.hostname;
+ if(/^[\w.-]+$/.test(repo)&&!/^\.+$/.test(repo)){OWNER=gh[1];REPO=repo;RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'}
+}
+const EMPTY={version:1,text:[],images:{},hidden:[],added:[]};
+const str=v=>typeof v==='string';
+function norm(o){
+ const c=copy(EMPTY);if(!o||typeof o!=='object')return c;
+ if(Array.isArray(o.text))for(const t of o.text)if(t&&['ko','en','*'].includes(t.lang)&&str(t.from)&&str(t.to)&&t.from!==t.to)c.text.push({lang:t.lang,from:t.from,to:t.to});
+ if(o.images&&typeof o.images==='object')for(const k of Object.keys(o.images))if(/^[\w-]+$/.test(k)&&str(o.images[k])&&o.images[k])c.images[k]=o.images[k];
+ if(Array.isArray(o.hidden))for(const h of o.hidden)if(h&&str(h.sig))c.hidden.push({sig:h.sig,label:str(h.label)?h.label:''});
+ if(Array.isArray(o.added))for(const a of o.added)if(a&&/^[\w-]+$/.test(a.id||'')&&str(a.after)&&str(a.html))c.added.push({id:a.id,after:a.after,html:a.html});
+ return c;
+}
+const some=c=>!!(c.text.length||Object.keys(c.images).length||c.hidden.length||c.added.length);
+let cur=norm(typeof CONTENT==='undefined'?null:CONTENT),base=copy(cur),tmap=new Map(),on=false,busy=false,applied=false,sel=[],lock=false;
+const st=new WeakMap();
+const PA=()=>window.steamPubs,LA=()=>window.steamLab,GROUPS=['international','domestic'];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v;
+let pubBase=null,labBase=null;
+const pubsDirty=()=>!!pubBase&&!!PA()&&!same(PA().getData(),pubBase);
+const labDirty=()=>!!labBase&&!!LA()&&!same(LA().getData(),labBase);
+function pubDiff(){
+ const out=[];if(!pubBase||!PA())return out;const d=PA().getData();
+ GROUPS.forEach(g=>{const prev=new Map((pubBase[g]||[]).map(r=>[r.title,r]));
+  (d[g]||[]).forEach(r=>{const b=prev.get(r.title);if(!b&&r.key)out.push({g,title:r.title,on:true});else if(b&&!!b.key!==!!r.key)out.push({g,title:r.title,on:!!r.key})})});
+ return out;
+}
+function star(title,tab){
+ const api=PA();if(!api||!pubBase)return;const g=tab==='dom'?'domestic':'international',d=api.getData(),at=d[g].findIndex(r=>r.title===title);
+ if(at>=0){if(!(pubBase[g]||[]).some(r=>r.title===title))d[g].splice(at,1);else d[g][at].key=!d[g][at].key}
+ else{const n=(api.getNewPapers?.()||[]).find(p=>p.title===title);if(!n)return;d[g].push({title:n.title,authors:String(n.authors||''),year:+n.year||new Date().getFullYear(),venue:String(n.publication||n.journal||''),key:true})}
+ try{api.setData(d)}catch{say(tt('이 논문은 대표 논문으로 지정할 수 없습니다.','This paper cannot be marked as selected.'),true)}
+ changed();
+}
+function stars(){
+ const api=PA(),ul=D.getElementById('pubs');if(!ul)return;
+ ul.querySelectorAll('.cms-star').forEach(b=>b.remove());
+ if(!on||!api||!pubBase)return;const tab=api.getTab();if(tab!=='intl'&&tab!=='dom')return;
+ const keys=new Set(api.getData()[tab==='dom'?'domestic':'international'].filter(r=>r.key).map(r=>r.title));
+ ul.querySelectorAll('li[data-title]').forEach(li=>{
+  const k=keys.has(li.dataset.title),b=D.createElement('button');b.type='button';b.className='cms-star';b.setAttribute('aria-pressed',k);
+  b.innerHTML=k?Lx('★ 대표 논문 해제','★ Remove from selected'):Lx('☆ 대표 논문으로 지정','☆ Mark as selected');
+  (li.querySelector('.pub-meta')||li).prepend(b);
+ });
+}
+addEventListener('steam-pubs-rendered',stars);
+D.getElementById('pubs')?.addEventListener('click',e=>{const b=e.target.closest('.cms-star');if(b&&on)star(b.closest('li').dataset.title,PA().getTab())});
+function openForm(which){panel.hidden=true;clearSel();window.__steamEditTab=which;dispatchEvent(new Event('steam-admin-open'))}
+D.getElementById('steamEdit')?.addEventListener('close',()=>{if(on)changed()});
+
+/* ---------- reading the page ---------- */
+const langOf=u=>u.getAttribute('lang')||'*';
+function isUnit(e){
+ if(e===R||BAD.has(e.tagName))return false;
+ if(e.hasAttribute('lang'))return !e.querySelector('[lang]');
+ return !e.firstElementChild&&!!e.textContent.trim()&&!e.parentElement?.closest('[lang]:not(html)');
+}
+function units(r){
+ const out=[],add=e=>{if((e.hasAttribute('data-cms-t')||isUnit(e))&&!e.closest(SKIP))out.push(e)};
+ if(r.nodeType===1&&r!==D.body)add(r);r.querySelectorAll('*').forEach(add);return out;
+}
+const canEdit=e=>!!e.closest(AREA)&&!e.closest(NOEDIT);
+function clean(h){
+ TP2.innerHTML=String(h);
+ TP2.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,template').forEach(n=>n.remove());
+ TP2.content.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes]){
+  const v=a.value.replace(/[\s\u0000-\u001f]/g,'').toLowerCase();
+  if(/^on/i.test(a.name)||a.name==='srcdoc'||(/^(href|src|xlink:href|action|formaction)$/.test(a.name)&&/^(javascript:|vbscript:|data:text)/.test(v)))n.removeAttribute(a.name)}});
+ return TP2.innerHTML;
+}
+function otext(n){
+ if(n.nodeType===3)return n.data;
+ if(n.nodeType!==1||n.hasAttribute('data-cms-add'))return '';
+ const s=st.get(n);
+ if(s&&s.set!==s.orig){TP1.innerHTML=s.orig;return TP1.content.textContent}
+ let t='';for(const c of n.childNodes)t+=otext(c);return t;
+}
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+function sigOf(el){
+ const tag=el.tagName.toLowerCase();
+ if(tag==='svg')return 'svg:'+hash(el.innerHTML)+':'+el.innerHTML.length;
+ const t=otext(el).replace(/\s+/g,' ').trim();
+ const ik=(el.tagName==='IMG'?[el]:[...el.querySelectorAll('img')]).filter(i=>!i.closest('[data-cms-add]')).map(i=>i.dataset.cmsBase||tagImg(i)||'').join(',');
+ let src=t+'|'+ik;
+ if(src==='|')src='|#'+[...el.parentElement.children].filter(c=>c.tagName===el.tagName&&!c.hasAttribute('data-cms-add')).indexOf(el);
+ return tag+':'+hash(src)+':'+src.length;
+}
+
+/* ---------- applying overrides ---------- */
+function touch(u){
+ const s=st.get(u),h=u.innerHTML;
+ if(s&&s.set===h){mark(u);return}
+ if(on&&u.isContentEditable&&D.activeElement===u)return;
+ const n={orig:h,set:h};
+ if(!u.closest('[data-cms-add]')){
+  const to=tmap.get(langOf(u)+'|'+h);
+  if(to!==undefined){u.innerHTML=clean(to);n.set=u.innerHTML;u.setAttribute('data-cms-t','')}
+ }
+ st.set(u,n);mark(u);
+}
+function mark(u){if(on&&canEdit(u))u.setAttribute('data-cms-u','')}
+function tagImg(i){
+ let k=i.dataset.cmsImg;
+ if(!k){k=i.dataset.img||S2K.get(i.getAttribute('src'));if(k)i.dataset.cmsImg=k}
+ return k;
+}
+function resolve(v,i){
+ if(preview.has(v))return preview.get(v);
+ if(/^data:image\/(png|jpeg|webp|gif);base64,/.test(v)||/^https:\/\//.test(v))return v;
+ if(!/^[\w./-]+$/.test(v)||v.includes('..')||v.startsWith('/'))return null;
+ if(RAW&&i){i.onerror=()=>{i.onerror=null;i.setAttribute('src','./'+v)};return RAW+v}
+ return './'+v;
+}
+function paint(i){
+ if(i.closest(UI))return;const k=tagImg(i);if(!k)return;
+ const v=cur.images[k],want=v!==undefined?resolve(v,i):ORIG.get(i.dataset.cmsBase||k);
+ if(want&&i.getAttribute('src')!==want)i.setAttribute('src',want);
+}
+const imgs=r=>(r.tagName==='IMG'?[r]:[...r.querySelectorAll('img')]).forEach(paint);
+function blocks(r){
+ if(!cur.hidden.length&&!cur.added.length)return;
+ const hs=new Set(cur.hidden.map(h=>h.sig)),as=new Map();
+ cur.added.forEach(a=>{if(!as.has(a.after))as.set(a.after,[]);as.get(a.after).push(a)});
+ const tags=new Set([...hs,...as.keys()].map(s=>s.split(':')[0]).filter(t=>/^[a-z0-9]+$/.test(t)));
+ if(!tags.size)return;
+ const els=[],add=e=>{const tg=e.tagName.toLowerCase();if(tags.has(tg)&&!(tg==='svg'?e.parentElement:e).closest(SKIP)&&!e.closest('[data-cms-add]'))els.push([e,sigOf(e)])};
+ if(r.nodeType===1&&r!==D.body)add(r);r.querySelectorAll([...tags].join(',')).forEach(add);
+ for(const [e,sg] of els){
+  if(hs.has(sg))e.setAttribute('data-cms-hidden','');
+  const list=as.get(sg);if(!list)continue;
+  for(let n=list.length-1;n>=0;n--){
+   const a=list[n];let nx=e.nextElementSibling,found=false;
+   while(nx&&nx.hasAttribute('data-cms-add')){if(nx.getAttribute('data-cms-add')===a.id){found=true;break}nx=nx.nextElementSibling}
+   if(!found)plant(e,a);
+  }
+ }
+}
+function plant(after,a){
+ TP2.innerHTML=clean(a.html);const nodes=[...TP2.content.children];
+ nodes.forEach(n=>n.setAttribute('data-cms-add',a.id));after.after(...nodes);
+ nodes.forEach(n=>{imgs(n);units(n).forEach(touch)});return nodes;
+}
+function scan(r){r.querySelectorAll?.('img').forEach(tagImg);if(r.tagName==='IMG')tagImg(r);blocks(r);imgs(r);units(r).forEach(touch)}
+function applyAll(){
+ if(!on&&!some(cur)&&!applied)return;applied=true;
+ quiet(()=>{
+  clearSel();if(on)syncAdded();
+  D.querySelectorAll('[data-cms-add]').forEach(e=>e.remove());
+  D.querySelectorAll('[data-cms-hidden]').forEach(e=>e.removeAttribute('data-cms-hidden'));
+  for(const u of units(D.body)){
+   const s=st.get(u);
+   if(s){if(s.set!==s.orig&&u.innerHTML===s.set)u.innerHTML=s.orig;st.delete(u)}
+   u.removeAttribute('data-cms-t');
+  }
+  scan(D.body);
+ });
+}
+function handle(recs){
+ const q=new Set();
+ for(const r of recs){
+  const t=r.target;if(t.nodeType!==1||t.closest(SKIP))continue;
+  if(r.type==='attributes'){
+   if(t.tagName==='IMG'){const k=S2K.get(t.getAttribute('src'));if(k){t.dataset.cmsImg=k;delete t.dataset.cmsBase;paint(t)}}
+   continue;
+  }
+  r.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.hasAttribute('data-cms-add'))q.add(n)});
+  const u=t!==R&&t.hasAttribute('lang')?t:t.closest('[lang]:not(html)')||(!t.firstElementChild?t:null);if(u)q.add(u);
+ }
+ if(!q.size)return;
+ quiet(()=>{for(const n of q){
+  if(!n.isConnected||n.closest(SKIP))continue;
+  const pu=n.parentElement?.closest('[lang]:not(html)');
+  if(pu){if(isUnit(pu))touch(pu);continue}
+  scan(n);
+ }});
+}
+const mo=new MutationObserver(handle);
+function quiet(fn){
+ if(busy){fn();return}
+ const pend=mo.takeRecords();if(pend.length)handle(pend);
+ busy=true;try{fn()}finally{mo.takeRecords();busy=false}
+}
+function watch(){if(on||some(cur))mo.observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});else mo.disconnect()}
+function adopt(o){
+ quiet(()=>{clearSel();D.querySelectorAll('[data-cms-add]').forEach(e=>e.remove())});
+ cur=norm(o);tmap=new Map(cur.text.map(t=>[t.lang+'|'+t.from,t.to]));
+ applyAll();watch();changed();
+}
+
+/* ---------- snapshot ---------- */
+function ser(els){
+ return clean(els.map(e=>{
+  const c=e.cloneNode(true);c.querySelectorAll('[data-cms-hidden]').forEach(n=>n.remove());
+  [c,...c.querySelectorAll('*')].forEach(n=>{
+   ['contenteditable','data-cms-u','data-cms-sel','data-cms-add','data-cms-t','id','for','aria-controls','aria-labelledby'].forEach(a=>n.removeAttribute(a));
+   if(n.tagName==='IMG'&&n.hasAttribute('data-cms-img')){n.removeAttribute('src');n.removeAttribute('srcset')}
+  });
+  return c.outerHTML;
+ }).join(''));
+}
+function run(a){
+ const f=D.querySelector('[data-cms-add="'+a.id+'"]');if(!f)return [];
+ const g=[f];let n=f.nextElementSibling;while(n&&n.getAttribute('data-cms-add')===a.id){g.push(n);n=n.nextElementSibling}return g;
+}
+function syncAdded(){for(const a of cur.added){const g=run(a);if(g.length)a.html=ser(g)}}
+function snap(){
+ syncAdded();
+ const images={};
+ for(const k of Object.keys(cur.images))if(ORIG.has(k)||cur.added.some(a=>a.html.includes('data-cms-img="'+k+'"')))images[k]=cur.images[k];
+ return {version:1,text:[...tmap].map(([k,to])=>{const p=k.indexOf('|');return {lang:k.slice(0,p),from:k.slice(p+1),to}}),images,hidden:copy(cur.hidden),added:copy(cur.added)};
+}
+const dirty=()=>JSON.stringify(snap())!==JSON.stringify(base);
+const anyDirty=()=>dirty()||pubsDirty()||labDirty();
+
+/* ---------- editing ---------- */
+const bar=D.createElement('div'),panel=D.createElement('div'),tip=D.createElement('div'),fin=D.createElement('input');
+bar.id='cmsBar';panel.id='cmsPanel';tip.id='cmsTip';panel.hidden=tip.hidden=true;
+bar.setAttribute('role','region');bar.setAttribute('aria-label','페이지 편집 / Page editor');
+fin.type='file';fin.accept='image/png,image/jpeg,image/webp,image/gif';fin.hidden=true;
+const B=(c,k,e,cls='')=>'<button type="button" data-c="'+c+'"'+(cls?' class="'+cls+'"':'')+'>'+Lx(k,e)+'</button>';
+bar.innerHTML='<strong>'+Lx('페이지 편집','Page editor')+'</strong><span class="n" id="cmsN"></span>'+
+ B('list','변경 목록','Changes')+B('news','소식','News')+B('members','구성원','Members')+B('json','JSON 받기','Save JSON')+B('gh','GitHub에 저장','Save to GitHub','pri')+B('quit','끝내기','Close');
+let timer=0;
+function changed(){
+ if(!on)return;clearTimeout(timer);
+ timer=setTimeout(()=>{
+  const el=D.getElementById('cmsN');if(!on||!el)return;
+  const s=snap(),n=s.text.length+Object.keys(s.images).length+s.hidden.length+s.added.length+pubDiff().length+(labDirty()?1:0),d=anyDirty();
+  el.innerHTML=Lx('수정 '+n+'건'+(d?' · 저장 안 됨':n?' · 저장됨':''),n+' change'+(n===1?'':'s')+(d?' · not saved':n?' · saved':''));el.classList.toggle('d',d);
+  window.onbeforeunload=d?e=>{e.preventDefault();return ''}:null;
+ },120);
+}
+function clearSel(){sel.forEach(e=>e.removeAttribute('data-cms-sel'));sel=[];tip.hidden=true}
+function group(b){
+ if(b.tagName==='DT'){const g=[b];let n=b.nextElementSibling;while(n&&n.tagName==='DD'){g.push(n);n=n.nextElementSibling}return g}
+ if(b.tagName==='DD'){let p=b;while(p&&p.tagName!=='DT')p=p.previousElementSibling;return p?group(p):[b]}
+ return [b];
+}
+function blockOf(t){
+ let b=t.closest('#gal button')||t.closest(BLK);
+ if(!b||!b.closest(AREA)||b.matches('main,footer,.view'))b=t;
+ return group(b);
+}
+const NAMES={p:['문단','Paragraph'],li:['목록 항목','List item'],tr:['표의 행','Table row'],article:['카드','Card'],figure:['그림 묶음','Figure'],h1:['페이지 제목','Page title'],h2:['제목','Heading'],h3:['소제목','Subheading'],h4:['소제목','Subheading'],img:['그림','Picture'],dt:['항목','Entry'],dd:['항목','Entry'],button:['갤러리 항목','Gallery item'],table:['표','Table'],ul:['목록','List'],ol:['목록','List'],dl:['항목 목록','List'],svg:['도식','Illustration']};
+function select(els){
+ clearSel();sel=els.filter(e=>e&&e.isConnected);if(!sel.length)return;
+ sel.forEach(e=>e.setAttribute('data-cms-sel',''));drawTip();
+}
+function drawTip(){
+ const e=sel[0];if(!e){tip.hidden=true;return}
+ const T=(c,k,x,cls='')=>'<button type="button" data-t="'+c+'"'+(cls?' class="'+cls+'"':'')+'>'+Lx(k,x)+'</button>';
+ if(e.closest(DATA)){
+  const z=e.closest('#homeNews,#allNews')?'news':e.closest('#researchers,#pastMembers')?'members':e.closest('#pubs')?'pubs':'auto';
+  tip.innerHTML=z==='news'?'<span class="nm">'+Lx('소식은 양식으로 편집합니다','News is edited in a form')+'</span>'+T('news','소식 편집 열기','Edit news'):
+   z==='members'?'<span class="nm">'+Lx('구성원은 양식으로 편집합니다','Members are edited in a form')+'</span>'+T('members','구성원 편집 열기','Edit members'):
+   z==='pubs'?'<span class="nm">'+Lx('논문마다 있는 ★ 단추로 대표 논문을 고릅니다. 논문 정보는 여기서 고칠 수 없습니다.','Use the ★ button on each paper to choose selected papers. Paper details cannot be edited here.')+'</span>':
+   '<span class="nm">'+Lx('이 수치는 논문 목록과 Google Scholar에서 자동으로 계산됩니다','These figures are calculated automatically from the paper list and Google Scholar')+'</span>';
+ }else{
+  const tg=e.tagName.toLowerCase(),nm=NAMES[tg]||['영역','Section'],isImg=tg==='img',isSvg=tg==='svg',k=isImg&&tagImg(e);
+  const hid=e.hasAttribute('data-cms-hidden'),p=e.parentElement,up=p&&p.closest(AREA)&&!p.matches('main,footer,.view');
+  tip.innerHTML='<span class="nm">'+Lx(...nm)+'</span>'+
+   (isSvg&&!e.hasAttribute('data-cms-hidden')?T('pic','사진으로 바꾸기','Replace with a photo'):'')+
+   (k?T('pic','그림 변경','Replace picture')+(cur.images[k]!==undefined&&(ORIG.has(k)||e.dataset.cmsBase)?T('picreset','원래 그림','Original picture'):''):'')+
+   (up?T('up','↑ 상위','↑ Parent'):'')+
+   (isImg||isSvg?'':T('dup','복제','Duplicate'))+
+   (hid?T('restore','복원','Restore'):T('del','삭제','Delete','warn'));
+ }
+ tip.hidden=false;place();
+}
+function place(){
+ if(tip.hidden||!sel[0])return;
+ const r=sel[0].getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';
+ tip.style.top=Math.max(8,Math.min(innerHeight-h-120,r.top-h-8))+'px';
+}
+function edit(u,x,y){
+ if(u.isContentEditable)return;
+ u.setAttribute('contenteditable','plaintext-only');if(u.contentEditable!=='plaintext-only')u.setAttribute('contenteditable','true');
+ u.focus({preventScroll:true});
+ let r=null;
+ if(D.caretRangeFromPoint)r=D.caretRangeFromPoint(x,y);
+ else if(D.caretPositionFromPoint){const p=D.caretPositionFromPoint(x,y);if(p){r=D.createRange();r.setStart(p.offsetNode,p.offset)}}
+ if(r&&u.contains(r.startContainer)){const s=getSelection();s.removeAllRanges();s.addRange(r)}
+}
+function finish(u){
+ u.removeAttribute('contenteditable');const s=st.get(u);if(!s)return;
+ quiet(()=>{
+  if(!u.textContent&&!u.querySelector('img,svg')&&u.innerHTML!==''){u.innerHTML='';s.set=''}
+  if(u.closest('[data-cms-add]'))return;
+  const lang=langOf(u);
+  for(const v of units(D.body)){
+   if(v===u||langOf(v)!==lang||v.closest('[data-cms-add]'))continue;
+   const sv=st.get(v);if(!sv||sv.orig!==s.orig||v.innerHTML===s.set)continue;
+   v.innerHTML=s.set;sv.set=v.innerHTML;v.toggleAttribute('data-cms-t',sv.set!==sv.orig);
+  }
+ });
+ changed();
+}
+function record(u){
+ const s=st.get(u);if(!s)return;
+ s.set=u.innerHTML;const val=u.textContent||u.querySelector('img,svg')?s.set:'';
+ if(!u.closest('[data-cms-add]')){
+  const k=langOf(u)+'|'+s.orig;
+  if(val===s.orig){tmap.delete(k);u.removeAttribute('data-cms-t')}else{tmap.set(k,val);u.setAttribute('data-cms-t','')}
+ }
+ changed();
+}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function dup(){
+ const g=sel;if(!g.length||g[0].tagName==='IMG')return;
+ quiet(()=>{
+  const top=g[0].getAttribute('data-cms-add'),last=g[g.length-1];
+  if(!top&&g[0].closest('[data-cms-add]')){
+   const c=g.map(e=>e.cloneNode(true));c.forEach(n=>n.removeAttribute('data-cms-sel'));last.after(...c);c.forEach(n=>{imgs(n);units(n).forEach(touch)});select(c);return;
+  }
+  const a={id:newId('a'),after:'',html:ser(g)};
+  if(top){const n=cur.added.findIndex(x=>x.id===top);a.after=cur.added[n].after;cur.added.splice(n+1,0,a)}
+  else{a.after=sigOf(last);const n=cur.added.findIndex(x=>x.after===a.after);if(n<0)cur.added.push(a);else cur.added.splice(n,0,a)}
+  select(plant(last,a));
+ });
+ watch();changed();
+}
+function label(e){return ((e.innerText||e.textContent||'').replace(/\s+/g,' ').trim()||tt(...(NAMES[e.tagName.toLowerCase()]||['영역','Section']))).slice(0,60)}
+function del(){
+ const g=sel;if(!g.length)return;
+ quiet(()=>{
+  const top=g[0].getAttribute('data-cms-add');
+  if(top){
+   const ent=cur.added.find(a=>a.id===top);cur.added=cur.added.filter(a=>a.id!==top);clearSel();D.querySelectorAll('[data-cms-add="'+top+'"]').forEach(e=>e.remove());
+   if(ent&&ent.after.startsWith('svg:')&&!cur.added.some(a=>a.after===ent.after)){cur.hidden=cur.hidden.filter(h=>h.sig!==ent.after);D.querySelectorAll('svg[data-cms-hidden]').forEach(e=>{if(sigOf(e)===ent.after)e.removeAttribute('data-cms-hidden')})}
+  }
+  else if(g[0].closest('[data-cms-add]')){clearSel();g.forEach(e=>e.remove())}
+  else{g.forEach(e=>{const sg=sigOf(e);if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:label(e)});e.setAttribute('data-cms-hidden','')});drawTip()}
+ });
+ watch();changed();
+}
+function restore(){
+ const sg=new Set(sel.map(sigOf));cur.hidden=cur.hidden.filter(h=>!sg.has(h.sig));
+ quiet(()=>D.querySelectorAll('[data-cms-hidden]').forEach(e=>{if(sg.has(sigOf(e)))e.removeAttribute('data-cms-hidden')}));
+ drawTip();changed();
+}
+let picFor=null;
+async function shrink(f){
+ const url=URL.createObjectURL(f);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  const m=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*m)),h=Math.max(1,Math.round(im.naturalHeight*m));
+  const draw=white=>{const c=D.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(white){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c};
+  if(f.type==='image/png'){const out=draw(false).toDataURL('image/png');if(out.length<1.4e6)return out}
+  return draw(true).toDataURL('image/jpeg',.86);
+ }finally{URL.revokeObjectURL(url)}
+}
+fin.onchange=async()=>{
+ const f=fin.files[0],i=picFor;fin.value='';if(!f||!i||!i.isConnected)return;
+ try{
+  const url=await shrink(f);
+  if(i.tagName.toLowerCase()==='svg'){
+   const sg=sigOf(i),nk=newId('x'),a={id:newId('a'),after:sg,html:'<img class="cms-pic" data-cms-img="'+nk+'" alt="">'};
+   cur.images[nk]=url;if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:tt('도식','Illustration')});cur.added.push(a);
+   quiet(()=>{i.setAttribute('data-cms-hidden','');select(plant(i,a))});watch();changed();return;
+  }
+  let k=tagImg(i);
+  if(i.closest('[data-cms-add]')&&ORIG.has(k)){const nk=newId('x');i.dataset.cmsBase=k;i.dataset.cmsImg=nk;k=nk}
+  cur.images[k]=url;quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint));watch();drawTip();changed();
+ }catch{say(tt('이 그림 파일은 읽을 수 없습니다. PNG·JPG·WebP 파일을 사용하세요.','This picture could not be read. Use a PNG, JPG or WebP file.'),true)}
+};
+function resetPic(i){
+ const k=tagImg(i);delete cur.images[k];
+ quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint));drawTip();changed();
+}
+
+/* ---------- panels ---------- */
+function say(m,err){openPanel('<p class="msg'+(err?' err':'')+'" role="'+(err?'alert':'status')+'">'+esc(m)+'</p><div class="acts">'+P('close','닫기','Close')+'</div>')}
+const P=(c,k,e,cls='')=>'<button type="button" data-p="'+c+'"'+(cls?' class="'+cls+'"':'')+'>'+Lx(k,e)+'</button>';
+function openPanel(h){panel.innerHTML=h;panel.hidden=false;panel.scrollTop=0}
+function help(){
+ openPanel('<h3>'+Lx('페이지를 바로 고칩니다','Edit the page directly')+'</h3><p>'+
+  Lx('글을 누르면 그 자리에서 고칠 수 있고, 그림을 누르면 다른 그림으로 바꿀 수 있습니다. 항목을 누르면 나오는 단추로 복제(추가)하거나 삭제합니다. 지금 보이는 언어의 글만 바뀌므로 영문은 EN으로 바꾼 뒤 고치세요. 링크는 Ctrl(⌘)을 누른 채 누르면 이동합니다.',
+     'Click text to edit it in place, and click a picture to replace it. Click an item to get buttons for duplicating (adding) or deleting it. Only the language on screen changes, so switch to KO to edit the Korean text. Hold Ctrl (⌘) while clicking to follow a link.')+'</p><p>'+
+  Lx('대표 논문은 연구 성과의 논문 목록에서 ★ 단추로 고르고, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Choose selected papers with the ★ button in the publication list, and edit news and members with the buttons on the bar below.')+'</p><p>'+
+  Lx('고친 내용은 저장하기 전까지 이 화면에서만 보입니다. “GitHub에 저장”을 누르면 모두 한 번에 홈페이지에 반영됩니다.','Changes stay on this screen until saved. “Save to GitHub” publishes all of them to the website at once.')+'</p><div class="acts">'+P('close','확인','OK','pri')+'</div>');
+}
+function listPanel(){
+ const s=snap(),seen=new Set();
+ units(D.body).forEach(u=>{const x=st.get(u);if(x)seen.add(langOf(u)+'|'+x.orig)});
+ const cut=h=>{TP1.innerHTML=h;const t=TP1.content.textContent.replace(/\s+/g,' ').trim();return esc(t.length>70?t.slice(0,70)+'…':t)||'<i>'+tt('(빈 글)','(empty)')+'</i>'};
+ const LN={ko:'국문',en:'영문','*':'공통'};
+ let h='<h3>'+Lx('변경 목록','Changes')+'</h3>';
+ const pd=pubDiff(),ld=labDirty();
+ if(!some(s)&&!pd.length&&!ld)h+='<p>'+Lx('아직 고친 내용이 없습니다.','Nothing has been changed yet.')+'</p>';
+ pd.forEach((x,n)=>{h+='<div class="row"><span><small>'+(x.on?Lx('대표 논문 지정','Marked as selected'):Lx('대표 논문 해제','Removed from selected'))+'</small>'+esc(x.title)+'</span><button type="button" data-p="rp" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+ if(ld)h+='<div class="row"><span><small>'+Lx('소식·구성원','News and members')+'</small>'+Lx('양식에서 고친 내용이 있습니다','Edited in the form')+'</span><button type="button" data-p="rl">'+Lx('되돌리기','Undo')+'</button></div>';
+ s.text.forEach((t,n)=>{const miss=!seen.has(t.lang+'|'+t.from);
+  h+='<div class="row"><span><small>'+Lx('글 · '+LN[t.lang],'Text · '+t.lang.toUpperCase().replace('*','ALL'))+(miss?' · <span class="miss">'+Lx('원래 문구를 찾지 못해 적용되지 않음','original wording not found, not applied')+'</span>':'')+'</small>'+cut(t.from)+' → <b>'+cut(t.to)+'</b></span><button type="button" data-p="rt" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+ Object.keys(s.images).forEach(k=>{const v=resolve(s.images[k]);
+  h+='<div class="row">'+(v?'<img src="'+esc(v)+'" alt="">':'')+'<span><small>'+Lx('그림 변경','Picture replaced')+'</small>'+esc(k)+'</span><button type="button" data-p="ri" data-k="'+esc(k)+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+ s.hidden.forEach((x,n)=>{h+='<div class="row"><span><small>'+Lx('삭제','Deleted')+'</small>'+esc(x.label)+'</span><button type="button" data-p="rh" data-n="'+n+'">'+Lx('복원','Restore')+'</button></div>'});
+ s.added.forEach((a,n)=>{h+='<div class="row"><span><small>'+Lx('추가','Added')+'</small>'+cut(a.html)+'</span><button type="button" data-p="ra" data-n="'+n+'">'+Lx('삭제','Remove')+'</button></div>'});
+ h+='<div class="acts">'+(anyDirty()?P('revert','저장된 상태로 되돌리기','Revert to saved'):'')+(some(s)?P('wipe','글·그림 수정 모두 지우기','Clear all text and picture changes'):'')+P('help','사용법','How to use')+P('close','닫기','Close')+'</div>';
+ openPanel(h);
+}
+function ghPanel(){
+ openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+
+  Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 대표 논문은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림은 assets/cms 폴더에 올라갑니다. 저장소의 콘텐츠 쓰기 권한이 있는 토큰을 입력하세요. 토큰은 이번 저장에만 쓰고 보관하지 않습니다.',
+     'This saves what changed to the main branch: text and pictures in content.json, selected papers in publications.json, news and members in lab.json, and new pictures in assets/cms. Enter a token with Contents write access. The token is used for this save only and is not kept.')+'</p>'+
+  '<div class="f"><label>'+Lx('GitHub 사용자 또는 조직','GitHub user or organization')+'<input id="cmsOwner" spellcheck="false" autocomplete="off" value="'+esc(OWNER)+'"></label><label>'+Lx('저장소 이름','Repository')+'<input id="cmsRepo" spellcheck="false" autocomplete="off" value="'+esc(REPO)+'"></label><label class="w">'+Lx('GitHub 토큰','GitHub token')+'<input type="password" id="cmsToken" spellcheck="false" autocomplete="off"></label></div>'+
+  '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('push','저장','Save','pri')+P('close','닫기','Close')+'</div>');
+ D.getElementById(OWNER?'cmsToken':'cmsOwner').focus();
+}
+const msg=(m,err)=>{const el=D.getElementById('cmsMsg');if(el){el.textContent=m;el.className='msg'+(err?' err':'');el.setAttribute('role',err?'alert':'status')}};
+const encode=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=16384)o+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(o)};
+const remember=(data,savedAt)=>{try{localStorage.setItem('steam2-content',JSON.stringify({savedAt,data}))}catch{}};
+async function push(){
+ const owner=D.getElementById('cmsOwner').value.trim(),repo=D.getElementById('cmsRepo').value.trim(),tk=D.getElementById('cmsToken'),token=tk.value.trim();tk.value='';
+ if(!/^[A-Za-z0-9-]+$/.test(owner)||!/^[-A-Za-z0-9_.]+$/.test(repo)||/^\.+$/.test(repo)||!token){msg(tt('사용자명, 저장소, 토큰을 확인하세요.','Check the owner, repository and token.'),true);return}
+ if(!anyDirty()){msg(tt('저장할 변경 사항이 없습니다.','There is nothing new to save.'));return}
+ const api='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
+ const opt={headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},credentials:'omit',redirect:'error',cache:'no-store'};
+ const moved=tt('저장소의 파일이 편집을 시작한 뒤에 바뀌어서 덮어쓰지 않았습니다. “JSON 받기”로 지금 내용을 보관하고, 새로고침한 뒤 다시 편집하세요.','A file in the repository changed after you started editing, so it was not overwritten. Keep your work with “Save JSON”, reload, and edit again.');
+ const read=async name=>{
+  const r=await fetch(api+name+'?ref=main',{...opt,signal:AbortSignal.timeout(20000)});
+  if(r.status===404)return {sha:undefined,doc:null};if(!r.ok)throw r.status;
+  const f=await r.json();if(!f.sha||typeof f.content!=='string'||f.encoding!=='base64')throw 422;
+  return {sha:f.sha,doc:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))};
+ };
+ const write=async(name,sha,doc,message,indent)=>{
+  const w=await fetch(api+name,{...opt,method:'PUT',body:JSON.stringify({branch:'main',sha,message,content:encode(JSON.stringify(doc,null,indent)+'\n')}),signal:AbortSignal.timeout(30000)});
+  if(!w.ok)throw w.status;
+ };
+ lock=true;panel.querySelectorAll('button,input').forEach(b=>b.disabled=true);bar.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const saved=[];
+ try{
+  if(dirty()){
+   msg(tt('저장소와 비교하고 있습니다.','Checking the repository…'));
+   const {sha,doc}=await read('content.json');
+   if(doc&&JSON.stringify(norm(doc))!==JSON.stringify(base))throw Error(moved);
+   const s=snap(),pend=Object.keys(s.images).filter(k=>s.images[k].startsWith('data:'));
+   let n=0;
+   for(const k of pend){
+    msg(tt('그림을 올리고 있습니다 ('+(++n)+'/'+pend.length+')','Uploading pictures ('+n+'/'+pend.length+')'));
+    const m=s.images[k].match(/^data:image\/(png|jpeg|webp|gif);base64,(.+)$/);if(!m)throw 422;
+    const path='assets/cms/'+k+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
+    const u=await fetch(api+path,{...opt,method:'PUT',body:JSON.stringify({branch:'main',message:'Add picture '+path,content:m[2]}),signal:AbortSignal.timeout(90000)});
+    if(!u.ok)throw u.status;
+    preview.set(path,s.images[k]);cur.images[k]=path;s.images[k]=path;
+   }
+   msg(tt('글과 그림을 저장하고 있습니다.','Saving text and pictures…'));
+   await write('content.json',sha,s,'Update page content',1);
+   base=copy(s);remember(s,Date.now());saved.push('content.json');
+  }
+  if(pubsDirty()){
+   msg(tt('대표 논문을 저장하고 있습니다.','Saving selected papers…'));
+   const {sha,doc}=await read('publications.json');if(!doc)throw 404;
+   const work=PA().getData();
+   for(const g of GROUPS){
+    if(!Array.isArray(doc[g]))throw Error(moved);
+    const prev=new Map((pubBase[g]||[]).map(r=>[r.title,r]));
+    for(const p of work[g]){
+     const before=prev.get(p.title);if(before&&!!before.key===!!p.key)continue;
+     const match=doc[g].filter(r=>r.title===p.title);
+     if(!before){if(match.length)throw Error(moved);doc[g].push(p)}
+     else{if(match.length!==1||!!match[0].key!==!!before.key)throw Error(moved);match[0].key=!!p.key}
+    }
+   }
+   await write('publications.json',sha,doc,'Update selected publications',2);
+   try{PA().setData(doc)}catch{}pubBase=PA().getData();saved.push('publications.json');
+  }
+  if(labDirty()){
+   msg(tt('소식과 구성원을 저장하고 있습니다.','Saving news and members…'));
+   const {sha,doc:remote}=await read('lab.json'),work=LA().getData(),doc=remote?copy(remote):work;
+   if(remote)for(const name of ['news','members']){
+    if(same(work[name],labBase[name]))continue;
+    if(!same(canon(remote[name]??[]),canon(labBase[name]??[])))throw Error(moved);
+    doc[name]=work[name];
+   }
+   await write('lab.json',sha,doc,'Update lab news and members',2);
+   try{LA().setData(doc)}catch{}labBase=LA().getData();saved.push('lab.json');
+  }
+  changed();
+  msg(tt('GitHub에 저장했습니다 ('+saved.join(', ')+'). 다른 방문자에게는 몇 분 안에 반영됩니다.','Saved to GitHub ('+saved.join(', ')+'). Other visitors will see it within a few minutes.'));
+ }catch(e){
+  changed();
+  msg((saved.length?tt('일부만 저장했습니다 ('+saved.join(', ')+'). ','Only part was saved ('+saved.join(', ')+'). '):'')+
+   (e===401||e===403?tt('토큰과 저장소 쓰기 권한을 확인하세요.','Check the token and repository write permission.'):
+   e===404?tt('저장소, main 브랜치 또는 파일을 찾지 못했습니다.','Repository, main branch or file not found.'):
+   e===409||e===422?tt('저장소 내용과 충돌하여 저장하지 않았습니다. 잠시 뒤 다시 시도하세요.','A repository conflict prevented the save. Try again in a moment.'):
+   e?.constructor===Error?e.message:tt('저장 결과를 확인할 수 없습니다. 다시 시도하기 전에 GitHub를 확인하세요.','Could not confirm the save. Check GitHub before retrying.')),true);
+ }finally{lock=false;panel.querySelectorAll('button,input').forEach(b=>b.disabled=false);bar.querySelectorAll('button').forEach(b=>b.disabled=false);if(!anyDirty())D.querySelector('#cmsPanel [data-p=push]')?.remove()}
+}
+function saveJSON(){
+ const files=[];
+ if(dirty()||(!pubsDirty()&&!labDirty()))files.push(['content.json',snap(),1]);
+ if(pubsDirty())files.push(['publications.json',PA().getData(),2]);
+ if(labDirty())files.push(['lab.json',LA().getData(),2]);
+ files.forEach(([name,doc,indent],n)=>setTimeout(()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,indent)+'\n'],{type:'application/json;charset=utf-8'})),a=D.createElement('a');
+  a.href=url;a.download=name;D.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },n*500));
+ const names=files.map(f=>f[0]).join(', ');
+ say(tt(names+' 파일을 받았습니다. 저장소에서 index.html과 같은 폴더에 올리면 반영됩니다. 새로 넣은 그림은 content.json 안에 함께 들어 있습니다.','Downloaded '+names+'. Upload to the folder that holds index.html in the repository to publish. New pictures are included inside content.json.'));
+}
+
+/* ---------- events ---------- */
+panel.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-p]');if(!b||lock)return;const p=b.dataset.p,n=+b.dataset.n;
+ if(p==='close'){panel.hidden=true;return}
+ if(p==='help'){help();return}
+ if(p==='push'){push();return}
+ if(p==='rt'){const t=snap().text[n];if(t)tmap.delete(t.lang+'|'+t.from);applyAll()}
+ else if(p==='ri'){delete cur.images[b.dataset.k];quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint))}
+ else if(p==='rh'){syncAdded();cur.hidden.splice(n,1);applyAll()}
+ else if(p==='ra'){syncAdded();cur.added.splice(n,1);applyAll()}
+ else if(p==='rp'){const x=pubDiff()[n];if(x)star(x.title,x.g==='domestic'?'dom':'intl')}
+ else if(p==='rl'){try{LA().setData(copy(labBase))}catch{}}
+ else if(p==='revert'){if(!confirm(tt('저장하지 않은 수정을 모두 버릴까요?','Discard all unsaved changes?')))return;discard()}
+ else if(p==='wipe'){if(!confirm(tt('글과 그림 수정을 모두 지우고 원래 페이지로 되돌릴까요? 저장해야 홈페이지에 반영됩니다.','Clear every text and picture change and return to the original page? Save afterwards to publish this.')))return;adopt(EMPTY)}
+ changed();listPanel();
+});
+bar.addEventListener('click',e=>{
+ const c=e.target.closest('button')?.dataset.c;if(!c||lock)return;
+ if(c==='list')panel.hidden?listPanel():(panel.hidden=true);
+ else if(c==='json')saveJSON();
+ else if(c==='gh')ghPanel();
+ else if(c==='news'||c==='members')openForm(c);
+ else if(c==='quit')stop();
+});
+tip.addEventListener('mousedown',e=>e.preventDefault());
+tip.addEventListener('click',e=>{
+ const t=e.target.closest('button')?.dataset.t;if(!t)return;
+ if(t==='news'||t==='members')openForm(t);
+ else if(t==='up'){const p=sel[0]?.parentElement;if(p)select(group(p))}
+ else if(t==='dup')dup();
+ else if(t==='del')del();
+ else if(t==='restore')restore();
+ else if(t==='pic'){picFor=sel[0];fin.click()}
+ else if(t==='picreset')resetPic(sel[0]);
+});
+D.addEventListener('click',e=>{
+ if(!on)return;const t=e.target;if(!(t instanceof Element)||t.closest(UI))return;
+ if(!t.closest(AREA)||t.closest('#stage')){clearSel();return}
+ const ctl=t.closest('button,select,input,textarea,label,summary');
+ if(ctl&&!ctl.closest('#gal'))return;
+ if(e.metaKey||e.ctrlKey)return;
+ e.preventDefault();e.stopPropagation();
+ if(t.closest(DATA)){select([t.closest(DATA)]);return}
+ const im=t.tagName==='IMG'?t:t.closest('#gal button')&&!t.closest('span')?t.closest('#gal button').querySelector('img'):null;
+ if(im&&tagImg(im)){D.activeElement?.blur?.();select([im]);return}
+ const sv=t.closest('svg');
+ if(sv){const r=sv.getBoundingClientRect();if(r.width>=80&&r.height>=60&&getComputedStyle(sv).position!=='absolute'){D.activeElement?.blur?.();select([sv]);return}}
+ const u=t.closest('[data-cms-u]');
+ if(u){edit(u,e.clientX,e.clientY);if(!sel.length||!sel.some(x=>x.contains(u)))select(blockOf(t))}
+ else{D.activeElement?.blur?.();select(blockOf(t))}
+},true);
+D.addEventListener('input',e=>{if(on&&e.target instanceof Element&&e.target.hasAttribute('data-cms-u'))record(e.target)},true);
+D.addEventListener('focusout',e=>{if(on&&e.target instanceof Element&&e.target.hasAttribute('data-cms-u')&&e.target.hasAttribute('contenteditable'))finish(e.target)},true);
+D.addEventListener('keydown',e=>{
+ if(!on)return;const u=e.target instanceof Element&&e.target.closest('[data-cms-u][contenteditable]');
+ if(u){
+  e.stopPropagation();
+  if(e.key==='Escape'){u.blur();clearSel()}
+  else if(e.key==='Enter'){e.preventDefault();if(!e.shiftKey){u.blur();return}const g=getSelection();if(!g.rangeCount)return;const r=g.getRangeAt(0);r.deleteContents();const br=D.createElement('br');r.insertNode(br);r.setStartAfter(br);r.collapse(true);g.removeAllRanges();g.addRange(r);record(u)}
+ }else if(e.key==='Escape'&&!e.target.closest?.('dialog')){if(!panel.hidden)panel.hidden=true;else clearSel()}
+},true);
+D.addEventListener('keyup',e=>{if(on&&e.target instanceof Element&&e.target.closest('[data-cms-u][contenteditable]')){e.stopPropagation();if(e.key===' ')e.preventDefault()}},true);
+addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true,capture:true});
+addEventListener('resize',()=>requestAnimationFrame(place));
+
+function start(){
+ if(on)return;on=true;R.classList.add('cms-on');D.body.append(bar,panel,tip,fin);
+ if(location.hash==='#edit')history.replaceState(null,'','#home');
+ applyAll();watch();changed();
+ Promise.allSettled([PA()?.ready,LA()?.ready]).then(()=>{
+  if(!on)return;
+  if(PA()&&!pubsDirty())pubBase=PA().getData();
+  if(LA()&&!labDirty())labBase=LA().getData();
+  stars();changed();
+ });
+ let seen=false;try{seen=sessionStorage.getItem('steam2-cms-help')==='1';sessionStorage.setItem('steam2-cms-help','1')}catch{}
+ if(!seen)help();
+}
+function stop(){
+ if(!on||lock)return;
+ if(anyDirty()){if(!confirm(tt('저장하지 않은 수정이 있습니다. 버리고 끝낼까요?','You have unsaved changes. Discard them and close?')))return;discard()}
+ D.activeElement?.blur?.();clearSel();on=false;R.classList.remove('cms-on');window.onbeforeunload=null;panel.hidden=true;
+ quiet(()=>{D.querySelectorAll('[data-cms-u]').forEach(e=>{e.removeAttribute('data-cms-u');e.removeAttribute('contenteditable')});bar.remove();panel.remove();tip.remove();fin.remove()});
+ watch();stars();
+}
+function discard(){
+ if(dirty())adopt(base);
+ if(pubsDirty())try{PA().setData(copy(pubBase))}catch{}
+ if(labDirty())try{LA().setData(copy(labBase))}catch{}
+ changed();
+}
+const fromHash=()=>{if(location.hash==='#edit')start()};
+addEventListener('hashchange',fromHash);
+window.steamContent={start,stop,get:snap,set:o=>{adopt(o);base=copy(snap())},dirty:anyDirty};
+
+/* ---------- load ---------- */
+let cached=null;try{cached=JSON.parse(localStorage.getItem('steam2-content')||'null')}catch{}
+if(cached&&cached.data){cur=norm(cached.data);base=copy(cur)}
+adopt(cur);
+const recent=cached&&Date.now()-(+cached.savedAt||0)<6e5;
+if(!recent&&typeof steamReadJSON==='function')steamReadJSON('content.json').then(o=>{
+ if(!o||(on&&dirty()))return;const n=norm(o);
+ if(JSON.stringify(n)!==JSON.stringify(base)){base=copy(n);adopt(n)}
+ remember(n,0);
+});
+fromHash();
+})();
 }
 </script>
 <div id="prog" aria-hidden="true"></div>
