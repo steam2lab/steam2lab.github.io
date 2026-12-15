@@ -3311,11 +3311,14 @@ async function shrink(f){
 fin.onchange=async()=>{
  const f=fin.files[0],i=picFor;fin.value='';if(!f||!i||!i.isConnected)return;
  try{
-  const url=await shrink(f);
-  if(i.tagName!=='IMG'||!tagImg(i)){const nk=newId('x');cur.images[nk]=url;putMedia(i,'<img class="cms-pic" data-cms-img="'+nk+'" alt="">');return}
+  const gif=f.type==='image/gif';
+  if(gif&&f.size>20*1048576){say(tt('GIF 파일은 20MB 이하만 올릴 수 있습니다.','GIF files must be 20 MB or smaller.'),true);return}
+  const url=gif?'':await shrink(f);
+  const put=key=>{if(gif){pend.set(key,f);preview.set('blob:'+key,URL.createObjectURL(f));cur.images[key]='blob:'+key}else cur.images[key]=url};
+  if(i.tagName!=='IMG'||!tagImg(i)){const nk=newId('x');put(nk);putMedia(i,'<img class="cms-pic" data-cms-img="'+nk+'" alt="">');return}
   let k=tagImg(i);
   if(i.closest('[data-cms-add]')&&ORIG.has(k)){const nk=newId('x');i.dataset.cmsBase=k;i.dataset.cmsImg=nk;k=nk}
-  cur.images[k]=url;quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint));watch();drawTip();changed();
+  put(k);quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint));watch();drawTip();changed();
  }catch{say(tt('이 그림 파일은 읽을 수 없습니다. PNG·JPG·WebP 파일을 사용하세요.','This picture could not be read. Use a PNG, JPG or WebP file.'),true)}
 };
 function putMedia(t,html){
@@ -3458,7 +3461,7 @@ async function push(){
    for(const k of todo){
     msg(tt('그림·영상을 올리고 있습니다 ('+(++n)+'/'+todo.length+')','Uploading pictures and videos ('+n+'/'+todo.length+')'));
     let src=s.images[k];const was=src;
-    if(src.startsWith('blob:')){const f=pend.get(k);if(!f)throw Error(tt('올릴 영상 파일을 찾지 못했습니다. 영상을 다시 넣어 주세요.','The video file is no longer available. Add the video again.'));src=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(f)})}
+    if(src.startsWith('blob:')){const f=pend.get(k);if(!f)throw Error(tt('올릴 영상·GIF 파일을 찾지 못했습니다. 파일을 다시 넣어 주세요.','The video or GIF file is no longer available. Add the file again.'));src=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(f)})}
     const m=src.match(/^data:(?:image|video)\/(png|jpeg|webp|gif|mp4|webm)[^,]*;base64,(.+)$/);if(!m)throw 422;
     const path='assets/cms/'+k+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
     const u=await fetch(api+path,{...opt,method:'PUT',body:JSON.stringify({branch:'main',message:'Add picture '+path,content:m[2]}),signal:AbortSignal.timeout(300000)});
@@ -3510,7 +3513,7 @@ async function push(){
 }
 function saveJSON(){
  const files=[],cs=snap(),vids=Object.keys(cs.images).filter(k=>cs.images[k].startsWith('blob:'));
- if(vids.length){say(tt('새로 넣은 영상 파일은 JSON 파일에 담을 수 없습니다. “GitHub에 저장”을 사용하세요.','Newly added video files cannot be put in a JSON file. Use “Save to GitHub”.'),true);return}
+ if(vids.length){say(tt('새로 넣은 영상·GIF 파일은 JSON 파일에 담을 수 없습니다. “GitHub에 저장”을 사용하세요.','Newly added video and GIF files cannot be put in a JSON file. Use “Save to GitHub”.'),true);return}
  if(dirty()||(!pubsDirty()&&!labDirty()))files.push(['content.json',cs,1]);
  if(pubsDirty())files.push(['publications.json',PA().getData(),2]);
  if(labDirty())files.push(['lab.json',LA().getData(),2]);
@@ -3563,7 +3566,7 @@ tip.addEventListener('click',e=>{
  else if(t==='picreset')resetPic(sel[0]);
 });
 D.addEventListener('click',e=>{
- if(!on)return;const t=e.target;if(!(t instanceof Element)||t.closest(UI))return;
+ if(!on)return;const t=e.target;if(!(t instanceof Element)||t.closest(UI)||t===fin||t===fvid)return;
  if(!t.closest(AREA)||t.closest('#stage')){clearSel();return}
  const ctl=t.closest('button,select,input,textarea,label,summary');
  if(ctl&&!ctl.closest('#gal'))return;
