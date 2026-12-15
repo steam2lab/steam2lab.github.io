@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "text": [],
+ "images": {
+  "xmxo6llg6cjc": "assets/cms/xmxo6llg6cjc-mxo6nlw4.png"
+ },
+ "hidden": [
+  {
+   "sig": "svg:13pnp8k:2590",
+   "label": "도식"
+  }
+ ],
+ "added": [
+  {
+   "id": "amxo6llg75j0",
+   "after": "svg:13pnp8k:2590",
+   "html": "<img class=\"cms-pic\" data-cms-img=\"xmxo6llg6cjc\" alt=\"\">"
+  }
+ ],
+ "links": []
+}
