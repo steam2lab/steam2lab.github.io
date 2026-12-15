@@ -1615,7 +1615,7 @@ if(!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))){
 <div>
 <h2 style="font-size:30px"><span lang="ko">박남수 <span class="wide" style="font-size:18px;font-weight:600;color:var(--mute)">Prof. Namsu Park</span></span><span lang="en">Prof. Namsu Park</span></h2>
 <p style="margin:0"><span lang="ko">울산대학교 미래모빌리티공학부 조교수 · 연구실 책임자</span><span lang="en">Assistant Professor, School of Mechanical Engineering, University of Ulsan · Lab Director</span></p>
-<p style="margin:4px 0 0;color:var(--mute);font-size:15px">npark@ulsan.ac.kr · <span lang="ko">교수 연구실 2-403</span><span lang="en">Office 2-403</span></p>
+<p style="margin:4px 0 0;color:var(--mute);font-size:15px"><span>npark@ulsan.ac.kr</span> · <span lang="ko">교수 연구실 2-403</span><span lang="en">Office 2-403</span></p>
 <div class="ids">
 <a href="https://scholar.google.co.kr/citations?user=9wyjxv8AAAAJ&hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar</a>
 <a href="https://orcid.org/0000-0001-7307-4404" target="_blank" rel="noopener noreferrer">ORCID 0000-0001-7307-4404</a>
@@ -1913,7 +1913,7 @@ const P=[
 [['샤프 엣지 점진 성형 공정 설계 및 표면 품질 향상 기술 개발','Process design for sharp-edge incremental forming and surface quality improvement'],['LG전자','LG Electronics'],'2023.11 – 2024.03',['공정 단축을 위한 프레스-점진 성형 융복합 공정과 모서리 예리화용 성형 공구 개발','Hybrid press–incremental forming to shorten the process chain, and forming tools for sharpening edges']],
 [['저성형성 금속 판재의 첨단 성형 공정을 위한 정밀 물성 시험 기반 고성능·유연 수치해석 모델 개발','High-performance, flexible simulation models based on precise material testing for advanced forming of low-formability metal sheets'],['한국연구재단','NRF'],'2020.06 – 2023.02',['정밀 물성 평가에 기반한 고정밀 공정 해석 기술과 선진 재료 구성방정식 개발','High-accuracy process simulation and advanced constitutive models built on precise material characterization']],
 [['친환경 초고강도 차체 부품의 3차원 유연 롤 성형 공정 설계를 위한 굽힘 성형한계 정밀 예측 기법 개발','Precise prediction of bending forming limits for process design of 3D flexible roll forming of ultra-high-strength car-body parts'],['한국생산기술연구원 (호주 Deakin Univ. 국제 공동연구)','KITECH (joint research with Deakin Univ., Australia)'],'2022.01 – 2022.12',['초고강도 난성형 소재의 굽힘 성형한계 분석 기법과 3차원 유연 롤 성형 국제 협력 기반 구축','Bending forming-limit analysis for ultra-high-strength, low-formability sheets and an international base for 3D flexible roll forming']]];
-$('proj').innerHTML=P.map(p=>`<tr><td data-ko="과제명" data-en="Project">${L(...p[0])}${p[3]?`<small class="pd">${L(...p[3])}</small>`:''}${p[4]?`<small class="pr">${L('관련 논문','Related paper')}: <a href="#pub-dom">${L(...p[4])}</a></small>`:''}</td><td data-ko="지원 기관" data-en="Sponsor">${L(...p[1])}</td><td class="d" data-ko="기간" data-en="Period">${p[2]}</td></tr>`).join('');
+$('proj').innerHTML=P.map(p=>`<tr><td data-ko="과제명" data-en="Project">${L(...p[0])}${p[3]?`<small class="pd">${L(...p[3])}</small>`:''}${p[4]?`<small class="pr">${L('관련 논문','Related paper')}: <a href="#pub-dom">${L(...p[4])}</a></small>`:''}</td><td data-ko="지원 기관" data-en="Sponsor">${L(...p[1])}</td><td class="d" data-ko="기간" data-en="Period"><span>${p[2]}</span></td></tr>`).join('');
 /* Data transport shared by the publication list, counters and news.
    Local files run entirely from the snapshots below. GitHub Pages can
    read its main branch directly between Pages deployments. */
