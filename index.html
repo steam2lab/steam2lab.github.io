@@ -1410,7 +1410,7 @@ html.cms-on :is(main,footer) svg:not(#stage svg){cursor:pointer}
 #cmsPanel .f input{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 #cmsPanel .msg{margin:10px 0 0;min-height:1.4em;color:var(--ink)}
 #cmsPanel .msg.err{color:light-dark(#b13629,#ff9b90)}
-@media(max-width:600px){#cmsBar{font-size:13px;gap:6px;padding:8px 10px}#cmsBar button{padding:6px 9px}#cmsPanel{bottom:112px}#cmsPanel .f{grid-template-columns:1fr}html.cms-on body{padding-bottom:150px}}
+@media(max-width:600px){#cmsBar{font-size:13px;gap:6px;padding:8px 10px}#cmsBar button{padding:6px 9px}#cmsPanel{bottom:112px;max-height:calc(100dvh - 200px)}#cmsPanel.gate{max-height:calc(100dvh - 24px)}#cmsPanel .f{grid-template-columns:1fr}html.cms-on body{padding-bottom:150px}}
 @media print{#cmsBar,#cmsPanel,#cmsTip{display:none!important}}
 #pubs .cms-star{font:inherit;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;margin:0 10px 0 0;padding:3px 10px;border-radius:999px;border:1px solid #e0962f;background:none;color:light-dark(#9a5b00,#ffd27a)}
 #pubs .cms-star[aria-pressed=true]{background:#e0962f;color:#1b1300}
@@ -3018,7 +3018,7 @@ function undoPub(x){
 }
 function star(title,tab){
  const api=PA();if(!api||!pubBase)return;const g=tab==='dom'?'domestic':'international',d=api.getData(),at=d[g].findIndex(r=>r.title===title);
- if(at>=0){if(!(pubBase[g]||[]).some(r=>r.title===title))d[g].splice(at,1);else d[g][at].key=!d[g][at].key}
+ if(at>=0)d[g][at].key=!d[g][at].key;
  else{const n=(api.getNewPapers?.()||[]).find(p=>p.title===title);if(!n)return;d[g].push({title:n.title,authors:String(n.authors||''),year:+n.year||new Date().getFullYear(),venue:String(n.publication||n.journal||''),key:true})}
  try{api.setData(d)}catch{say(tt('이 논문은 대표 논문으로 지정할 수 없습니다.','This paper cannot be marked as selected.'),true)}
  changed();
@@ -3601,6 +3601,7 @@ async function latest(){
  if(c){const n=norm(c.doc);if(JSON.stringify(n)!==JSON.stringify(base)){base=copy(n);adopt(n);clean0=JSON.stringify(snap())}}
  if(p&&p.doc&&PA())try{if(!same(PA().getData(),p.doc))PA().setData(p.doc)}catch{}
  if(l&&l.doc&&LA())try{if(!same(LA().getData(),l.doc))LA().setData(l.doc)}catch{}
+ if(PA())pubBase=PA().getData();if(LA())labBase=LA().getData();
 }
 function gate(){
  D.body.append(panel);panel.classList.add('gate');
@@ -3632,8 +3633,8 @@ function ghPanel(){
   return;
  }
  openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+
-  Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 대표 논문은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림은 assets/cms 폴더에 올라갑니다. 저장소의 콘텐츠 쓰기 권한이 있는 토큰을 입력하세요. 토큰은 이번 저장에만 쓰고 보관하지 않습니다.',
-     'This saves what changed to the main branch: text and pictures in content.json, selected papers in publications.json, news and members in lab.json, and new pictures in assets/cms. Enter a token with Contents write access. The token is used for this save only and is not kept.')+'</p>'+
+  Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 논문·학술대회 목록은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림과 영상은 assets/cms 폴더에 올라갑니다. 저장소의 콘텐츠 쓰기 권한이 있는 토큰을 입력하세요. 토큰은 이번 저장에만 쓰고 보관하지 않습니다.',
+     'This saves what changed to the main branch: text and pictures in content.json, publications in publications.json, news and members in lab.json, and new pictures and videos in assets/cms. Enter a token with Contents write access. The token is used for this save only and is not kept.')+'</p>'+
   '<div class="f"><label>'+Lx('GitHub 사용자 또는 조직','GitHub user or organization')+'<input id="cmsOwner" spellcheck="false" autocomplete="off" value="'+esc(OWNER)+'"></label><label>'+Lx('저장소 이름','Repository')+'<input id="cmsRepo" spellcheck="false" autocomplete="off" value="'+esc(REPO)+'"></label><label class="w">'+Lx('GitHub 토큰','GitHub token')+'<input type="password" id="cmsToken" spellcheck="false" autocomplete="off"></label></div>'+
   '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('push','저장','Save','pri')+P('close','닫기','Close')+'</div>');
  D.getElementById(OWNER?'cmsToken':'cmsOwner').focus();
@@ -3799,6 +3800,11 @@ D.addEventListener('keydown',e=>{
   if(e.key==='Escape'){u.blur();clearSel()}
   else if(e.key==='Enter'){e.preventDefault();if(!e.shiftKey){u.blur();return}const g=getSelection();if(!g.rangeCount)return;const r=g.getRangeAt(0);r.deleteContents();const br=D.createElement('br');r.insertNode(br);r.setStartAfter(br);r.collapse(true);g.removeAllRanges();g.addRange(r);record(u)}
  }else if(e.key==='Escape'&&!e.target.closest?.('dialog')){if(!panel.hidden)panel.hidden=true;else clearSel()}
+},true);
+D.addEventListener('paste',e=>{
+ const u=on&&e.target instanceof Element&&e.target.closest('[data-cms-u][contenteditable]');if(!u||u.contentEditable==='plaintext-only')return;
+ e.preventDefault();const t=(e.clipboardData?.getData('text/plain')||'').replace(/[\r\n]+/g,' '),g=getSelection();if(!t||!g.rangeCount)return;
+ const r=g.getRangeAt(0);r.deleteContents();const n=D.createTextNode(t);r.insertNode(n);r.setStartAfter(n);r.collapse(true);g.removeAllRanges();g.addRange(r);record(u);
 },true);
 D.addEventListener('keyup',e=>{if(on&&e.target instanceof Element&&e.target.closest('[data-cms-u][contenteditable]')){e.stopPropagation();if(e.key===' ')e.preventDefault()}},true);
 addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true,capture:true});
