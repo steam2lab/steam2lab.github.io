@@ -1415,6 +1415,11 @@ html.cms-on :is(main,footer) svg:not(#stage svg){cursor:pointer}
 #pubs .cms-star{font:inherit;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;margin:0 10px 0 0;padding:3px 10px;border-radius:999px;border:1px solid #e0962f;background:none;color:light-dark(#9a5b00,#ffd27a)}
 #pubs .cms-star[aria-pressed=true]{background:#e0962f;color:#1b1300}
 #pubs .cms-star:hover{box-shadow:0 0 0 3px #e0962f40}
+video.cms-pic{width:100%;background:#000}
+.cms-yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.cms-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html.cms-on .cms-yt{cursor:pointer}html.cms-on .cms-yt iframe{pointer-events:none}
+#cmsPanel.gate{bottom:auto;top:50%;translate:-50% -50%;width:min(560px,calc(100% - 20px));box-shadow:0 0 0 100vmax #02091a99,0 14px 44px #02081940}
 </style>
 <script>
 /* Colour fallback for browsers without light-dark(): pick the light or dark value up front. */
@@ -2940,7 +2945,8 @@ const AREA='main,footer';
 const BLK='li,tr,article,figure,p,h1,h2,h3,h4,dt,dd,blockquote,.eqc,.band';
 const BAD=new Set(['SCRIPT','STYLE','TEMPLATE','OPTION','INPUT','TEXTAREA','SELECT','CANVAS','NOSCRIPT','IMG','BR','HR','OUTPUT','IFRAME','VIDEO','PROGRESS']);
 const TP1=D.createElement('template'),TP2=D.createElement('template');
-const ORIG=new Map(),S2K=new Map(),preview=new Map();
+const ORIG=new Map(),S2K=new Map(),preview=new Map(),pend=new Map();
+const YT=/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/;
 for(const k in IMG){ORIG.set(k,IMG[k]);S2K.set(IMG[k],k)}
 const gh=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
 let RAW='',OWNER='',REPO='';
@@ -2965,7 +2971,7 @@ const st=new WeakMap();
 const PA=()=>window.steamPubs,LA=()=>window.steamLab,GROUPS=['international','domestic'];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v;
-let pubBase=null,labBase=null;
+let pubBase=null,labBase=null,auth=null;
 const pubsDirty=()=>!!pubBase&&!!PA()&&!same(PA().getData(),pubBase);
 const labDirty=()=>!!labBase&&!!LA()&&!same(LA().getData(),labBase);
 function pubDiff(){
@@ -3011,7 +3017,7 @@ function units(r){
 const canEdit=e=>!!e.closest(AREA)&&!e.closest(NOEDIT);
 function clean(h){
  TP2.innerHTML=String(h);
- TP2.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,template').forEach(n=>n.remove());
+ TP2.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,template').forEach(n=>{if(n.tagName!=='IFRAME'||!YT.test(n.getAttribute('src')||''))n.remove()});
  TP2.content.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes]){
   const v=a.value.replace(/[\s\u0000-\u001f]/g,'').toLowerCase();
   if(/^on/i.test(a.name)||a.name==='srcdoc'||(/^(href|src|xlink:href|action|formaction)$/.test(a.name)&&/^(javascript:|vbscript:|data:text)/.test(v)))n.removeAttribute(a.name)}});
@@ -3031,6 +3037,7 @@ function sigOf(el){
  const t=otext(el).replace(/\s+/g,' ').trim();
  const ik=(el.tagName==='IMG'?[el]:[...el.querySelectorAll('img')]).filter(i=>!i.closest('[data-cms-add]')).map(i=>i.dataset.cmsBase||tagImg(i)||'').join(',');
  let src=t+'|'+ik;
+ if(tag==='img'&&el.closest('#gal'))src+='|gal';
  if(src==='|')src='|#'+[...el.parentElement.children].filter(c=>c.tagName===el.tagName&&!c.hasAttribute('data-cms-add')).indexOf(el);
  return tag+':'+hash(src)+':'+src.length;
 }
@@ -3057,7 +3064,7 @@ function resolve(v,i){
  if(preview.has(v))return preview.get(v);
  if(/^data:image\/(png|jpeg|webp|gif);base64,/.test(v)||/^https:\/\//.test(v))return v;
  if(!/^[\w./-]+$/.test(v)||v.includes('..')||v.startsWith('/'))return null;
- if(RAW&&i){i.onerror=()=>{i.onerror=null;i.setAttribute('src','./'+v)};return RAW+v}
+ if(RAW&&i&&!/\.(mp4|webm)$/i.test(v)){i.onerror=()=>{i.onerror=null;i.setAttribute('src','./'+v)};return RAW+v}
  return './'+v;
 }
 function paint(i){
@@ -3065,7 +3072,8 @@ function paint(i){
  const v=cur.images[k],want=v!==undefined?resolve(v,i):ORIG.get(i.dataset.cmsBase||k);
  if(want&&i.getAttribute('src')!==want)i.setAttribute('src',want);
 }
-const imgs=r=>(r.tagName==='IMG'?[r]:[...r.querySelectorAll('img')]).forEach(paint);
+const MEDIA='img,video[data-cms-img]';
+const imgs=r=>(r.matches?.(MEDIA)?[r]:[...r.querySelectorAll(MEDIA)]).forEach(paint);
 function blocks(r){
  if(!cur.hidden.length&&!cur.added.length)return;
  const hs=new Set(cur.hidden.map(h=>h.sig)),as=new Map();
@@ -3142,7 +3150,7 @@ function ser(els){
   const c=e.cloneNode(true);c.querySelectorAll('[data-cms-hidden]').forEach(n=>n.remove());
   [c,...c.querySelectorAll('*')].forEach(n=>{
    ['contenteditable','data-cms-u','data-cms-sel','data-cms-add','data-cms-t','id','for','aria-controls','aria-labelledby'].forEach(a=>n.removeAttribute(a));
-   if(n.tagName==='IMG'&&n.hasAttribute('data-cms-img')){n.removeAttribute('src');n.removeAttribute('srcset')}
+   if((n.tagName==='IMG'||n.tagName==='VIDEO')&&n.hasAttribute('data-cms-img')){n.removeAttribute('src');n.removeAttribute('srcset')}
   });
   return c.outerHTML;
  }).join(''));
@@ -3190,7 +3198,7 @@ function blockOf(t){
  if(!b||!b.closest(AREA)||b.matches('main,footer,.view'))b=t;
  return group(b);
 }
-const NAMES={p:['문단','Paragraph'],li:['목록 항목','List item'],tr:['표의 행','Table row'],article:['카드','Card'],figure:['그림 묶음','Figure'],h1:['페이지 제목','Page title'],h2:['제목','Heading'],h3:['소제목','Subheading'],h4:['소제목','Subheading'],img:['그림','Picture'],dt:['항목','Entry'],dd:['항목','Entry'],button:['갤러리 항목','Gallery item'],table:['표','Table'],ul:['목록','List'],ol:['목록','List'],dl:['항목 목록','List'],svg:['도식','Illustration']};
+const NAMES={p:['문단','Paragraph'],li:['목록 항목','List item'],tr:['표의 행','Table row'],article:['카드','Card'],figure:['그림 묶음','Figure'],h1:['페이지 제목','Page title'],h2:['제목','Heading'],h3:['소제목','Subheading'],h4:['소제목','Subheading'],img:['그림','Picture'],dt:['항목','Entry'],dd:['항목','Entry'],button:['갤러리 항목','Gallery item'],table:['표','Table'],ul:['목록','List'],ol:['목록','List'],dl:['항목 목록','List'],svg:['도식','Illustration'],video:['영상','Video'],div:['영역','Section']};
 function select(els){
  clearSel();sel=els.filter(e=>e&&e.isConnected);if(!sel.length)return;
  sel.forEach(e=>e.setAttribute('data-cms-sel',''));drawTip();
@@ -3205,13 +3213,14 @@ function drawTip(){
    z==='pubs'?'<span class="nm">'+Lx('논문마다 있는 ★ 단추로 대표 논문을 고릅니다. 논문 정보는 여기서 고칠 수 없습니다.','Use the ★ button on each paper to choose selected papers. Paper details cannot be edited here.')+'</span>':
    '<span class="nm">'+Lx('이 수치는 논문 목록과 Google Scholar에서 자동으로 계산됩니다','These figures are calculated automatically from the paper list and Google Scholar')+'</span>';
  }else{
-  const tg=e.tagName.toLowerCase(),nm=NAMES[tg]||['영역','Section'],isImg=tg==='img',isSvg=tg==='svg',k=isImg&&tagImg(e);
+  const tg=e.tagName.toLowerCase(),isYt=e.matches('.cms-yt'),isVid=tg==='video'||isYt,nm=isYt?['영상','Video']:NAMES[tg]||['영역','Section'],isImg=tg==='img',isSvg=tg==='svg',k=isImg&&tagImg(e),canVid=(isImg||isSvg||isVid)&&!e.closest('#gal')&&!e.hasAttribute('data-cms-hidden');
   const hid=e.hasAttribute('data-cms-hidden'),p=e.parentElement,up=p&&p.closest(AREA)&&!p.matches('main,footer,.view');
   tip.innerHTML='<span class="nm">'+Lx(...nm)+'</span>'+
-   (isSvg&&!e.hasAttribute('data-cms-hidden')?T('pic','사진으로 바꾸기','Replace with a photo'):'')+
+   ((isSvg||isVid)&&!e.hasAttribute('data-cms-hidden')?T('pic','사진으로 바꾸기','Replace with a photo'):'')+
    (k?T('pic','그림 변경','Replace picture')+(cur.images[k]!==undefined&&(ORIG.has(k)||e.dataset.cmsBase)?T('picreset','원래 그림','Original picture'):''):'')+
+   (canVid?T('vid',isVid?'영상 변경':'영상으로 바꾸기',isVid?'Change video':'Replace with a video'):'')+
    (up?T('up','↑ 상위','↑ Parent'):'')+
-   (isImg||isSvg?'':T('dup','복제','Duplicate'))+
+   (isImg||isSvg||isVid?'':T('dup','복제','Duplicate'))+
    (hid?T('restore','복원','Restore'):T('del','삭제','Delete','warn'));
  }
  tip.hidden=false;place();
@@ -3276,7 +3285,7 @@ function del(){
   const top=g[0].getAttribute('data-cms-add');
   if(top){
    const ent=cur.added.find(a=>a.id===top);cur.added=cur.added.filter(a=>a.id!==top);clearSel();D.querySelectorAll('[data-cms-add="'+top+'"]').forEach(e=>e.remove());
-   if(ent&&ent.after.startsWith('svg:')&&!cur.added.some(a=>a.after===ent.after)){cur.hidden=cur.hidden.filter(h=>h.sig!==ent.after);D.querySelectorAll('svg[data-cms-hidden]').forEach(e=>{if(sigOf(e)===ent.after)e.removeAttribute('data-cms-hidden')})}
+   if(ent&&/^(svg|img):/.test(ent.after)&&/^<(img|video|div) class="cms-(pic|yt)"/.test(ent.html)&&!cur.added.some(a=>a.after===ent.after)){cur.hidden=cur.hidden.filter(h=>h.sig!==ent.after);D.querySelectorAll('svg[data-cms-hidden],img[data-cms-hidden]').forEach(e=>{if(sigOf(e)===ent.after)e.removeAttribute('data-cms-hidden')})}
   }
   else if(g[0].closest('[data-cms-add]')){clearSel();g.forEach(e=>e.remove())}
   else{g.forEach(e=>{const sg=sigOf(e);if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:label(e)});e.setAttribute('data-cms-hidden','')});drawTip()}
@@ -3303,19 +3312,51 @@ fin.onchange=async()=>{
  const f=fin.files[0],i=picFor;fin.value='';if(!f||!i||!i.isConnected)return;
  try{
   const url=await shrink(f);
-  if(i.tagName.toLowerCase()==='svg'){
-   const sg=sigOf(i),nk=newId('x'),a={id:newId('a'),after:sg,html:'<img class="cms-pic" data-cms-img="'+nk+'" alt="">'};
-   cur.images[nk]=url;if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:tt('도식','Illustration')});cur.added.push(a);
-   quiet(()=>{i.setAttribute('data-cms-hidden','');select(plant(i,a))});watch();changed();return;
-  }
+  if(i.tagName!=='IMG'||!tagImg(i)){const nk=newId('x');cur.images[nk]=url;putMedia(i,'<img class="cms-pic" data-cms-img="'+nk+'" alt="">');return}
   let k=tagImg(i);
   if(i.closest('[data-cms-add]')&&ORIG.has(k)){const nk=newId('x');i.dataset.cmsBase=k;i.dataset.cmsImg=nk;k=nk}
-  cur.images[k]=url;quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint));watch();drawTip();changed();
+  cur.images[k]=url;quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint));watch();drawTip();changed();
  }catch{say(tt('이 그림 파일은 읽을 수 없습니다. PNG·JPG·WebP 파일을 사용하세요.','This picture could not be read. Use a PNG, JPG or WebP file.'),true)}
 };
+function putMedia(t,html){
+ quiet(()=>{
+  if(t.closest('[data-cms-add]')){
+   TP2.innerHTML=clean(html);const n=TP2.content.firstElementChild,top=t.getAttribute('data-cms-add');if(!n)return;
+   if(top)n.setAttribute('data-cms-add',top);t.replaceWith(n);imgs(n);select([n]);
+  }else{
+   const sg=sigOf(t),a={id:newId('a'),after:sg,html};
+   if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:tt(...(NAMES[t.tagName.toLowerCase()]||['그림','Picture']))});
+   cur.added.push(a);t.setAttribute('data-cms-hidden','');select(plant(t,a));
+  }
+ });
+ watch();changed();
+}
+const fvid=D.createElement('input');fvid.type='file';fvid.accept='video/mp4,video/webm';fvid.hidden=true;
+fvid.onchange=()=>{
+ const f=fvid.files[0],t=picFor;fvid.value='';if(!f||!t||!t.isConnected)return;
+ if(!/^video\/(mp4|webm)$/.test(f.type)){say(tt('MP4 또는 WebM 영상 파일을 사용하세요.','Use an MP4 or WebM video file.'),true);return}
+ if(f.size>20*1048576){say(tt('영상 파일은 20MB 이하만 올릴 수 있습니다. 더 긴 영상은 YouTube에 올린 뒤 주소로 넣으세요.','Video files must be 20 MB or smaller. For longer videos, upload to YouTube and add the link.'),true);return}
+ const nk=newId('v');pend.set(nk,f);preview.set('blob:'+nk,URL.createObjectURL(f));cur.images[nk]='blob:'+nk;panel.hidden=true;
+ putMedia(t,'<video class="cms-pic" data-cms-img="'+nk+'" controls muted loop playsinline preload="metadata"></video>');
+};
+function vidPanel(){
+ openPanel('<h3>'+Lx('영상 넣기','Add a video')+'</h3><p>'+Lx('짧은 영상은 파일로 올리고(MP4·WebM, 20MB 이하), 긴 영상은 YouTube 주소로 넣으세요.','Upload short clips as a file (MP4 or WebM, up to 20 MB), and add longer videos by YouTube link.')+'</p>'+
+  '<div class="acts" style="margin:0 0 12px">'+P('vfile','영상 파일 고르기','Choose a video file')+'</div>'+
+  '<div class="f"><label class="w">'+Lx('YouTube 주소','YouTube link')+'<input id="cmsYt" spellcheck="false" autocomplete="off" placeholder="https://youtu.be/…"></label></div>'+
+  '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('vyt','YouTube 영상 넣기','Add YouTube video','pri')+P('close','닫기','Close')+'</div>');
+}
+function addYt(){
+ const v=D.getElementById('cmsYt').value.trim(),t=picFor;let id='';
+ try{const u=new URL(v),h=u.hostname.replace(/^www\.|^m\./,'');
+  if(h==='youtu.be')id=u.pathname.slice(1);else if(/(^|\.)youtube(-nocookie)?\.com$/.test(h))id=u.searchParams.get('v')||(u.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/)||[])[1]||''}catch{}
+ if(!/^[\w-]{11}$/.test(id)){msg(tt('YouTube 영상 주소를 확인하세요.','Check the YouTube link.'),true);return}
+ if(!t||!t.isConnected){panel.hidden=true;return}
+ panel.hidden=true;
+ putMedia(t,'<div class="cms-yt"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>');
+}
 function resetPic(i){
  const k=tagImg(i);delete cur.images[k];
- quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint));drawTip();changed();
+ quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint));drawTip();changed();
 }
 
 /* ---------- panels ---------- */
@@ -3342,13 +3383,40 @@ function listPanel(){
  s.text.forEach((t,n)=>{const miss=!seen.has(t.lang+'|'+t.from);
   h+='<div class="row"><span><small>'+Lx('글 · '+LN[t.lang],'Text · '+t.lang.toUpperCase().replace('*','ALL'))+(miss?' · <span class="miss">'+Lx('원래 문구를 찾지 못해 적용되지 않음','original wording not found, not applied')+'</span>':'')+'</small>'+cut(t.from)+' → <b>'+cut(t.to)+'</b></span><button type="button" data-p="rt" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
  Object.keys(s.images).forEach(k=>{const v=resolve(s.images[k]);
-  h+='<div class="row">'+(v?'<img src="'+esc(v)+'" alt="">':'')+'<span><small>'+Lx('그림 변경','Picture replaced')+'</small>'+esc(k)+'</span><button type="button" data-p="ri" data-k="'+esc(k)+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+  const vd=k[0]==='v';h+='<div class="row">'+(v&&!vd?'<img src="'+esc(v)+'" alt="">':'')+'<span><small>'+(vd?Lx('영상','Video'):Lx('그림 변경','Picture replaced'))+'</small>'+esc(k)+'</span><button type="button" data-p="ri" data-k="'+esc(k)+'">'+Lx('되돌리기','Undo')+'</button></div>'});
  s.hidden.forEach((x,n)=>{h+='<div class="row"><span><small>'+Lx('삭제','Deleted')+'</small>'+esc(x.label)+'</span><button type="button" data-p="rh" data-n="'+n+'">'+Lx('복원','Restore')+'</button></div>'});
- s.added.forEach((a,n)=>{h+='<div class="row"><span><small>'+Lx('추가','Added')+'</small>'+cut(a.html)+'</span><button type="button" data-p="ra" data-n="'+n+'">'+Lx('삭제','Remove')+'</button></div>'});
+ s.added.forEach((a,n)=>{const md=a.html.startsWith('<video')?Lx('영상 파일','Video file'):a.html.startsWith('<div class="cms-yt"')?Lx('YouTube 영상','YouTube video'):a.html.startsWith('<img class="cms-pic"')?Lx('사진','Photo'):'';h+='<div class="row"><span><small>'+Lx('추가','Added')+'</small>'+(md||cut(a.html))+'</span><button type="button" data-p="ra" data-n="'+n+'">'+Lx('삭제','Remove')+'</button></div>'});
  h+='<div class="acts">'+(anyDirty()?P('revert','저장된 상태로 되돌리기','Revert to saved'):'')+(some(s)?P('wipe','글·그림 수정 모두 지우기','Clear all text and picture changes'):'')+P('help','사용법','How to use')+P('close','닫기','Close')+'</div>';
  openPanel(h);
 }
+function gate(){
+ D.body.append(panel);panel.classList.add('gate');
+ openPanel('<h3>'+Lx('편집 권한 확인','Confirm edit access')+'</h3><p>'+
+  Lx('이 홈페이지 저장소에 쓸 수 있는 GitHub 토큰으로 확인합니다. 토큰은 이 탭에서만 쓰이고, 새로고침하거나 편집을 끝내면 지워집니다. 어디에도 저장하지 않습니다.','Access is confirmed with a GitHub token that can write to this site’s repository. The token is used in this tab only and is cleared on reload or when you close the editor. It is not stored anywhere.')+'</p>'+
+  '<div class="f"><label>'+Lx('GitHub 사용자 또는 조직','GitHub user or organization')+'<input id="cmsOwner" spellcheck="false" autocomplete="off" value="'+esc(OWNER)+'"></label><label>'+Lx('저장소 이름','Repository')+'<input id="cmsRepo" spellcheck="false" autocomplete="off" value="'+esc(REPO)+'"></label><label class="w">'+Lx('GitHub 토큰','GitHub token')+'<input type="password" id="cmsToken" spellcheck="false" autocomplete="off"></label></div>'+
+  '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('auth','확인','Confirm','pri')+P('authno','취소','Cancel')+'</div>');
+ D.getElementById('cmsToken').focus();
+}
+async function verify(){
+ const owner=D.getElementById('cmsOwner').value.trim(),repo=D.getElementById('cmsRepo').value.trim(),tk=D.getElementById('cmsToken'),token=tk.value.trim();tk.value='';
+ if(!/^[A-Za-z0-9-]+$/.test(owner)||!/^[-A-Za-z0-9_.]+$/.test(repo)||/^\.+$/.test(repo)||!token){msg(tt('사용자명, 저장소, 토큰을 확인하세요.','Check the owner, repository and token.'),true);return}
+ lock=true;panel.querySelectorAll('button,input').forEach(b=>b.disabled=true);msg(tt('확인하고 있습니다.','Checking…'));
+ let ok=false,why='';
+ try{
+  const r=await fetch('https://api.github.com/repos/'+owner+'/'+repo,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(r.ok){const j=await r.json();if(j&&j.permissions&&j.permissions.push===false)why=tt('이 토큰에는 저장소 쓰기 권한이 없습니다.','This token cannot write to the repository.');else ok=true}
+  else why=r.status===401?tt('토큰이 올바르지 않거나 만료되었습니다.','The token is invalid or has expired.'):tt('이 토큰으로는 저장소에 접근할 수 없습니다.','This token cannot access the repository.');
+ }catch{why=tt('GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도하세요.','Could not reach GitHub. Try again in a moment.')}
+ lock=false;panel.querySelectorAll('button,input').forEach(b=>b.disabled=false);
+ if(!ok){msg(why,true);return}
+ auth={owner,repo,token};panel.hidden=true;panel.classList.remove('gate');start();
+}
 function ghPanel(){
+ if(auth){
+  openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 대표 논문은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림과 영상은 assets/cms 폴더에 올라갑니다.','This saves what changed to the main branch: text and pictures in content.json, selected papers in publications.json, news and members in lab.json, and new pictures and videos in assets/cms.')+'</p>'+
+   '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('push','저장','Save','pri')+P('close','닫기','Close')+'</div>');
+  return;
+ }
  openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+
   Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 대표 논문은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림은 assets/cms 폴더에 올라갑니다. 저장소의 콘텐츠 쓰기 권한이 있는 토큰을 입력하세요. 토큰은 이번 저장에만 쓰고 보관하지 않습니다.',
      'This saves what changed to the main branch: text and pictures in content.json, selected papers in publications.json, news and members in lab.json, and new pictures in assets/cms. Enter a token with Contents write access. The token is used for this save only and is not kept.')+'</p>'+
@@ -3360,7 +3428,9 @@ const msg=(m,err)=>{const el=D.getElementById('cmsMsg');if(el){el.textContent=m;
 const encode=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=16384)o+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(o)};
 const remember=(data,savedAt)=>{try{localStorage.setItem('steam2-content',JSON.stringify({savedAt,data}))}catch{}};
 async function push(){
- const owner=D.getElementById('cmsOwner').value.trim(),repo=D.getElementById('cmsRepo').value.trim(),tk=D.getElementById('cmsToken'),token=tk.value.trim();tk.value='';
+ let owner,repo,token;
+ if(auth)({owner,repo,token}=auth);
+ else{const tk=D.getElementById('cmsToken');owner=D.getElementById('cmsOwner').value.trim();repo=D.getElementById('cmsRepo').value.trim();token=tk.value.trim();tk.value=''}
  if(!/^[A-Za-z0-9-]+$/.test(owner)||!/^[-A-Za-z0-9_.]+$/.test(repo)||/^\.+$/.test(repo)||!token){msg(tt('사용자명, 저장소, 토큰을 확인하세요.','Check the owner, repository and token.'),true);return}
  if(!anyDirty()){msg(tt('저장할 변경 사항이 없습니다.','There is nothing new to save.'));return}
  const api='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
@@ -3383,15 +3453,17 @@ async function push(){
    msg(tt('저장소와 비교하고 있습니다.','Checking the repository…'));
    const {sha,doc}=await read('content.json');
    if(doc&&JSON.stringify(norm(doc))!==JSON.stringify(base))throw Error(moved);
-   const s=snap(),pend=Object.keys(s.images).filter(k=>s.images[k].startsWith('data:'));
+   const s=snap(),todo=Object.keys(s.images).filter(k=>/^(data|blob):/.test(s.images[k]));
    let n=0;
-   for(const k of pend){
-    msg(tt('그림을 올리고 있습니다 ('+(++n)+'/'+pend.length+')','Uploading pictures ('+n+'/'+pend.length+')'));
-    const m=s.images[k].match(/^data:image\/(png|jpeg|webp|gif);base64,(.+)$/);if(!m)throw 422;
+   for(const k of todo){
+    msg(tt('그림·영상을 올리고 있습니다 ('+(++n)+'/'+todo.length+')','Uploading pictures and videos ('+n+'/'+todo.length+')'));
+    let src=s.images[k];const was=src;
+    if(src.startsWith('blob:')){const f=pend.get(k);if(!f)throw Error(tt('올릴 영상 파일을 찾지 못했습니다. 영상을 다시 넣어 주세요.','The video file is no longer available. Add the video again.'));src=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(f)})}
+    const m=src.match(/^data:(?:image|video)\/(png|jpeg|webp|gif|mp4|webm)[^,]*;base64,(.+)$/);if(!m)throw 422;
     const path='assets/cms/'+k+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
-    const u=await fetch(api+path,{...opt,method:'PUT',body:JSON.stringify({branch:'main',message:'Add picture '+path,content:m[2]}),signal:AbortSignal.timeout(90000)});
+    const u=await fetch(api+path,{...opt,method:'PUT',body:JSON.stringify({branch:'main',message:'Add picture '+path,content:m[2]}),signal:AbortSignal.timeout(300000)});
     if(!u.ok)throw u.status;
-    preview.set(path,s.images[k]);cur.images[k]=path;s.images[k]=path;
+    preview.set(path,preview.get(was)||was);pend.delete(k);cur.images[k]=path;s.images[k]=path;
    }
    msg(tt('글과 그림을 저장하고 있습니다.','Saving text and pictures…'));
    await write('content.json',sha,s,'Update page content',1);
@@ -3437,8 +3509,9 @@ async function push(){
  }finally{lock=false;panel.querySelectorAll('button,input').forEach(b=>b.disabled=false);bar.querySelectorAll('button').forEach(b=>b.disabled=false);if(!anyDirty())D.querySelector('#cmsPanel [data-p=push]')?.remove()}
 }
 function saveJSON(){
- const files=[];
- if(dirty()||(!pubsDirty()&&!labDirty()))files.push(['content.json',snap(),1]);
+ const files=[],cs=snap(),vids=Object.keys(cs.images).filter(k=>cs.images[k].startsWith('blob:'));
+ if(vids.length){say(tt('새로 넣은 영상 파일은 JSON 파일에 담을 수 없습니다. “GitHub에 저장”을 사용하세요.','Newly added video files cannot be put in a JSON file. Use “Save to GitHub”.'),true);return}
+ if(dirty()||(!pubsDirty()&&!labDirty()))files.push(['content.json',cs,1]);
  if(pubsDirty())files.push(['publications.json',PA().getData(),2]);
  if(labDirty())files.push(['lab.json',LA().getData(),2]);
  files.forEach(([name,doc,indent],n)=>setTimeout(()=>{
@@ -3454,9 +3527,13 @@ panel.addEventListener('click',e=>{
  const b=e.target.closest('button[data-p]');if(!b||lock)return;const p=b.dataset.p,n=+b.dataset.n;
  if(p==='close'){panel.hidden=true;return}
  if(p==='help'){help();return}
+ if(p==='vfile'){fvid.click();return}
+ if(p==='vyt'){addYt();return}
+ if(p==='auth'){verify();return}
+ if(p==='authno'){panel.hidden=true;panel.remove();if(location.hash==='#edit')history.replaceState(null,'','#home');return}
  if(p==='push'){push();return}
  if(p==='rt'){const t=snap().text[n];if(t)tmap.delete(t.lang+'|'+t.from);applyAll()}
- else if(p==='ri'){delete cur.images[b.dataset.k];quiet(()=>D.querySelectorAll('img[data-cms-img]').forEach(paint))}
+ else if(p==='ri'){delete cur.images[b.dataset.k];quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint))}
  else if(p==='rh'){syncAdded();cur.hidden.splice(n,1);applyAll()}
  else if(p==='ra'){syncAdded();cur.added.splice(n,1);applyAll()}
  else if(p==='rp'){const x=pubDiff()[n];if(x)star(x.title,x.g==='domestic'?'dom':'intl')}
@@ -3482,6 +3559,7 @@ tip.addEventListener('click',e=>{
  else if(t==='del')del();
  else if(t==='restore')restore();
  else if(t==='pic'){picFor=sel[0];fin.click()}
+ else if(t==='vid'){picFor=sel[0];vidPanel()}
  else if(t==='picreset')resetPic(sel[0]);
 });
 D.addEventListener('click',e=>{
@@ -3494,6 +3572,8 @@ D.addEventListener('click',e=>{
  if(t.closest(DATA)){select([t.closest(DATA)]);return}
  const im=t.tagName==='IMG'?t:t.closest('#gal button')&&!t.closest('span')?t.closest('#gal button').querySelector('img'):null;
  if(im&&tagImg(im)){D.activeElement?.blur?.();select([im]);return}
+ const md=t.closest('video.cms-pic,.cms-yt');
+ if(md){D.activeElement?.blur?.();select([md]);return}
  const sv=t.closest('svg');
  if(sv){const r=sv.getBoundingClientRect();if(r.width>=80&&r.height>=60&&getComputedStyle(sv).position!=='absolute'){D.activeElement?.blur?.();select([sv]);return}}
  const u=t.closest('[data-cms-u]');
@@ -3515,7 +3595,9 @@ addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true,capture
 addEventListener('resize',()=>requestAnimationFrame(place));
 
 function start(){
- if(on)return;on=true;R.classList.add('cms-on');D.body.append(bar,panel,tip,fin);
+ if(on)return;
+ if(RAW&&!auth){gate();return}
+ on=true;R.classList.add('cms-on');panel.classList.remove('gate');D.body.append(bar,panel,tip,fin,fvid);
  if(location.hash==='#edit')history.replaceState(null,'','#home');
  applyAll();watch();changed();
  Promise.allSettled([PA()?.ready,LA()?.ready]).then(()=>{
@@ -3531,7 +3613,8 @@ function stop(){
  if(!on||lock)return;
  if(anyDirty()){if(!confirm(tt('저장하지 않은 수정이 있습니다. 버리고 끝낼까요?','You have unsaved changes. Discard them and close?')))return;discard()}
  D.activeElement?.blur?.();clearSel();on=false;R.classList.remove('cms-on');window.onbeforeunload=null;panel.hidden=true;
- quiet(()=>{D.querySelectorAll('[data-cms-u]').forEach(e=>{e.removeAttribute('data-cms-u');e.removeAttribute('contenteditable')});bar.remove();panel.remove();tip.remove();fin.remove()});
+ quiet(()=>{D.querySelectorAll('[data-cms-u]').forEach(e=>{e.removeAttribute('data-cms-u');e.removeAttribute('contenteditable')});bar.remove();panel.remove();tip.remove();fin.remove();fvid.remove()});
+ auth=null;
  watch();stars();
 }
 function discard(){
@@ -3541,6 +3624,7 @@ function discard(){
  changed();
 }
 const fromHash=()=>{if(location.hash==='#edit')start()};
+D.addEventListener('keydown',e=>{if(!on&&e.key==='Enter'&&e.target.closest?.('#cmsPanel.gate')){e.preventDefault();verify()}});
 addEventListener('hashchange',fromHash);
 window.steamContent={start,stop,get:snap,set:o=>{adopt(o);base=copy(snap())},dirty:anyDirty};
 
