@@ -3,7 +3,8 @@
  "text": [],
  "images": {
   "xmxo6llg6cjc": "assets/cms/xmxo6llg6cjc-mxoboya7.jpg",
-  "xmxobvg37oph": "assets/cms/xmxobvg37oph-mxobwpr1.jpg"
+  "xmxobvg37oph": "assets/cms/xmxobvg37oph-mxobwpr1.jpg",
+  "xmxoc6dqrh96": "assets/cms/xmxoc6dqrh96-mxoc6jdp.jpg"
  },
  "hidden": [
   {
@@ -12,6 +13,10 @@
   },
   {
    "sig": "svg:1wyunhr:1011",
+   "label": "도식"
+  },
+  {
+   "sig": "svg:fracft:1188",
    "label": "도식"
   }
  ],
@@ -25,6 +30,11 @@
    "id": "amxobvg38oik",
    "after": "svg:1wyunhr:1011",
    "html": "<img class=\"cms-pic\" data-cms-img=\"xmxobvg37oph\" alt=\"\">"
+  },
+  {
+   "id": "amxoc6dqrskv",
+   "after": "svg:fracft:1188",
+   "html": "<img class=\"cms-pic\" data-cms-img=\"xmxoc6dqrh96\" alt=\"\">"
   }
  ],
  "links": []
