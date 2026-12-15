@@ -1420,6 +1420,16 @@ video.cms-pic{width:100%;background:#000}
 .cms-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 html.cms-on .cms-yt{cursor:pointer}html.cms-on .cms-yt iframe{pointer-events:none}
 #cmsPanel.gate{bottom:auto;top:50%;translate:-50% -50%;width:min(560px,calc(100% - 20px));box-shadow:0 0 0 100vmax #02091a99,0 14px 44px #02081940}
+#pubs .cms-pedit,#pubs .cms-padd{font:inherit;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;margin:0 10px 0 0;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink)}
+#pubs .cms-pedit:hover,#pubs .cms-padd:hover{border-color:var(--pri2)}
+#pubs .cms-addrow{display:block;padding:14px 0}
+#pubs .cms-padd{font-size:14px;padding:8px 16px;border-color:#2aa876;color:light-dark(#157a52,#7fe0b4)}
+#cmsPanel .f select{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#cmsPanel .f label.chk{display:flex;align-items:center;gap:8px;color:var(--ink)}
+#cmsPanel .f label.chk input{display:inline;width:auto;margin:0}
+#cmsPanel .f [hidden]{display:none}
+.cms-addtheme{display:block;margin:28px auto 0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:12px 22px;border-radius:999px;border:1px dashed #2aa876;background:none;color:light-dark(#157a52,#7fe0b4)}
+.cms-addtheme:hover{background:#2aa87618}
 </style>
 <script>
 /* Colour fallback for browsers without light-dark(): pick the light or dark value up front. */
@@ -1824,20 +1834,20 @@ FC.push(['변형 집중과 파단을 평가하는 국부 변형률 계측','Loca
  const panes=TH.map((t,i)=>`<article id="panel${i}" class="subjectpane" aria-labelledby="subject${i}" ${i?'hidden':''}><div class="subjectimg"><img src="${IMG['t'+(i+1)]}" alt="${FC[i][1].replaceAll('"','&quot;')}" loading="lazy"></div><div class="subjectbody"><div class="idx">${number(i)} <span> / 07</span></div><h3>${L(t.ko,t.en)}</h3><p>${L(t.sk,t.se)}</p><a class="more" href="#theme-${i+1}">${L('연구 내용과 논문 보기','Explore research and papers')}</a></div></article>`);
  root.innerHTML=rows.map((row,i)=>row+panes[i]).join('');
  const buttons=[...root.querySelectorAll('button')],panels=[...root.querySelectorAll('article')],compact=matchMedia('(max-width:760px)');
- function activate(n){
-  if(buttons[n].getAttribute('aria-expanded')==='true')return;
-  buttons.forEach((b,i)=>{b.setAttribute('aria-expanded',i===n);panels[i].hidden=i!==n});
+ const rowsNow=()=>[...root.querySelectorAll(':scope>button')].filter(b=>!b.hasAttribute('data-cms-hidden'));
+ function activate(b){
+  if(b.getAttribute('aria-expanded')==='true')return;
+  root.querySelectorAll(':scope>button').forEach(x=>{x.setAttribute('aria-expanded',x===b);const p=x.nextElementSibling;if(p&&p.matches('article'))p.hidden=x!==b});
   if(compact.matches){
-    const top=buttons[n].getBoundingClientRect().top;
-    if(top<74||top>innerHeight*.5)buttons[n].scrollIntoView({block:'start',behavior:'instant'});
+    const top=b.getBoundingClientRect().top;
+    if(top<74||top>innerHeight*.5)b.scrollIntoView({block:'start',behavior:'instant'});
   }
  }
- buttons.forEach((b,i)=>{
-   b.onclick=()=>activate(i);
-   b.onkeydown=e=>{
-     const n=({ArrowUp:(i+6)%7,ArrowDown:(i+1)%7,Home:0,End:6})[e.key];
-     if(typeof n==='number'){e.preventDefault();buttons[n].focus({preventScroll:true});activate(n)}
-   };
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.parentElement===root)activate(b)});
+ root.addEventListener('keydown',e=>{
+   const b=e.target.closest('button');if(!b||b.parentElement!==root)return;
+   const bs=rowsNow(),i=bs.indexOf(b),n=({ArrowUp:(i+bs.length-1)%bs.length,ArrowDown:(i+1)%bs.length,Home:0,End:bs.length-1})[e.key];
+   if(typeof n==='number'&&bs[n]){e.preventDefault();bs[n].focus({preventScroll:true});activate(bs[n])}
  });
 }
 
@@ -2018,7 +2028,8 @@ function calc(){
   const counts={SCIE:0,SCOPUS:0,KCI:0},seen=new Set();
   const thisMonth=(d=>d.getUTCFullYear()*12+d.getUTCMonth()+1)(new Date(Date.now()+32400000)),monthNo={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
   const ahead=x=>{const found=[...String(x[3]).matchAll(/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b/gi)].map(m=>monthNo[m[1].slice(0,3).toLowerCase()]);return +x[0]*12+(found.length?found[found.length-1]:12)>thisMonth};
-  records={intl:[],dom:[],ic:ICONF.map(confRow),dc:DCONF.map(confRow)};
+  const confOf=(k,fallback)=>Array.isArray(curated[k])?curated[k].filter(c=>c&&typeof c.title==='string'&&c.title.trim()).map(c=>[c.year,c.title,c.authors||'',c.venue||'']):fallback;
+  records={intl:[],dom:[],ic:confOf('conferences_international',ICONF).map(confRow),dc:confOf('conferences_domestic',DCONF).map(confRow)};
   function confRow(x){return{year:+x[0],title:clean(x[1]),authors:clean(x[2]),venue:clean(x[3]),conference:true,planned:ahead(x)}}
   function append(p,g,auto=false){
     const title=clean(p.title),id=norm(title);
@@ -2940,7 +2951,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UI='#cmsBar,#cmsTip,#cmsPanel,#steamEdit,#modelViewer';
 const SKIP=UI+',#stage,svg,script,style,noscript,template,.kpiwrap,#pubs,#pubTrends,#pcount,#pubBasis';
 const DATA='#homeNews,#allNews,#researchers,#pastMembers,#pubs,#pubTrends,.kpiwrap';
-const NOEDIT='header,#lb,'+DATA+',button:not(#gal button),select,label,summary,input,textarea';
+const NOEDIT='header,#lb,[data-cms-nav],'+DATA+',button:not(#gal button),select,label,summary,input,textarea';
 const AREA='main,footer';
 const BLK='li,tr,article,figure,p,h1,h2,h3,h4,dt,dd,blockquote,.eqc,.band';
 const BAD=new Set(['SCRIPT','STYLE','TEMPLATE','OPTION','INPUT','TEXTAREA','SELECT','CANVAS','NOSCRIPT','IMG','BR','HR','OUTPUT','IFRAME','VIDEO','PROGRESS']);
@@ -2955,7 +2966,8 @@ if(gh&&/^https?:$/.test(location.protocol)){
  const repo=part.length&&(part.length>1||location.pathname.endsWith('/'))?part[0]:location.hostname;
  if(/^[\w.-]+$/.test(repo)&&!/^\.+$/.test(repo)){OWNER=gh[1];REPO=repo;RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'}
 }
-const EMPTY={version:1,text:[],images:{},hidden:[],added:[]};
+const EMPTY={version:1,text:[],images:{},hidden:[],added:[],links:[]};
+const okUrl=v=>/^#[\w-]*$/.test(v)||/^(https?:\/\/|mailto:|tel:)[^\s<>"']+$/i.test(v);
 const str=v=>typeof v==='string';
 function norm(o){
  const c=copy(EMPTY);if(!o||typeof o!=='object')return c;
@@ -2963,10 +2975,11 @@ function norm(o){
  if(o.images&&typeof o.images==='object')for(const k of Object.keys(o.images))if(/^[\w-]+$/.test(k)&&str(o.images[k])&&o.images[k])c.images[k]=o.images[k];
  if(Array.isArray(o.hidden))for(const h of o.hidden)if(h&&str(h.sig))c.hidden.push({sig:h.sig,label:str(h.label)?h.label:''});
  if(Array.isArray(o.added))for(const a of o.added)if(a&&/^[\w-]+$/.test(a.id||'')&&str(a.after)&&str(a.html))c.added.push({id:a.id,after:a.after,html:a.html});
+ if(Array.isArray(o.links))for(const l of o.links)if(l&&str(l.sig)&&str(l.to)&&(!l.to||okUrl(l.to)))c.links.push({sig:l.sig,to:l.to});
  return c;
 }
-const some=c=>!!(c.text.length||Object.keys(c.images).length||c.hidden.length||c.added.length);
-let cur=norm(typeof CONTENT==='undefined'?null:CONTENT),base=copy(cur),tmap=new Map(),on=false,busy=false,applied=false,sel=[],lock=false;
+const some=c=>!!(c.text.length||Object.keys(c.images).length||c.hidden.length||c.added.length||c.links.length);
+let cur=norm(typeof CONTENT==='undefined'?null:CONTENT),base=copy(cur),tmap=new Map(),lmap=new Map(),on=false,busy=false,applied=false,sel=[],lock=false;
 const st=new WeakMap();
 const PA=()=>window.steamPubs,LA=()=>window.steamLab,GROUPS=['international','domestic'];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -2974,11 +2987,34 @@ const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromE
 let pubBase=null,labBase=null,auth=null;
 const pubsDirty=()=>!!pubBase&&!!PA()&&!same(PA().getData(),pubBase);
 const labDirty=()=>!!labBase&&!!LA()&&!same(LA().getData(),labBase);
+const LISTS=['international','domestic','conferences_international','conferences_domestic'],TABKEY={intl:'international',dom:'domestic',ic:'conferences_international',dc:'conferences_domestic'};
+const isConf=k=>k.startsWith('conf');
+const embedded=k=>(typeof ICONF==='undefined'?[]:k==='conferences_international'?ICONF:DCONF).map(x=>({year:+x[0],title:String(x[1]),authors:String(x[2]),venue:String(x[3])}));
+const listOf=(d,k)=>Array.isArray(d[k])?d[k]:isConf(k)?embedded(k):[];
+const rid=(k,r)=>r.title+(isConf(k)?'¦'+r.year:'');
+const putRec=(list,rec)=>{const n=list.findIndex(r=>(+r.year||0)<=(+rec.year||0));if(n<0)list.push(rec);else list.splice(n,0,rec)};
+const seed=d=>{for(const k of LISTS)if(isConf(k)&&!Array.isArray(d[k]))d[k]=embedded(k)};
+const tnorm=t=>String(t).toLowerCase().replace(/\s+/g,' ').trim();
 function pubDiff(){
  const out=[];if(!pubBase||!PA())return out;const d=PA().getData();
- GROUPS.forEach(g=>{const prev=new Map((pubBase[g]||[]).map(r=>[r.title,r]));
-  (d[g]||[]).forEach(r=>{const b=prev.get(r.title);if(!b&&r.key)out.push({g,title:r.title,on:true});else if(b&&!!b.key!==!!r.key)out.push({g,title:r.title,on:!!r.key})})});
+ for(const g of LISTS){
+  if(isConf(g)&&!Array.isArray(d[g])&&!Array.isArray(pubBase[g]))continue;
+  const b=listOf(pubBase,g),c=listOf(d,g),bm=new Map(b.map(r=>[rid(g,r),r])),cm=new Map(c.map(r=>[rid(g,r),r]));
+  c.forEach(r=>{const o=bm.get(rid(g,r));
+   if(!o)out.push({g,type:'add',rec:r});
+   else if(!same(canon(o),canon(r))){const {key:k1,...r1}=o,{key:k2,...r2}=r;out.push({g,type:same(canon(r1),canon(r2))?(r.key?'star':'unstar'):'edit',rec:r,old:o})}});
+  b.forEach(r=>{if(!cm.has(rid(g,r)))out.push({g,type:'del',old:r})});
+ }
  return out;
+}
+function undoPub(x){
+ const d=PA().getData();if(isConf(x.g))seed(d);const list=d[x.g];if(!Array.isArray(list))return;
+ const at=x.rec?list.findIndex(r=>rid(x.g,r)===rid(x.g,x.rec)):-1;
+ if(x.type==='add'){if(at>=0)list.splice(at,1)}
+ else if(x.type==='del')putRec(list,copy(x.old));
+ else if(at>=0)list[at]=copy(x.old);
+ try{PA().setData(d)}catch{}
+ changed();
 }
 function star(title,tab){
  const api=PA();if(!api||!pubBase)return;const g=tab==='dom'?'domestic':'international',d=api.getData(),at=d[g].findIndex(r=>r.title===title);
@@ -2989,17 +3025,71 @@ function star(title,tab){
 }
 function stars(){
  const api=PA(),ul=D.getElementById('pubs');if(!ul)return;
- ul.querySelectorAll('.cms-star').forEach(b=>b.remove());
- if(!on||!api||!pubBase)return;const tab=api.getTab();if(tab!=='intl'&&tab!=='dom')return;
- const keys=new Set(api.getData()[tab==='dom'?'domestic':'international'].filter(r=>r.key).map(r=>r.title));
+ ul.querySelectorAll('.cms-star,.cms-pedit,.cms-addrow').forEach(b=>b.remove());
+ if(!on||!api||!pubBase)return;const tab=api.getTab();if(!TABKEY[tab])return;
+ const jour=tab==='intl'||tab==='dom',keys=jour?new Set(api.getData()[TABKEY[tab]].filter(r=>r.key).map(r=>r.title)):null;
+ const mk=(cls,html)=>{const b=D.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;return b};
  ul.querySelectorAll('li[data-title]').forEach(li=>{
-  const k=keys.has(li.dataset.title),b=D.createElement('button');b.type='button';b.className='cms-star';b.setAttribute('aria-pressed',k);
-  b.innerHTML=k?Lx('★ 대표 논문 해제','★ Remove from selected'):Lx('☆ 대표 논문으로 지정','☆ Mark as selected');
-  (li.querySelector('.pub-meta')||li).prepend(b);
+  const meta=li.querySelector('.pub-meta')||li;
+  meta.prepend(mk('cms-pedit',Lx('✎ 수정','✎ Edit')));
+  if(jour){const k=keys.has(li.dataset.title),b=mk('cms-star',k?Lx('★ 대표 논문 해제','★ Remove from selected'):Lx('☆ 대표 논문으로 지정','☆ Mark as selected'));b.setAttribute('aria-pressed',k);meta.prepend(b)}
  });
+ const row=D.createElement('li');row.className='cms-addrow';row.append(mk('cms-padd',jour?Lx('＋ 논문 추가','＋ Add a paper'):Lx('＋ 학술대회 발표 추가','＋ Add a conference talk')));ul.prepend(row);
 }
 addEventListener('steam-pubs-rendered',stars);
-D.getElementById('pubs')?.addEventListener('click',e=>{const b=e.target.closest('.cms-star');if(b&&on)star(b.closest('li').dataset.title,PA().getTab())});
+D.getElementById('pubs')?.addEventListener('click',e=>{
+ if(!on)return;const b=e.target.closest('.cms-star,.cms-pedit,.cms-padd');if(!b)return;const tab=PA().getTab();
+ if(b.classList.contains('cms-star'))star(b.closest('li').dataset.title,tab);
+ else pubForm(tab,b.classList.contains('cms-padd')?null:b.closest('li').dataset.title);
+});
+let pubEdit=null;
+function pubForm(tab,title){
+ const api=PA();if(!api||!pubBase||!TABKEY[tab])return;const d=api.getData(),k=TABKEY[tab],conf=isConf(k);
+ let rec=null,stored=false;
+ if(title!=null){
+  rec=listOf(d,k).find(r=>r.title===title)||null;stored=!!rec;
+  if(!rec&&!conf){const n=(api.getNewPapers?.()||[]).find(p=>p.title===title);if(n)rec={title:n.title,authors:String(n.authors||''),year:+n.year||'',venue:String(n.publication||n.journal||''),key:false}}
+ }
+ pubEdit=rec?{tab,title:rec.title,year:rec.year,stored}:null;clearSel();
+ const v=x=>esc(rec?rec[x]??'':''),ix=rec&&Array.isArray(rec.index)?(['SCIE','SCOPUS','KCI'].find(x=>rec.index.includes(x))||'auto'):'auto';
+ const opt=(val,k2,e2,cur)=>'<option value="'+val+'"'+(val===cur?' selected':'')+'>'+tt(k2,e2)+'</option>';
+ openPanel('<h3>'+(rec?Lx('논문·발표 수정','Edit entry'):Lx('논문·발표 추가','Add entry'))+'</h3>'+
+  '<div class="f"><label>'+Lx('구분','Type')+'<select id="cmsPg"'+(rec?' disabled':'')+'>'+opt('intl','국제 학술지','International journal',tab)+opt('dom','국내 학술지','Domestic journal',tab)+opt('ic','국제 학술대회','International conference',tab)+opt('dc','국내 학술대회','Domestic conference',tab)+'</select></label>'+
+  '<label>'+Lx('연도','Year')+'<input id="cmsPy" type="number" min="1900" max="2100" step="1" value="'+(rec?v('year'):new Date().getFullYear())+'"></label>'+
+  '<label class="w">'+Lx('제목','Title')+'<input id="cmsPt" value="'+v('title')+'"></label>'+
+  '<label class="w">'+Lx('저자 (교신저자 *, 공동 교신저자 **, 공동 제1저자 †)','Authors (corresponding *, co-corresponding **, co-first †)')+'<input id="cmsPa" value="'+v('authors')+'" placeholder="Park, N.*, Hong, G."></label>'+
+  '<label class="w"><span data-j>'+Lx('학술지, 권(호), 쪽','Journal, volume(issue), pages')+'</span><span data-c>'+Lx('학술대회명, 장소, 연월','Conference, place, month and year')+'</span><input id="cmsPv" value="'+v('venue')+'"></label>'+
+  '<label data-j>'+Lx('DOI (선택)','DOI (optional)')+'<input id="cmsPd" spellcheck="false" value="'+v('doi')+'" placeholder="10.1016/…"></label>'+
+  '<label data-j>'+Lx('색인 (분류표에 없는 학술지일 때)','Index (for journals not in the lab table)')+'<select id="cmsPi" data-was="'+ix+'">'+opt('auto','자동','Automatic',ix)+opt('SCIE','SCI(E)','SCI(E)',ix)+opt('SCOPUS','Scopus','Scopus',ix)+opt('KCI','KCI','KCI',ix)+'</select></label>'+
+  '<label class="w chk" data-j><input type="checkbox" id="cmsPk"'+(rec&&rec.key?' checked':'')+'> '+Lx('대표 논문으로 표시','Show as a selected paper')+'</label></div>'+
+  '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('pubok','적용','Apply','pri')+(stored?P('pubdel','이 항목 삭제','Delete this entry'):'')+P('close','닫기','Close')+'</div>');
+ pubKind();D.getElementById('cmsPt').focus();
+}
+function pubKind(){const g=D.getElementById('cmsPg');if(!g)return;const conf=isConf(TABKEY[g.value]);panel.querySelectorAll('[data-j]').forEach(e=>e.hidden=conf);panel.querySelectorAll('[data-c]').forEach(e=>e.hidden=!conf)}
+function pubApply(){
+ const val=id=>D.getElementById(id).value.trim(),tab=D.getElementById('cmsPg').value,k=TABKEY[tab],conf=isConf(k),year=+val('cmsPy'),title=val('cmsPt'),authors=val('cmsPa'),venue=val('cmsPv');
+ if(!title||!authors||!venue||!Number.isInteger(year)||year<1900||year>2100){msg(tt('연도, 제목, 저자, 학술지(학술대회)를 모두 입력하세요.','Enter the year, title, authors and journal (or conference).'),true);return}
+ const d=PA().getData();if(conf)seed(d);const list=d[k];
+ const at=pubEdit&&pubEdit.stored?list.findIndex(r=>r.title===pubEdit.title&&(!conf||+r.year===+pubEdit.year)):-1;
+ if(!conf&&[...d.international,...d.domestic].some((r,n)=>tnorm(r.title)===tnorm(title)&&!(at>=0&&r===list[at]))){msg(tt('같은 제목의 논문이 이미 있습니다.','A paper with this title already exists.'),true);return}
+ const rec=at>=0?list[at]:{};
+ rec.year=year;rec.title=title;rec.authors=authors;rec.venue=venue;
+ if(!conf){
+  rec.key=D.getElementById('cmsPk').checked;
+  const doi=val('cmsPd').replace(/^https?:\/\/(dx\.)?doi\.org\//i,'');if(doi)rec.doi=doi;else delete rec.doi;
+  const ix=D.getElementById('cmsPi');if(ix.value!==ix.dataset.was){if(ix.value==='auto')delete rec.index;else rec.index=[ix.value]}
+ }
+ if(at>=0)list.splice(at,1);putRec(list,rec);
+ try{PA().setData(d)}catch{msg(tt('입력한 내용을 적용할 수 없습니다.','These values could not be applied.'),true);return}
+ panel.hidden=true;changed();
+}
+function pubDelete(){
+ if(!pubEdit||!pubEdit.stored||!confirm(tt('이 항목을 목록에서 삭제할까요?','Delete this entry from the list?')))return;
+ const k=TABKEY[pubEdit.tab],conf=isConf(k),d=PA().getData();if(conf)seed(d);
+ const at=d[k].findIndex(r=>r.title===pubEdit.title&&(!conf||+r.year===+pubEdit.year));if(at<0)return;
+ d[k].splice(at,1);try{PA().setData(d)}catch{}
+ panel.hidden=true;changed();
+}
 function openForm(which){panel.hidden=true;clearSel();window.__steamEditTab=which;dispatchEvent(new Event('steam-admin-open'))}
 D.getElementById('steamEdit')?.addEventListener('close',()=>{if(on)changed()});
 
@@ -3074,10 +3164,33 @@ function paint(i){
 }
 const MEDIA='img,video[data-cms-img]';
 const imgs=r=>(r.matches?.(MEDIA)?[r]:[...r.querySelectorAll(MEDIA)]).forEach(paint);
+function linkSig(a){return 'a:'+hash((a.hasAttribute('data-cms-h0')?a.getAttribute('data-cms-h0'):a.getAttribute('href')||'')+'|'+otext(a).replace(/\s+/g,' ').trim())}
+function setHref(a,to){
+ if(to){a.setAttribute('href',to);if(/^https?:/i.test(to)){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}else a.removeAttribute('target')}
+ else{a.removeAttribute('href');a.removeAttribute('target')}
+}
+function links(r){
+ if(!lmap.size)return;
+ (r.tagName==='A'?[r]:[]).concat([...r.querySelectorAll('a')]).forEach(a=>{
+  if(a.hasAttribute('data-cms-h0')||a.hasAttribute('data-mail')||a.closest(SKIP)||a.closest('[data-cms-add],[data-cms-nav]'))return;
+  const to=lmap.get(linkSig(a));if(to===undefined)return;
+  a.setAttribute('data-cms-h0',a.getAttribute('href')||'');a.setAttribute('data-cms-tg0',a.getAttribute('target')||'');setHref(a,to);
+ });
+}
+function unlink(a){
+ const h=a.getAttribute('data-cms-h0'),t=a.getAttribute('data-cms-tg0');
+ if(h)a.setAttribute('href',h);else a.removeAttribute('href');if(t)a.setAttribute('target',t);else a.removeAttribute('target');
+ a.removeAttribute('data-cms-h0');a.removeAttribute('data-cms-tg0');
+}
 function blocks(r){
  if(!cur.hidden.length&&!cur.added.length)return;
  const hs=new Set(cur.hidden.map(h=>h.sig)),as=new Map();
  cur.added.forEach(a=>{if(!as.has(a.after))as.set(a.after,[]);as.get(a.after).push(a)});
+ const box=D.getElementById('themesDetail'),th=as.get('@themes');
+ if(th&&box&&(r===D.body||r.contains(box))){
+  const end=[...box.querySelectorAll(':scope>article.tdetail:not([data-cms-add])')].pop();
+  if(end)for(let n=th.length-1;n>=0;n--)if(!box.querySelector('[data-cms-add="'+th[n].id+'"]'))plant(end,th[n]);
+ }
  const tags=new Set([...hs,...as.keys()].map(s=>s.split(':')[0]).filter(t=>/^[a-z0-9]+$/.test(t)));
  if(!tags.size)return;
  const els=[],add=e=>{const tg=e.tagName.toLowerCase();if(tags.has(tg)&&!(tg==='svg'?e.parentElement:e).closest(SKIP)&&!e.closest('[data-cms-add]'))els.push([e,sigOf(e)])};
@@ -3097,19 +3210,61 @@ function plant(after,a){
  nodes.forEach(n=>n.setAttribute('data-cms-add',a.id));after.after(...nodes);
  nodes.forEach(n=>{imgs(n);units(n).forEach(touch)});return nodes;
 }
-function scan(r){r.querySelectorAll?.('img').forEach(tagImg);if(r.tagName==='IMG')tagImg(r);blocks(r);imgs(r);units(r).forEach(touch)}
+function scan(r){r.querySelectorAll?.('img').forEach(tagImg);if(r.tagName==='IMG')tagImg(r);blocks(r);imgs(r);links(r);units(r).forEach(touch)}
+function themeSync(){
+ const box=D.getElementById('themesDetail'),home=D.getElementById('themesHome'),sub=D.getElementById('rsub'),jump=D.getElementById('themeLinks');
+ if(!box)return;
+ D.querySelectorAll('[data-cms-nav]').forEach(e=>e.remove());
+ const orig=[...box.querySelectorAll(':scope>article.tdetail:not([data-cms-add])')],extra=[...box.querySelectorAll(':scope>article.tdetail[data-cms-add]')];
+ if(!applied&&!extra.length)return;
+ orig.forEach((a,i)=>{const off=a.hasAttribute('data-cms-hidden');
+  [sub?.children[i],jump?.children[i],D.getElementById('subject'+i),D.getElementById('panel'+i)].forEach(e=>e&&e.toggleAttribute('data-cms-hidden',off))});
+ const two=n=>String(n).padStart(2,'0'),total=orig.length+extra.length,mk=h=>{TP2.innerHTML=h;const n=TP2.content.firstElementChild;n.setAttribute('data-cms-nav','');return n};
+ const pick=(el,l)=>el?.querySelector('[lang='+l+']')?.innerHTML||'';
+ extra.forEach((a,k)=>{
+  const n=orig.length+k+1,h=a.querySelector('h3,h2'),p=a.querySelector('p'),t=Lx(pick(h,'ko'),pick(h,'en')),im=a.querySelector('figure img');
+  a.id='theme-'+n;if(typeof alias!=='undefined')alias['theme-'+n]='research';
+  const eb=a.querySelector('.eyebrow'),want=Lx('연구 테마 '+n,'Theme #'+n);if(eb&&eb.innerHTML!==want){eb.innerHTML=want;units(eb).forEach(touch)}
+  if(a.hasAttribute('data-cms-hidden'))return;
+  if(sub)sub.insertBefore(mk('<li><a href="#theme-'+n+'">'+t+'</a></li>'),sub.lastElementChild);
+  if(jump)jump.insertBefore(mk('<a href="#theme-'+n+'"><b>'+two(n)+'</b>'+t+'</a>'),jump.lastElementChild);
+  if(home){
+   home.append(mk('<button type="button" aria-expanded="false"><span class="ixnum">'+two(n)+'</span><span>'+t+'</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>'),
+    mk('<article class="subjectpane" hidden><div class="subjectimg">'+(im?'<img src="'+esc(im.getAttribute('src')||'')+'" alt="" loading="lazy">':'')+'</div><div class="subjectbody"><div class="idx">'+two(n)+' <span> / '+two(total)+'</span></div><h3>'+t+'</h3><p>'+Lx(pick(p,'ko'),pick(p,'en'))+'</p><a class="more" href="#theme-'+n+'">'+Lx('연구 내용과 논문 보기','Explore research and papers')+'</a></div></article>'));
+  }
+ });
+ home?.querySelectorAll('.idx span').forEach(s=>{const w=' / '+two(total);if(s.textContent!==w)s.textContent=w});
+ if(/^#theme-\d+$/.test(location.hash)&&D.getElementById(location.hash.slice(1))?.hasAttribute('data-cms-add')&&D.querySelector('.view.on')?.dataset.view!=='research')setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0);
+ box.querySelector('.cms-addtheme')?.remove();
+ if(on){const b=mk('<button type="button" class="cms-addtheme">'+Lx('＋ 연구 테마 추가','＋ Add a research theme')+'</button>');box.append(b)}
+}
+function addTheme(){
+ const box=D.getElementById('themesDetail'),src=[...box.querySelectorAll(':scope>article.tdetail:not([data-cms-add])')].pop();if(!src)return;
+ quiet(()=>{
+  const a={id:newId('a'),after:'@themes',html:ser([src])};TP2.innerHTML=a.html;[...TP2.content.children].forEach(blankNode);a.html=TP2.innerHTML;
+  cur.added.push(a);const last=[...box.querySelectorAll(':scope>article.tdetail')].pop(),nodes=plant(last,a);themeSync();select(nodes);nodes[0].scrollIntoView({block:'start'});
+ });
+ watch();changed();
+}
+D.getElementById('themesDetail')?.addEventListener('click',e=>{if(on&&e.target.closest('.cms-addtheme'))addTheme()});
+function patSync(){
+ const a=D.querySelectorAll('#patPane .pat b'),k=D.querySelectorAll('.kpiwrap .kg:not(.sch) b[data-k]:not([data-stat])');
+ if(a.length<2||k.length<2)return;
+ [0,1].forEach(n=>{const v=a[n].textContent.replace(/[^0-9]/g,'');if(v&&k[n].textContent!==v){k[n].textContent=v;k[n].dataset.k=v}});
+}
 function applyAll(){
  if(!on&&!some(cur)&&!applied)return;applied=true;
  quiet(()=>{
   clearSel();if(on)syncAdded();
   D.querySelectorAll('[data-cms-add]').forEach(e=>e.remove());
   D.querySelectorAll('[data-cms-hidden]').forEach(e=>e.removeAttribute('data-cms-hidden'));
+  D.querySelectorAll('a[data-cms-h0]').forEach(unlink);
   for(const u of units(D.body)){
    const s=st.get(u);
    if(s){if(s.set!==s.orig&&u.innerHTML===s.set)u.innerHTML=s.orig;st.delete(u)}
    u.removeAttribute('data-cms-t');
   }
-  scan(D.body);
+  scan(D.body);patSync();themeSync();
  });
 }
 function handle(recs){
@@ -3140,7 +3295,7 @@ function quiet(fn){
 function watch(){if(on||some(cur))mo.observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});else mo.disconnect()}
 function adopt(o){
  quiet(()=>{clearSel();D.querySelectorAll('[data-cms-add]').forEach(e=>e.remove())});
- cur=norm(o);tmap=new Map(cur.text.map(t=>[t.lang+'|'+t.from,t.to]));
+ cur=norm(o);tmap=new Map(cur.text.map(t=>[t.lang+'|'+t.from,t.to]));lmap=new Map(cur.links.map(l=>[l.sig,l.to]));
  applyAll();watch();changed();
 }
 
@@ -3149,7 +3304,7 @@ function ser(els){
  return clean(els.map(e=>{
   const c=e.cloneNode(true);c.querySelectorAll('[data-cms-hidden]').forEach(n=>n.remove());
   [c,...c.querySelectorAll('*')].forEach(n=>{
-   ['contenteditable','data-cms-u','data-cms-sel','data-cms-add','data-cms-t','id','for','aria-controls','aria-labelledby'].forEach(a=>n.removeAttribute(a));
+   ['contenteditable','data-cms-u','data-cms-sel','data-cms-add','data-cms-t','data-cms-h0','data-cms-tg0','id','for','aria-controls','aria-labelledby'].forEach(a=>n.removeAttribute(a));
    if((n.tagName==='IMG'||n.tagName==='VIDEO')&&n.hasAttribute('data-cms-img')){n.removeAttribute('src');n.removeAttribute('srcset')}
   });
   return c.outerHTML;
@@ -3164,9 +3319,10 @@ function snap(){
  syncAdded();
  const images={};
  for(const k of Object.keys(cur.images))if(ORIG.has(k)||cur.added.some(a=>a.html.includes('data-cms-img="'+k+'"')))images[k]=cur.images[k];
- return {version:1,text:[...tmap].map(([k,to])=>{const p=k.indexOf('|');return {lang:k.slice(0,p),from:k.slice(p+1),to}}),images,hidden:copy(cur.hidden),added:copy(cur.added)};
+ return {version:1,text:[...tmap].map(([k,to])=>{const p=k.indexOf('|');return {lang:k.slice(0,p),from:k.slice(p+1),to}}),images,hidden:copy(cur.hidden),added:copy(cur.added),links:[...lmap].map(([sig,to])=>({sig,to}))};
 }
-const dirty=()=>JSON.stringify(snap())!==JSON.stringify(base);
+let clean0='';
+const dirty=()=>JSON.stringify(snap())!==clean0;
 const anyDirty=()=>dirty()||pubsDirty()||labDirty();
 
 /* ---------- editing ---------- */
@@ -3176,13 +3332,13 @@ bar.setAttribute('role','region');bar.setAttribute('aria-label','페이지 편�
 fin.type='file';fin.accept='image/png,image/jpeg,image/webp,image/gif';fin.hidden=true;
 const B=(c,k,e,cls='')=>'<button type="button" data-c="'+c+'"'+(cls?' class="'+cls+'"':'')+'>'+Lx(k,e)+'</button>';
 bar.innerHTML='<strong>'+Lx('페이지 편집','Page editor')+'</strong><span class="n" id="cmsN"></span>'+
- B('list','변경 목록','Changes')+B('news','소식','News')+B('members','구성원','Members')+B('json','JSON 받기','Save JSON')+B('gh','GitHub에 저장','Save to GitHub','pri')+B('quit','끝내기','Close');
+ B('list','변경 목록','Changes')+B('paper','논문','Papers')+B('news','소식','News')+B('members','구성원','Members')+B('json','JSON 받기','Save JSON')+B('gh','GitHub에 저장','Save to GitHub','pri')+B('quit','끝내기','Close');
 let timer=0;
 function changed(){
  if(!on)return;clearTimeout(timer);
  timer=setTimeout(()=>{
   const el=D.getElementById('cmsN');if(!on||!el)return;
-  const s=snap(),n=s.text.length+Object.keys(s.images).length+s.hidden.length+s.added.length+pubDiff().length+(labDirty()?1:0),d=anyDirty();
+  const s=snap(),n=s.text.length+Object.keys(s.images).length+s.hidden.length+s.added.length+s.links.length+pubDiff().length+(labDirty()?1:0),d=anyDirty();
   el.innerHTML=Lx('수정 '+n+'건'+(d?' · 저장 안 됨':n?' · 저장됨':''),n+' change'+(n===1?'':'s')+(d?' · not saved':n?' · saved':''));el.classList.toggle('d',d);
   window.onbeforeunload=d?e=>{e.preventDefault();return ''}:null;
  },120);
@@ -3198,7 +3354,7 @@ function blockOf(t){
  if(!b||!b.closest(AREA)||b.matches('main,footer,.view'))b=t;
  return group(b);
 }
-const NAMES={p:['문단','Paragraph'],li:['목록 항목','List item'],tr:['표의 행','Table row'],article:['카드','Card'],figure:['그림 묶음','Figure'],h1:['페이지 제목','Page title'],h2:['제목','Heading'],h3:['소제목','Subheading'],h4:['소제목','Subheading'],img:['그림','Picture'],dt:['항목','Entry'],dd:['항목','Entry'],button:['갤러리 항목','Gallery item'],table:['표','Table'],ul:['목록','List'],ol:['목록','List'],dl:['항목 목록','List'],svg:['도식','Illustration'],video:['영상','Video'],div:['영역','Section']};
+const NAMES={p:['문단','Paragraph'],li:['목록 항목','List item'],tr:['표의 행','Table row'],article:['카드','Card'],a:['링크','Link'],figure:['그림 묶음','Figure'],h1:['페이지 제목','Page title'],h2:['제목','Heading'],h3:['소제목','Subheading'],h4:['소제목','Subheading'],img:['그림','Picture'],dt:['항목','Entry'],dd:['항목','Entry'],button:['갤러리 항목','Gallery item'],table:['표','Table'],ul:['목록','List'],ol:['목록','List'],dl:['항목 목록','List'],svg:['도식','Illustration'],video:['영상','Video'],div:['영역','Section']};
 function select(els){
  clearSel();sel=els.filter(e=>e&&e.isConnected);if(!sel.length)return;
  sel.forEach(e=>e.setAttribute('data-cms-sel',''));drawTip();
@@ -3210,17 +3366,20 @@ function drawTip(){
   const z=e.closest('#homeNews,#allNews')?'news':e.closest('#researchers,#pastMembers')?'members':e.closest('#pubs')?'pubs':'auto';
   tip.innerHTML=z==='news'?'<span class="nm">'+Lx('소식은 양식으로 편집합니다','News is edited in a form')+'</span>'+T('news','소식 편집 열기','Edit news'):
    z==='members'?'<span class="nm">'+Lx('구성원은 양식으로 편집합니다','Members are edited in a form')+'</span>'+T('members','구성원 편집 열기','Edit members'):
-   z==='pubs'?'<span class="nm">'+Lx('논문마다 있는 ★ 단추로 대표 논문을 고릅니다. 논문 정보는 여기서 고칠 수 없습니다.','Use the ★ button on each paper to choose selected papers. Paper details cannot be edited here.')+'</span>':
+   z==='pubs'?'<span class="nm">'+Lx('항목마다 있는 ★·수정 단추와 목록 맨 위의 추가 단추를 사용하세요.','Use the ★ and Edit buttons on each entry and the Add button at the top of the list.')+'</span>':
    '<span class="nm">'+Lx('이 수치는 논문 목록과 Google Scholar에서 자동으로 계산됩니다','These figures are calculated automatically from the paper list and Google Scholar')+'</span>';
  }else{
   const tg=e.tagName.toLowerCase(),isYt=e.matches('.cms-yt'),isVid=tg==='video'||isYt,nm=isYt?['영상','Video']:NAMES[tg]||['영역','Section'],isImg=tg==='img',isSvg=tg==='svg',k=isImg&&tagImg(e),canVid=(isImg||isSvg||isVid)&&!e.closest('#gal')&&!e.hasAttribute('data-cms-hidden');
   const hid=e.hasAttribute('data-cms-hidden'),p=e.parentElement,up=p&&p.closest(AREA)&&!p.matches('main,footer,.view');
+  const lk=tg==='a'?e:linkFor&&linkFor.isConnected&&(e.contains(linkFor)||linkFor.contains(e))?linkFor:null;linkEdit=lk&&!lk.hasAttribute('data-mail')?lk:null;
+  const themeArt=e.matches('#themesDetail>article.tdetail');
   tip.innerHTML='<span class="nm">'+Lx(...nm)+'</span>'+
    ((isSvg||isVid)&&!e.hasAttribute('data-cms-hidden')?T('pic','사진으로 바꾸기','Replace with a photo'):'')+
    (k?T('pic','그림 변경','Replace picture')+(cur.images[k]!==undefined&&(ORIG.has(k)||e.dataset.cmsBase)?T('picreset','원래 그림','Original picture'):''):'')+
+   (linkEdit?T('link','링크 수정','Edit link'):'')+
    (canVid?T('vid',isVid?'영상 변경':'영상으로 바꾸기',isVid?'Change video':'Replace with a video'):'')+
    (up?T('up','↑ 상위','↑ Parent'):'')+
-   (isImg||isSvg||isVid?'':T('dup','복제','Duplicate'))+
+   (isImg||isSvg||isVid?'':(themeArt?T('new','＋ 새 테마','＋ New theme')+T('dup','테마 복제','Duplicate theme'):T('new','＋ 새 항목','＋ New item')+T('dup','복제','Duplicate')))+
    (hid?T('restore','복원','Restore'):T('del','삭제','Delete','warn'));
  }
  tip.hidden=false;place();
@@ -3252,7 +3411,7 @@ function finish(u){
    v.innerHTML=s.set;sv.set=v.innerHTML;v.toggleAttribute('data-cms-t',sv.set!==sv.orig);
   }
  });
- changed();
+ patSync();if(u.closest('#themesDetail'))quiet(themeSync);changed();
 }
 function record(u){
  const s=st.get(u);if(!s)return;
@@ -3264,17 +3423,29 @@ function record(u){
  changed();
 }
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-function dup(){
+function blankNode(n){
+ [n,...n.querySelectorAll('*')].forEach(e=>{
+  if(!e.isConnected&&e!==n&&!n.contains(e))return;
+  if(e.closest('svg')||BAD.has(e.tagName))return;
+  if(e.tagName==='A'&&/^https?:/i.test(e.getAttribute('href')||'')){e.removeAttribute('href');e.removeAttribute('target')}
+  if(e.hasAttribute('lang')){if(!e.querySelector('[lang]'))e.textContent=e.getAttribute('lang')==='en'?'Enter text':'내용 입력'}
+  else if(!e.firstElementChild&&e.textContent.trim()&&!e.closest('[lang]'))e.textContent='…';
+ });
+}
+function dup(blank){
  const g=sel;if(!g.length||g[0].tagName==='IMG')return;
  quiet(()=>{
   const top=g[0].getAttribute('data-cms-add'),last=g[g.length-1];
   if(!top&&g[0].closest('[data-cms-add]')){
-   const c=g.map(e=>e.cloneNode(true));c.forEach(n=>n.removeAttribute('data-cms-sel'));last.after(...c);c.forEach(n=>{imgs(n);units(n).forEach(touch)});select(c);return;
+   const c=g.map(e=>e.cloneNode(true));c.forEach(n=>{n.removeAttribute('data-cms-sel');if(blank)blankNode(n)});last.after(...c);c.forEach(n=>{imgs(n);units(n).forEach(touch)});select(c);return;
   }
+  const theme=g[0].matches('#themesDetail>article.tdetail');
   const a={id:newId('a'),after:'',html:ser(g)};
+  if(blank){TP2.innerHTML=a.html;[...TP2.content.children].forEach(blankNode);a.html=TP2.innerHTML}
   if(top){const n=cur.added.findIndex(x=>x.id===top);a.after=cur.added[n].after;cur.added.splice(n+1,0,a)}
+  else if(theme){a.after='@themes';cur.added.push(a)}
   else{a.after=sigOf(last);const n=cur.added.findIndex(x=>x.after===a.after);if(n<0)cur.added.push(a);else cur.added.splice(n,0,a)}
-  select(plant(last,a));
+  select(plant(theme?[...D.querySelectorAll('#themesDetail>article.tdetail')].pop():last,a));if(theme)themeSync();
  });
  watch();changed();
 }
@@ -3289,15 +3460,16 @@ function del(){
   }
   else if(g[0].closest('[data-cms-add]')){clearSel();g.forEach(e=>e.remove())}
   else{g.forEach(e=>{const sg=sigOf(e);if(!cur.hidden.some(h=>h.sig===sg))cur.hidden.push({sig:sg,label:label(e)});e.setAttribute('data-cms-hidden','')});drawTip()}
+  themeSync();
  });
  watch();changed();
 }
 function restore(){
  const sg=new Set(sel.map(sigOf));cur.hidden=cur.hidden.filter(h=>!sg.has(h.sig));
- quiet(()=>D.querySelectorAll('[data-cms-hidden]').forEach(e=>{if(sg.has(sigOf(e)))e.removeAttribute('data-cms-hidden')}));
+ quiet(()=>{D.querySelectorAll('[data-cms-hidden]:not(header *,#themeLinks *,#themesHome>*)').forEach(e=>{if(sg.has(sigOf(e)))e.removeAttribute('data-cms-hidden')});themeSync()});
  drawTip();changed();
 }
-let picFor=null;
+let picFor=null,linkFor=null,linkEdit=null;
 async function shrink(f){
  const url=URL.createObjectURL(f);
  try{
@@ -3342,6 +3514,25 @@ fvid.onchange=()=>{
  const nk=newId('v');pend.set(nk,f);preview.set('blob:'+nk,URL.createObjectURL(f));cur.images[nk]='blob:'+nk;panel.hidden=true;
  putMedia(t,'<video class="cms-pic" data-cms-img="'+nk+'" controls muted loop playsinline preload="metadata"></video>');
 };
+function linkPanel(){
+ const a=linkEdit;if(!a)return;
+ openPanel('<h3>'+Lx('링크 수정','Edit link')+'</h3><p>'+Lx('https://로 시작하는 주소를 넣으세요. 홈페이지 안의 다른 화면은 #news, #contact처럼 적습니다. 비워 두면 링크가 없어집니다.','Enter an address that starts with https://. For another screen of this site use a form such as #news or #contact. Leave it empty to remove the link.')+'</p>'+
+  '<div class="f"><label class="w">'+Lx('링크 주소','Link address')+'<input id="cmsLk" spellcheck="false" autocomplete="off" value="'+esc(a.getAttribute('href')||'')+'" placeholder="https://"></label></div>'+
+  '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('linkok','적용','Apply','pri')+P('close','닫기','Close')+'</div>');
+ D.getElementById('cmsLk').focus();
+}
+function linkApply(){
+ const a=linkEdit,v=D.getElementById('cmsLk').value.trim();if(!a||!a.isConnected){panel.hidden=true;return}
+ if(v&&!okUrl(v)){msg(tt('주소 형식을 확인하세요. https://… 또는 #화면이름 형식이어야 합니다.','Check the address. It must look like https://… or #screen-name.'),true);return}
+ quiet(()=>{
+  if(a.closest('[data-cms-add]')){setHref(a,v);return}
+  const sig=linkSig(a),orig=a.hasAttribute('data-cms-h0')?a.getAttribute('data-cms-h0'):a.getAttribute('href')||'';
+  if(v===orig)lmap.delete(sig);else lmap.set(sig,v);
+  D.querySelectorAll('a[data-cms-h0]').forEach(x=>{if(linkSig(x)===sig)unlink(x)});
+  links(D.body);
+ });
+ panel.hidden=true;watch();changed();
+}
 function vidPanel(){
  openPanel('<h3>'+Lx('영상 넣기','Add a video')+'</h3><p>'+Lx('짧은 영상은 파일로 올리고(MP4·WebM, 20MB 이하), 긴 영상은 YouTube 주소로 넣으세요.','Upload short clips as a file (MP4 or WebM, up to 20 MB), and add longer videos by YouTube link.')+'</p>'+
   '<div class="acts" style="margin:0 0 12px">'+P('vfile','영상 파일 고르기','Choose a video file')+'</div>'+
@@ -3370,7 +3561,7 @@ function help(){
  openPanel('<h3>'+Lx('페이지를 바로 고칩니다','Edit the page directly')+'</h3><p>'+
   Lx('글을 누르면 그 자리에서 고칠 수 있고, 그림을 누르면 다른 그림으로 바꿀 수 있습니다. 항목을 누르면 나오는 단추로 복제(추가)하거나 삭제합니다. 지금 보이는 언어의 글만 바뀌므로 영문은 EN으로 바꾼 뒤 고치세요. 링크는 Ctrl(⌘)을 누른 채 누르면 이동합니다.',
      'Click text to edit it in place, and click a picture to replace it. Click an item to get buttons for duplicating (adding) or deleting it. Only the language on screen changes, so switch to KO to edit the Korean text. Hold Ctrl (⌘) while clicking to follow a link.')+'</p><p>'+
-  Lx('대표 논문은 연구 성과의 논문 목록에서 ★ 단추로 고르고, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Choose selected papers with the ★ button in the publication list, and edit news and members with the buttons on the bar below.')+'</p><p>'+
+  Lx('새 항목은 “＋ 새 항목”(빈 틀) 또는 “복제”(내용 복사)로 추가합니다. 링크가 걸린 글을 누르면 “링크 수정”으로 주소를 바꿀 수 있고, 연구 분야 화면 맨 아래의 “＋ 연구 테마 추가”로 새 테마를 만듭니다. 논문·학술대회 발표는 연구 성과 목록의 추가·수정·★ 단추로, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Add items with “＋ New item” (empty frame) or “Duplicate” (copy with content). Click linked text and choose “Edit link” to change its address, and use “＋ Add a research theme” at the bottom of the Research screen for a new theme. Manage papers and conference talks with the Add, Edit and ★ buttons in the publication list, and news and members with the buttons on the bar below.')+'</p><p>'+
   Lx('고친 내용은 저장하기 전까지 이 화면에서만 보입니다. “GitHub에 저장”을 누르면 모두 한 번에 홈페이지에 반영됩니다.','Changes stay on this screen until saved. “Save to GitHub” publishes all of them to the website at once.')+'</p><div class="acts">'+P('close','확인','OK','pri')+'</div>');
 }
 function listPanel(){
@@ -3381,16 +3572,35 @@ function listPanel(){
  let h='<h3>'+Lx('변경 목록','Changes')+'</h3>';
  const pd=pubDiff(),ld=labDirty();
  if(!some(s)&&!pd.length&&!ld)h+='<p>'+Lx('아직 고친 내용이 없습니다.','Nothing has been changed yet.')+'</p>';
- pd.forEach((x,n)=>{h+='<div class="row"><span><small>'+(x.on?Lx('대표 논문 지정','Marked as selected'):Lx('대표 논문 해제','Removed from selected'))+'</small>'+esc(x.title)+'</span><button type="button" data-p="rp" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+ const PL={add:['논문·발표 추가','Entry added'],del:['논문·발표 삭제','Entry deleted'],edit:['논문·발표 수정','Entry edited'],star:['대표 논문 지정','Marked as selected'],unstar:['대표 논문 해제','Removed from selected']};
+ pd.forEach((x,n)=>{h+='<div class="row"><span><small>'+Lx(...PL[x.type])+'</small>'+esc((x.rec||x.old).title)+'</span><button type="button" data-p="rp" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
  if(ld)h+='<div class="row"><span><small>'+Lx('소식·구성원','News and members')+'</small>'+Lx('양식에서 고친 내용이 있습니다','Edited in the form')+'</span><button type="button" data-p="rl">'+Lx('되돌리기','Undo')+'</button></div>';
  s.text.forEach((t,n)=>{const miss=!seen.has(t.lang+'|'+t.from);
   h+='<div class="row"><span><small>'+Lx('글 · '+LN[t.lang],'Text · '+t.lang.toUpperCase().replace('*','ALL'))+(miss?' · <span class="miss">'+Lx('원래 문구를 찾지 못해 적용되지 않음','original wording not found, not applied')+'</span>':'')+'</small>'+cut(t.from)+' → <b>'+cut(t.to)+'</b></span><button type="button" data-p="rt" data-n="'+n+'">'+Lx('되돌리기','Undo')+'</button></div>'});
  Object.keys(s.images).forEach(k=>{const v=resolve(s.images[k]);
   const vd=k[0]==='v';h+='<div class="row">'+(v&&!vd?'<img src="'+esc(v)+'" alt="">':'')+'<span><small>'+(vd?Lx('영상','Video'):Lx('그림 변경','Picture replaced'))+'</small>'+esc(k)+'</span><button type="button" data-p="ri" data-k="'+esc(k)+'">'+Lx('되돌리기','Undo')+'</button></div>'});
+ s.links.forEach(x=>{h+='<div class="row"><span><small>'+Lx('링크','Link')+'</small>'+(esc(x.to)||Lx('(링크 없앰)','(link removed)'))+'</span><button type="button" data-p="rk" data-k="'+esc(x.sig)+'">'+Lx('되돌리기','Undo')+'</button></div>'});
  s.hidden.forEach((x,n)=>{h+='<div class="row"><span><small>'+Lx('삭제','Deleted')+'</small>'+esc(x.label)+'</span><button type="button" data-p="rh" data-n="'+n+'">'+Lx('복원','Restore')+'</button></div>'});
  s.added.forEach((a,n)=>{const md=a.html.startsWith('<video')?Lx('영상 파일','Video file'):a.html.startsWith('<div class="cms-yt"')?Lx('YouTube 영상','YouTube video'):a.html.startsWith('<img class="cms-pic"')?Lx('사진','Photo'):'';h+='<div class="row"><span><small>'+Lx('추가','Added')+'</small>'+(md||cut(a.html))+'</span><button type="button" data-p="ra" data-n="'+n+'">'+Lx('삭제','Remove')+'</button></div>'});
  h+='<div class="acts">'+(anyDirty()?P('revert','저장된 상태로 되돌리기','Revert to saved'):'')+(some(s)?P('wipe','글·그림 수정 모두 지우기','Clear all text and picture changes'):'')+P('help','사용법','How to use')+P('close','닫기','Close')+'</div>';
  openPanel(h);
+}
+async function ghRead(a,name){
+ const url='https://api.github.com/repos/'+a.owner+'/'+a.repo+'/contents/'+name+'?ref=main',base={credentials:'omit',redirect:'error',cache:'no-store'};
+ const r=await fetch(url,{...base,headers:{Authorization:'Bearer '+a.token,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(20000)});
+ if(r.status===404)return {sha:undefined,doc:null};if(!r.ok)throw r.status;
+ const f=await r.json();if(!f.sha)throw 422;
+ let text;
+ if(typeof f.content==='string'&&f.content&&f.encoding==='base64')text=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+ else{const r2=await fetch(url,{...base,headers:{Authorization:'Bearer '+a.token,Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(60000)});if(!r2.ok)throw r2.status;text=await r2.text()}
+ return {sha:f.sha,doc:JSON.parse(text)};
+}
+async function latest(){
+ await Promise.allSettled([PA()?.ready,LA()?.ready]);
+ const [c,p,l]=await Promise.all(['content.json','publications.json','lab.json'].map(n=>ghRead(auth,n).catch(()=>null)));
+ if(c){const n=norm(c.doc);if(JSON.stringify(n)!==JSON.stringify(base)){base=copy(n);adopt(n);clean0=JSON.stringify(snap())}}
+ if(p&&p.doc&&PA())try{if(!same(PA().getData(),p.doc))PA().setData(p.doc)}catch{}
+ if(l&&l.doc&&LA())try{if(!same(LA().getData(),l.doc))LA().setData(l.doc)}catch{}
 }
 function gate(){
  D.body.append(panel);panel.classList.add('gate');
@@ -3410,13 +3620,14 @@ async function verify(){
   if(r.ok){const j=await r.json();if(j&&j.permissions&&j.permissions.push===false)why=tt('이 토큰에는 저장소 쓰기 권한이 없습니다.','This token cannot write to the repository.');else ok=true}
   else why=r.status===401?tt('토큰이 올바르지 않거나 만료되었습니다.','The token is invalid or has expired.'):tt('이 토큰으로는 저장소에 접근할 수 없습니다.','This token cannot access the repository.');
  }catch{why=tt('GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도하세요.','Could not reach GitHub. Try again in a moment.')}
+ if(ok){auth={owner,repo,token};msg(tt('저장소의 최신 내용을 불러오고 있습니다.','Loading the latest content from the repository…'));try{await latest()}catch{}}
  lock=false;panel.querySelectorAll('button,input').forEach(b=>b.disabled=false);
  if(!ok){msg(why,true);return}
- auth={owner,repo,token};panel.hidden=true;panel.classList.remove('gate');start();
+ panel.hidden=true;panel.classList.remove('gate');start();
 }
 function ghPanel(){
  if(auth){
-  openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 대표 논문은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림과 영상은 assets/cms 폴더에 올라갑니다.','This saves what changed to the main branch: text and pictures in content.json, selected papers in publications.json, news and members in lab.json, and new pictures and videos in assets/cms.')+'</p>'+
+  openPanel('<h3>'+Lx('GitHub에 저장','Save to GitHub')+'</h3><p>'+Lx('바뀐 내용을 main 브랜치에 저장합니다. 글·그림은 content.json, 논문·학술대회 목록은 publications.json, 소식·구성원은 lab.json에 들어가고 새 그림과 영상은 assets/cms 폴더에 올라갑니다.','This saves what changed to the main branch: text and pictures in content.json, publications in publications.json, news and members in lab.json, and new pictures and videos in assets/cms.')+'</p>'+
    '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('push','저장','Save','pri')+P('close','닫기','Close')+'</div>');
   return;
  }
@@ -3439,12 +3650,7 @@ async function push(){
  const api='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
  const opt={headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},credentials:'omit',redirect:'error',cache:'no-store'};
  const moved=tt('저장소의 파일이 편집을 시작한 뒤에 바뀌어서 덮어쓰지 않았습니다. “JSON 받기”로 지금 내용을 보관하고, 새로고침한 뒤 다시 편집하세요.','A file in the repository changed after you started editing, so it was not overwritten. Keep your work with “Save JSON”, reload, and edit again.');
- const read=async name=>{
-  const r=await fetch(api+name+'?ref=main',{...opt,signal:AbortSignal.timeout(20000)});
-  if(r.status===404)return {sha:undefined,doc:null};if(!r.ok)throw r.status;
-  const f=await r.json();if(!f.sha||typeof f.content!=='string'||f.encoding!=='base64')throw 422;
-  return {sha:f.sha,doc:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))};
- };
+ const read=name=>ghRead({owner,repo,token},name);
  const write=async(name,sha,doc,message,indent)=>{
   const w=await fetch(api+name,{...opt,method:'PUT',body:JSON.stringify({branch:'main',sha,message,content:encode(JSON.stringify(doc,null,indent)+'\n')}),signal:AbortSignal.timeout(30000)});
   if(!w.ok)throw w.status;
@@ -3470,24 +3676,15 @@ async function push(){
    }
    msg(tt('글과 그림을 저장하고 있습니다.','Saving text and pictures…'));
    await write('content.json',sha,s,'Update page content',1);
-   base=copy(s);remember(s,Date.now());saved.push('content.json');
+   base=copy(s);clean0=JSON.stringify(s);remember(s,Date.now());saved.push('content.json');
   }
   if(pubsDirty()){
-   msg(tt('대표 논문을 저장하고 있습니다.','Saving selected papers…'));
+   msg(tt('논문 목록을 저장하고 있습니다.','Saving publications…'));
    const {sha,doc}=await read('publications.json');if(!doc)throw 404;
+   if(!same(canon(doc),canon(pubBase)))throw Error(moved);
    const work=PA().getData();
-   for(const g of GROUPS){
-    if(!Array.isArray(doc[g]))throw Error(moved);
-    const prev=new Map((pubBase[g]||[]).map(r=>[r.title,r]));
-    for(const p of work[g]){
-     const before=prev.get(p.title);if(before&&!!before.key===!!p.key)continue;
-     const match=doc[g].filter(r=>r.title===p.title);
-     if(!before){if(match.length)throw Error(moved);doc[g].push(p)}
-     else{if(match.length!==1||!!match[0].key!==!!before.key)throw Error(moved);match[0].key=!!p.key}
-    }
-   }
-   await write('publications.json',sha,doc,'Update selected publications',2);
-   try{PA().setData(doc)}catch{}pubBase=PA().getData();saved.push('publications.json');
+   await write('publications.json',sha,work,'Update publications',2);
+   pubBase=PA().getData();saved.push('publications.json');
   }
   if(labDirty()){
    msg(tt('소식과 구성원을 저장하고 있습니다.','Saving news and members…'));
@@ -3530,6 +3727,9 @@ panel.addEventListener('click',e=>{
  const b=e.target.closest('button[data-p]');if(!b||lock)return;const p=b.dataset.p,n=+b.dataset.n;
  if(p==='close'){panel.hidden=true;return}
  if(p==='help'){help();return}
+ if(p==='linkok'){linkApply();return}
+ if(p==='pubok'){pubApply();return}
+ if(p==='pubdel'){pubDelete();return}
  if(p==='vfile'){fvid.click();return}
  if(p==='vyt'){addYt();return}
  if(p==='auth'){verify();return}
@@ -3538,19 +3738,22 @@ panel.addEventListener('click',e=>{
  if(p==='rt'){const t=snap().text[n];if(t)tmap.delete(t.lang+'|'+t.from);applyAll()}
  else if(p==='ri'){delete cur.images[b.dataset.k];quiet(()=>D.querySelectorAll('[data-cms-img]').forEach(paint))}
  else if(p==='rh'){syncAdded();cur.hidden.splice(n,1);applyAll()}
+ else if(p==='rk'){lmap.delete(b.dataset.k);applyAll()}
  else if(p==='ra'){syncAdded();cur.added.splice(n,1);applyAll()}
- else if(p==='rp'){const x=pubDiff()[n];if(x)star(x.title,x.g==='domestic'?'dom':'intl')}
+ else if(p==='rp'){const x=pubDiff()[n];if(x)undoPub(x)}
  else if(p==='rl'){try{LA().setData(copy(labBase))}catch{}}
  else if(p==='revert'){if(!confirm(tt('저장하지 않은 수정을 모두 버릴까요?','Discard all unsaved changes?')))return;discard()}
  else if(p==='wipe'){if(!confirm(tt('글과 그림 수정을 모두 지우고 원래 페이지로 되돌릴까요? 저장해야 홈페이지에 반영됩니다.','Clear every text and picture change and return to the original page? Save afterwards to publish this.')))return;adopt(EMPTY)}
  changed();listPanel();
 });
+panel.addEventListener('change',e=>{if(e.target.id==='cmsPg')pubKind()});
 bar.addEventListener('click',e=>{
  const c=e.target.closest('button')?.dataset.c;if(!c||lock)return;
  if(c==='list')panel.hidden?listPanel():(panel.hidden=true);
  else if(c==='json')saveJSON();
  else if(c==='gh')ghPanel();
  else if(c==='news'||c==='members')openForm(c);
+ else if(c==='paper'){panel.hidden=true;clearSel();if(!TABKEY[PA()?.getTab()]||D.querySelector('.view.on')?.dataset.view!=='publications')location.hash='#pub-intl';setTimeout(()=>pubForm(TABKEY[PA().getTab()]?PA().getTab():'intl',null),60)}
  else if(c==='quit')stop();
 });
 tip.addEventListener('mousedown',e=>e.preventDefault());
@@ -3559,10 +3762,12 @@ tip.addEventListener('click',e=>{
  if(t==='news'||t==='members')openForm(t);
  else if(t==='up'){const p=sel[0]?.parentElement;if(p)select(group(p))}
  else if(t==='dup')dup();
+ else if(t==='new')dup(true);
  else if(t==='del')del();
  else if(t==='restore')restore();
  else if(t==='pic'){picFor=sel[0];fin.click()}
  else if(t==='vid'){picFor=sel[0];vidPanel()}
+ else if(t==='link')linkPanel();
  else if(t==='picreset')resetPic(sel[0]);
 });
 D.addEventListener('click',e=>{
@@ -3571,7 +3776,9 @@ D.addEventListener('click',e=>{
  const ctl=t.closest('button,select,input,textarea,label,summary');
  if(ctl&&!ctl.closest('#gal'))return;
  if(e.metaKey||e.ctrlKey)return;
+ if(t.closest('[data-cms-nav]'))return;
  e.preventDefault();e.stopPropagation();
+ linkFor=t.closest('a');
  if(t.closest(DATA)){select([t.closest(DATA)]);return}
  const im=t.tagName==='IMG'?t:t.closest('#gal button')&&!t.closest('span')?t.closest('#gal button').querySelector('img'):null;
  if(im&&tagImg(im)){D.activeElement?.blur?.();select([im]);return}
@@ -3618,10 +3825,10 @@ function stop(){
  D.activeElement?.blur?.();clearSel();on=false;R.classList.remove('cms-on');window.onbeforeunload=null;panel.hidden=true;
  quiet(()=>{D.querySelectorAll('[data-cms-u]').forEach(e=>{e.removeAttribute('data-cms-u');e.removeAttribute('contenteditable')});bar.remove();panel.remove();tip.remove();fin.remove();fvid.remove()});
  auth=null;
- watch();stars();
+ watch();stars();quiet(themeSync);
 }
 function discard(){
- if(dirty())adopt(base);
+ if(dirty()){adopt(base);clean0=JSON.stringify(snap())}
  if(pubsDirty())try{PA().setData(copy(pubBase))}catch{}
  if(labDirty())try{LA().setData(copy(labBase))}catch{}
  changed();
@@ -3629,16 +3836,16 @@ function discard(){
 const fromHash=()=>{if(location.hash==='#edit')start()};
 D.addEventListener('keydown',e=>{if(!on&&e.key==='Enter'&&e.target.closest?.('#cmsPanel.gate')){e.preventDefault();verify()}});
 addEventListener('hashchange',fromHash);
-window.steamContent={start,stop,get:snap,set:o=>{adopt(o);base=copy(snap())},dirty:anyDirty};
+window.steamContent={start,stop,get:snap,set:o=>{adopt(o);base=copy(snap());clean0=JSON.stringify(base)},dirty:anyDirty};
 
 /* ---------- load ---------- */
 let cached=null;try{cached=JSON.parse(localStorage.getItem('steam2-content')||'null')}catch{}
 if(cached&&cached.data){cur=norm(cached.data);base=copy(cur)}
-adopt(cur);
+adopt(cur);clean0=JSON.stringify(snap());
 const recent=cached&&Date.now()-(+cached.savedAt||0)<6e5;
 if(!recent&&typeof steamReadJSON==='function')steamReadJSON('content.json').then(o=>{
  if(!o||(on&&dirty()))return;const n=norm(o);
- if(JSON.stringify(n)!==JSON.stringify(base)){base=copy(n);adopt(n)}
+ if(JSON.stringify(n)!==JSON.stringify(base)){base=copy(n);adopt(n);clean0=JSON.stringify(snap())}
  remember(n,0);
 });
 fromHash();
