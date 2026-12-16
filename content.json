@@ -1,6 +1,12 @@
 {
  "version": 1,
- "text": [],
+ "text": [
+  {
+   "lang": "en",
+   "from": "Author, PUURI Industry White Paper (Chapter – Plastic Working)",
+   "to": "Author, PPURI Industry White Paper (Chapter – Plastic Working)"
+  }
+ ],
  "images": {
   "xmxo6llg6cjc": "assets/cms/xmxo6llg6cjc-mxoboya7.jpg",
   "xmxobvg37oph": "assets/cms/xmxobvg37oph-mxobwpr1.jpg",
