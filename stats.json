@@ -1,5 +1,5 @@
 {
-  "citations": 1075,
+  "citations": 1077,
   "h_index": 18,
   "i10_index": 21,
   "counts": {
@@ -7,7 +7,7 @@
     "SCOPUS": 9,
     "KCI": 10
   },
-  "updated": "2026-12-14",
+  "updated": "2026-12-19",
   "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
   "articles": [
     {
@@ -89,6 +89,12 @@
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17911646276558413009"
     },
     {
+      "title": "Incremental Tube Forming Process with a Novel Free Rotating Bearing Tool Tip: Experiment and FE Modeling with Anisotropic Plasticity Model",
+      "year": "2022",
+      "cited_by": 21,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=141525025485377901"
+    },
+    {
       "title": "Ductile fracture predictions in small punch testing of cold-rolled aluminium alloy",
       "year": "2019",
       "cited_by": 21,
@@ -101,22 +107,16 @@
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2741184789447532759"
     },
     {
-      "title": "Incremental Tube Forming Process with a Novel Free Rotating Bearing Tool Tip: Experiment and FE Modeling with Anisotropic Plasticity Model",
+      "title": "Effect of natural aging time on anisotropic plasticity and fracture limit of Al7075 alloy",
       "year": "2022",
-      "cited_by": 20,
-      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=141525025485377901"
+      "cited_by": 19,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6064409285523547489"
     },
     {
       "title": "Recent Developments and Trends in Flexible Forming Technology",
       "year": "2022",
       "cited_by": 18,
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15365450074871153851"
-    },
-    {
-      "title": "Effect of natural aging time on anisotropic plasticity and fracture limit of Al7075 alloy",
-      "year": "2022",
-      "cited_by": 18,
-      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6064409285523547489"
     },
     {
       "title": "Material properties of the nugget zone in resistance spot-welded DP980 steel joint at various strain rates",
@@ -375,7 +375,6 @@
   "unclassified": [
     "AEPA",
     "ICT",
-    "Procedia Manufacturing",
     "WCCM",
     "WCCM XII & APCOM VI"
   ]
