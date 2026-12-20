@@ -1515,6 +1515,7 @@ html.cms-on .cms-yt{cursor:pointer}html.cms-on .cms-yt iframe{pointer-events:non
 #pubs .cms-addrow{display:block;padding:14px 0}
 #pubs .cms-padd{font-size:14px;padding:8px 16px;border-color:#2aa876;color:light-dark(#157a52,#7fe0b4)}
 #cmsPanel .f select{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#cmsPanel .f label small{display:block;margin-top:5px;font-size:12px;line-height:1.5}
 #cmsPanel .f label.chk{display:flex;align-items:center;gap:8px;color:var(--ink)}
 #cmsPanel .f label.chk input{display:inline;width:auto;margin:0}
 #cmsPanel .f [hidden]{display:none}
@@ -2055,6 +2056,9 @@ const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const norm=s=>clean(s).normalize('NFKC').toLowerCase().replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const stable=x=>JSON.parse(JSON.stringify(x));
+const STATUS={press:['게재 예정','In Press'],accepted:['게재 확정','Accepted'],online:['온라인 게재','Online First'],review:['심사 중','Under Review'],planned:['발표 예정','Planned'],invited:['초청 발표','Invited Talk'],keynote:['기조 강연','Keynote']};
+// A record's own status wins; without one the label follows the reference text or the conference date.
+const statusOf=(st,auto)=>{const a=auto?{k:auto,t:STATUS[auto]}:null;if(st==null||st==='')return a;if(st==='none')return null;if(typeof st==='string')return STATUS[st]?{k:st,t:STATUS[st]}:a;if(typeof st==='object'){const k=clean(st.ko),e=clean(st.en);if(k||e)return{k:'custom',t:[k||e,e||k]}}return a};
 const validCount=v=>Number.isSafeInteger(v)&&v>=0;
 const validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
 const doiText=d=>{const v=clean(d).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');return /^10\.\d{4,9}\/[a-z\d._;()/+:\-]+$/i.test(v)?v:''};
@@ -2136,9 +2140,9 @@ function calc(){
   const counts={SCIE:0,SCOPUS:0,KCI:0},seen=new Set();
   const thisMonth=(d=>d.getUTCFullYear()*12+d.getUTCMonth()+1)(new Date(Date.now()+32400000)),monthNo={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
   const ahead=x=>{const found=[...String(x[3]).matchAll(/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b/gi)].map(m=>monthNo[m[1].slice(0,3).toLowerCase()]);return +x[0]*12+(found.length?found[found.length-1]:12)>thisMonth};
-  const confOf=(k,fallback)=>Array.isArray(curated[k])?curated[k].filter(c=>c&&typeof c.title==='string'&&c.title.trim()).map(c=>[c.year,c.title,c.authors||'',c.venue||'']):fallback;
+  const confOf=(k,fallback)=>Array.isArray(curated[k])?curated[k].filter(c=>c&&typeof c.title==='string'&&c.title.trim()).map(c=>[c.year,c.title,c.authors||'',c.venue||'',c.status]):fallback;
   records={intl:[],dom:[],ic:confOf('conferences_international',ICONF).map(confRow),dc:confOf('conferences_domestic',DCONF).map(confRow)};
-  function confRow(x){return{year:+x[0],title:clean(x[1]),authors:clean(x[2]).replace(/\*{2,}/g,'*'),venue:clean(x[3]),conference:true,planned:ahead(x)}}
+  function confRow(x){const st=statusOf(x[4],ahead(x)?'planned':'');return{year:+x[0],title:clean(x[1]),authors:clean(x[2]).replace(/\*{2,}/g,'*'),venue:clean(x[3]),conference:true,st,planned:st?.k==='planned'}}
   function append(p,g,auto=false){
     const title=clean(p.title),id=norm(title);
     if(!id||seen.has(id))return;
@@ -2149,10 +2153,10 @@ function calc(){
     if(tags.includes('KCI'))counts.KCI++;
     const age=validDate(p.first_seen)?Date.now()-(Date.parse(p.first_seen)-9*3600000):Infinity;
     const hit=exact.get(id)||(validCount(p.cited_by)?p:null);
-    const yearVal=Number(p.year);
+    const yearVal=Number(p.year),st=statusOf(p.status,/\bin\s+press\b/i.test(venue)?'press':'');
     records[g].push({title,year:Number.isInteger(yearVal)&&yearVal>1000&&yearVal<3000?yearVal:null,authors:clean(p.authors).replace(/\*{2,}/g,'*'),venue,
       key:p.key===true,auto,news:auto&&age>=0&&age<90*86400000,tags,doi:doiText(p.doi)||doiMap.get(id)||'',
-      cited:hit?.cited_by,link:scholarLink(hit?.link),press:/\bin\s+press\b/i.test(venue),journal:clean(j?.name||'')});
+      cited:hit?.cited_by,link:scholarLink(hit?.link),st,press:st?.k==='press',journal:clean(j?.name||'')});
   }
   for(const g in dictionary)curated[dictionary[g]].forEach(p=>append(p,g));
   if(Array.isArray(stats.new_papers))stats.new_papers.forEach(p=>{if(p?.title&&['intl','dom'].includes(p.group))append(p,p.group,true)});
@@ -2183,7 +2187,7 @@ function render(){
     (canSort&&validDate(stats.updated)?L(' 인용 수는 '+stats.updated+' 기준입니다.',' Citations as of '+stats.updated+'.'):'')+' '+scholar;
   ul.innerHTML=visible.length?visible.map((r,i)=>{
     const badges=[...(r.key?[`<span class="pub-status selected">${L('대표 논문','Selected')}</span>`]:[]),...(r.tags||[]).map(s=>`<span class="pub-type">${s==='SCOPUS'?'Scopus':s}</span>`)];
-    if(r.planned||r.press)badges.push(`<span class="pub-status">${r.planned?L('발표 예정','Planned'):L('게재 예정','In Press')}</span>`);
+    if(r.st)badges.push(`<span class="pub-status">${L(html(r.st.t[0]),html(r.st.t[1]))}</span>`);
     if(r.news)badges.push('<span class="newb">NEW</span>');
     const honor=HONORS[String(r.doi||'').toLowerCase()];
     if(honor)badges.unshift(`<a class="pub-status honor" href="${html(honor.href)}" target="_blank" rel="noopener noreferrer">${L(...honor.t)}</a>`);
@@ -2214,13 +2218,13 @@ function bibtex(r){
     authors.flatMap((v,i,a)=>i%2===0?[v+', '+a[i+1]]:[]).join(' and '):r.authors.replace(/[*†]/g,'').trim();
   const key=bibId(r);
   const fields={author:formatted,title:r.title};
-  if(r.conference){fields.booktitle=r.venue;if(r.planned)fields.note='Planned presentation'}
+  if(r.conference){fields.booktitle=r.venue;if(r.st&&r.st.k!=='custom')fields.note=r.planned?'Planned presentation':r.st.t[1]}
   else{
     const v=r.venue.replace(/\s*\(in press\)/i,'');
     const parts=v.match(/^(.+?),\s*(\d+)(?:\((\d+)\))?(?:,\s*(.+))?$/);
     fields.journal=parts?.[1]||v;
     if(parts){fields.volume=parts[2];fields.number=parts[3];fields.pages=parts[4]}
-    if(r.press)fields.note='In press';
+    if(r.st&&r.st.k!=='custom')fields.note=r.press?'In press':r.st.t[1];
   }
   fields.year=r.year;fields.doi=r.doi;
   const text='@'+(r.conference?'inproceedings':'article')+'{'+key+',\n'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+(k==='title'?'{'+tex(v)+'}':tex(v))+'}').join(',\n')+'\n}\n';
@@ -2316,6 +2320,7 @@ async function refresh(){
 }
 calc();
 window.steamPubs={
+  statuses:STATUS,
   getData:()=>stable(curated),
   setData:d=>{if(!validData(d))throw new TypeError('Invalid publication data');revision++;curated=stable(d);calc()},
   getNewPapers:()=>{
@@ -3201,27 +3206,41 @@ function pubForm(tab,title){
  pubEdit=rec?{tab,title:rec.title,year:rec.year,stored}:null;clearSel();
  const v=x=>esc(rec?rec[x]??'':''),ix=rec&&Array.isArray(rec.index)?(['SCIE','SCOPUS','KCI'].find(x=>rec.index.includes(x))||'auto'):'auto';
  const opt=(val,k2,e2,cur)=>'<option value="'+val+'"'+(val===cur?' selected':'')+'>'+tt(k2,e2)+'</option>';
+ const sraw=rec?rec.status:null,sv=sraw==null||sraw===''?'auto':typeof sraw==='object'?'custom':String(sraw),cst=sraw&&typeof sraw==='object'?sraw:{};
  openPanel('<h3>'+(rec?Lx('논문·발표 수정','Edit entry'):Lx('논문·발표 추가','Add entry'))+'</h3>'+
   '<div class="f"><label>'+Lx('구분','Type')+'<select id="cmsPg"'+(rec?' disabled':'')+'>'+opt('intl','국제 학술지','International journal',tab)+opt('dom','국내 학술지','Domestic journal',tab)+opt('ic','국제 학술대회','International conference',tab)+opt('dc','국내 학술대회','Domestic conference',tab)+'</select></label>'+
   '<label>'+Lx('연도','Year')+'<input id="cmsPy" type="number" min="1900" max="2100" step="1" value="'+(rec?v('year'):new Date().getFullYear())+'"></label>'+
   '<label class="w">'+Lx('제목','Title')+'<input id="cmsPt" value="'+v('title')+'"></label>'+
   '<label class="w">'+Lx('저자 (교신저자 *, 공동 제1저자 †)','Authors (corresponding *, co-first †)')+'<input id="cmsPa" value="'+v('authors')+'" placeholder="Park, N.*, Hong, G."></label>'+
   '<label class="w"><span data-j>'+Lx('학술지, 권(호), 쪽','Journal, volume(issue), pages')+'</span><span data-c>'+Lx('학술대회명, 장소, 연월','Conference, place, month and year')+'</span><input id="cmsPv" value="'+v('venue')+'"></label>'+
+  '<label class="w">'+Lx('상태 표시','Status label')+'<select id="cmsPs" data-v="'+esc(sv)+'"></select><small>'+Lx('자동: 학술지는 서지에 “in press”가 있으면 게재 예정, 학술대회는 개최 전이면 발표 예정으로 표시합니다.','Automatic: a journal entry shows In Press when its reference says “in press”, and a conference shows Planned until it takes place.')+'</small></label>'+
+  '<label data-s hidden>'+Lx('표시 문구 (국문)','Label (Korean)')+'<input id="cmsPsk" value="'+esc(cst.ko)+'"></label>'+
+  '<label data-s hidden>'+Lx('표시 문구 (영문)','Label (English)')+'<input id="cmsPse" value="'+esc(cst.en)+'"></label>'+
   '<label data-j>'+Lx('DOI (선택)','DOI (optional)')+'<input id="cmsPd" spellcheck="false" value="'+v('doi')+'" placeholder="10.1016/…"></label>'+
   '<label data-j>'+Lx('색인 (분류표에 없는 학술지일 때)','Index (for journals not in the lab table)')+'<select id="cmsPi" data-was="'+ix+'">'+opt('auto','자동','Automatic',ix)+opt('SCIE','SCI(E)','SCI(E)',ix)+opt('SCOPUS','Scopus','Scopus',ix)+opt('KCI','KCI','KCI',ix)+'</select></label>'+
   '<label class="w chk" data-j><input type="checkbox" id="cmsPk"'+(rec&&rec.key?' checked':'')+'> '+Lx('대표 논문으로 표시','Show as a selected paper')+'</label></div>'+
   '<p class="msg" id="cmsMsg" role="status" aria-live="polite"></p><div class="acts">'+P('pubok','적용','Apply','pri')+(stored?P('pubdel','이 항목 삭제','Delete this entry'):'')+P('close','닫기','Close')+'</div>');
  pubKind();D.getElementById('cmsPt').focus();
 }
-function pubKind(){const g=D.getElementById('cmsPg');if(!g)return;const conf=isConf(TABKEY[g.value]);panel.querySelectorAll('[data-j]').forEach(e=>e.hidden=conf);panel.querySelectorAll('[data-c]').forEach(e=>e.hidden=!conf)}
+function pubKind(){const g=D.getElementById('cmsPg');if(!g)return;const conf=isConf(TABKEY[g.value]);panel.querySelectorAll('[data-j]').forEach(e=>e.hidden=conf);panel.querySelectorAll('[data-c]').forEach(e=>e.hidden=!conf);
+ const s=D.getElementById('cmsPs');if(!s)return;
+ const all=PA()?.statuses||{},want=s.value||s.dataset.v||'auto',keys=(conf?['planned','invited','keynote']:['press','accepted','online','review']).filter(k=>all[k]);
+ if(all[want]&&!keys.includes(want))keys.push(want);
+ const o=(val,k2,e2)=>'<option value="'+val+'"'+(val===want?' selected':'')+'>'+tt(k2,e2)+'</option>';
+ s.innerHTML=o('auto','자동','Automatic')+o('none','표시 없음','No label')+keys.map(k=>o(k,all[k][0],all[k][1])).join('')+o('custom','직접 입력','Custom text');
+ if(s.value!==want)s.value='auto';pubStat()}
+function pubStat(){const s=D.getElementById('cmsPs');panel.querySelectorAll('[data-s]').forEach(e=>e.hidden=!s||s.value!=='custom')}
 function pubApply(){
  const val=id=>D.getElementById(id).value.trim(),tab=D.getElementById('cmsPg').value,k=TABKEY[tab],conf=isConf(k),year=+val('cmsPy'),title=val('cmsPt'),authors=val('cmsPa'),venue=val('cmsPv');
  if(!title||!authors||!venue||!Number.isInteger(year)||year<1900||year>2100){msg(tt('연도, 제목, 저자, 학술지(학술대회)를 모두 입력하세요.','Enter the year, title, authors and journal (or conference).'),true);return}
+ const sv=D.getElementById('cmsPs').value,sk=val('cmsPsk'),se=val('cmsPse');
+ if(sv==='custom'&&!sk&&!se){msg(tt('직접 입력을 고르면 표시 문구를 적어야 합니다.','Enter the label text for a custom status.'),true);return}
  const d=PA().getData();if(conf)seed(d);const list=d[k];
  const at=pubEdit&&pubEdit.stored?list.findIndex(r=>r.title===pubEdit.title&&(!conf||+r.year===+pubEdit.year)):-1;
  if(!conf&&[...d.international,...d.domestic].some((r,n)=>tnorm(r.title)===tnorm(title)&&!(at>=0&&r===list[at]))){msg(tt('같은 제목의 논문이 이미 있습니다.','A paper with this title already exists.'),true);return}
  const rec=at>=0?list[at]:{};
  rec.year=year;rec.title=title;rec.authors=authors;rec.venue=venue;
+ if(sv==='auto')delete rec.status;else rec.status=sv==='custom'?{ko:sk||se,en:se||sk}:sv;
  if(!conf){
   rec.key=D.getElementById('cmsPk').checked;
   const doi=val('cmsPd').replace(/^https?:\/\/(dx\.)?doi\.org\//i,'');if(doi)rec.doi=doi;else delete rec.doi;
@@ -3920,7 +3939,7 @@ panel.addEventListener('click',e=>{
  else if(p==='wipe'){if(!confirm(tt('글과 그림 수정을 모두 지우고 원래 페이지로 되돌릴까요? 저장해야 홈페이지에 반영됩니다.','Clear every text and picture change and return to the original page? Save afterwards to publish this.')))return;adopt(EMPTY)}
  changed();listPanel();
 });
-panel.addEventListener('change',e=>{if(e.target.id==='cmsPg')pubKind()});
+panel.addEventListener('change',e=>{if(e.target.id==='cmsPg')pubKind();else if(e.target.id==='cmsPs')pubStat()});
 bar.addEventListener('click',e=>{
  const c=e.target.closest('button')?.dataset.c;if(!c||lock)return;
  if(c==='list')panel.hidden?listPanel():(panel.hidden=true);
