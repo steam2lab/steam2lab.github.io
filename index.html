@@ -1520,6 +1520,9 @@ html.cms-on .cms-yt{cursor:pointer}html.cms-on .cms-yt iframe{pointer-events:non
 #cmsPanel .f [hidden]{display:none}
 .cms-addtheme,.cms-addlife{display:block;margin:28px auto 0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:12px 22px;border-radius:999px;border:1px dashed #2aa876;background:none;color:light-dark(#157a52,#7fe0b4)}
 .cms-addtheme:hover,.cms-addlife:hover{background:#2aa87618}
+.cms-addgal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 0}
+.cms-addgal .cms-addlife{margin:0}
+.cms-addgal label{flex-basis:100%;margin:0 0 2px;text-align:center;font-size:13.5px;color:var(--mute)}
 </style>
 <script>
 /* Colour fallback for browsers without light-dark(): pick the light or dark value up front. */
@@ -2463,14 +2466,14 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
  list.forEach((b,i)=>b.dataset.cat=cats[i]);
  let gv='all';
  const gApply=()=>$('gal').querySelectorAll('button').forEach(b=>{const h=gv!=='all'&&b.dataset.cat!==gv;if(b.hidden!==h)b.hidden=h});
- const gSel=makeFilters('galleryTabs',[['all','전체','All'],['model','재료 모델','Material Models'],['test','시험·계측','Testing'],['form','성형·시제품','Forming'],['sim','전산해석','Simulations'],['life','연구실 활동','Lab Activities']],v=>{gv=v;gApply()});
+ const gSel=makeFilters('galleryTabs',[['all','전체','All'],['model','재료 모델','Material Models'],['test','시험·계측','Testing'],['form','성형·시제품','Forming'],['sim','전산해석','Simulations'],['life','연구실 활동','Lab Activities']],v=>{gv=v;gApply();document.dispatchEvent(new CustomEvent('steam-gallery',{detail:v}))});
  const lifeSync=()=>{const tab=$('galleryTabs').querySelector('[data-option="life"]');if(!tab)return;
    const show=document.documentElement.classList.contains('cms-on')||!!$('gal').querySelector('button[data-cat="life"]:not([data-cms-hidden])');
    if(tab.hidden===show)tab.hidden=!show;if(!show&&gv==='life')gSel('all')};
  lifeSync();
  new MutationObserver(()=>{lifeSync();gApply()}).observe($('gal'),{childList:true,subtree:true,attributes:true,attributeFilter:['data-cms-hidden','data-cat']});
  new MutationObserver(lifeSync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- window.steamGallery={select:gSel};
+ window.steamGallery={select:gSel,current:()=>gv};
  const detail=[...document.querySelectorAll('#themesDetail figure img')];
  for(const im of detail){im.tabIndex=0;im.setAttribute('role','button');im.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();im.click()}}}
  let items=[],current=0;
@@ -3396,19 +3399,27 @@ function addTheme(){
 D.getElementById('themesDetail')?.addEventListener('click',e=>{if(on&&e.target.closest('.cms-addtheme'))addTheme()});
 const LIFEPH='data:image/png;base64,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';
 function lifeBtn(){
- quiet(()=>{D.querySelector('.cms-addlife')?.remove();const gal=D.getElementById('gal');
-  if(on&&gal){const b=D.createElement('button');b.type='button';b.className='cms-addlife';b.innerHTML=Lx('＋ 연구실 활동 사진 추가','＋ Add a lab activity photo');gal.after(b)}});
+ quiet(()=>{D.querySelector('.cms-addgal')?.remove();const gal=D.getElementById('gal');
+  if(!on||!gal)return;
+  const tabs=[...D.querySelectorAll('#galleryTabs [data-option]')].filter(t=>t.dataset.option!=='all'),now=window.steamGallery?.current?.()||'all';
+  const box=D.createElement('div');box.className='cms-addgal';
+  const mk=(t,single)=>'<button type="button" class="cms-addlife" data-cat="'+esc(t.dataset.option)+'">'+(single?Lx('＋ ','＋ Add to ')+t.innerHTML+Lx(' 사진 추가',''):'＋ '+t.innerHTML)+'</button>';
+  const one=tabs.find(t=>t.dataset.option===now);
+  box.innerHTML=one?mk(one,true):'<label>'+Lx('사진을 추가할 분류를 고르세요','Choose a category for the new photo')+'</label>'+tabs.map(t=>mk(t,false)).join('');
+  gal.after(box)});
 }
-function addLife(){
+D.addEventListener('steam-gallery',()=>{if(on)lifeBtn()});
+function addLife(cat){
+ if(!/^[a-z]+$/.test(cat||''))cat='life';
  const gal=D.getElementById('gal');if(!gal||!gal.lastElementChild)return;
  quiet(()=>{
   const nk=newId('x');cur.images[nk]=LIFEPH;
-  const a={id:newId('a'),after:'@gallery',html:'<button type="button" data-cat="life"><img data-cms-img="'+nk+'" alt="" loading="lazy"><span><span lang="ko">내용 입력</span><span lang="en">Enter text</span></span></button>'};
-  cur.added.push(a);const nodes=plant(gal.lastElementChild,a);window.steamGallery?.select('life');select(nodes);nodes[0].scrollIntoView({block:'center'});
+  const a={id:newId('a'),after:'@gallery',html:'<button type="button" data-cat="'+cat+'"><img data-cms-img="'+nk+'" alt="" loading="lazy"><span><span lang="ko">내용 입력</span><span lang="en">Enter text</span></span></button>'};
+  cur.added.push(a);const nodes=plant(gal.lastElementChild,a);if(window.steamGallery?.current?.()!=='all'&&window.steamGallery?.current?.()!==cat)window.steamGallery.select(cat);select(nodes);nodes[0].scrollIntoView({block:'center'});
  });
  watch();changed();
 }
-D.addEventListener('click',e=>{if(on&&e.target instanceof Element&&e.target.closest('.cms-addlife'))addLife()});
+D.addEventListener('click',e=>{const b=on&&e.target instanceof Element&&e.target.closest('.cms-addlife');if(b)addLife(b.dataset.cat)});
 function patSync(){
  const a=D.querySelectorAll('#patPane .pat b'),k=D.querySelectorAll('.kpiwrap .kg:not(.sch) b[data-k]:not([data-stat])');
  if(a.length<2||k.length<2)return;
@@ -3723,7 +3734,7 @@ function help(){
  openPanel('<h3>'+Lx('페이지를 바로 고칩니다','Edit the page directly')+'</h3><p>'+
   Lx('글을 누르면 그 자리에서 고칠 수 있고, 그림을 누르면 다른 그림으로 바꿀 수 있습니다. 항목을 누르면 나오는 단추로 복제(추가)하거나 삭제합니다. 지금 보이는 언어의 글만 바뀌므로 영문은 EN으로 바꾼 뒤 고치세요. 링크는 Ctrl(⌘)을 누른 채 누르면 이동합니다.',
      'Click text to edit it in place, and click a picture to replace it. Click an item to get buttons for duplicating (adding) or deleting it. Only the language on screen changes, so switch to KO to edit the Korean text. Hold Ctrl (⌘) while clicking to follow a link.')+'</p><p>'+
-  Lx('새 항목은 “＋ 새 항목”(빈 틀) 또는 “복제”(내용 복사)로 추가합니다. 링크가 걸린 글을 누르면 “링크 수정”으로 주소를 바꿀 수 있고, 연구 분야 화면 맨 아래의 “＋ 연구 테마 추가”로 새 테마를, 갤러리 맨 아래의 “＋ 연구실 활동 사진 추가”로 활동 사진을 넣습니다. 논문·학술대회 발표는 연구 성과 목록의 추가·수정·★ 단추로, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Add items with “＋ New item” (empty frame) or “Duplicate” (copy with content). Click linked text and choose “Edit link” to change its address, use “＋ Add a research theme” at the bottom of the Research screen for a new theme, and “＋ Add a lab activity photo” at the bottom of the Gallery for activity photos. Manage papers and conference talks with the Add, Edit and ★ buttons in the publication list, and news and members with the buttons on the bar below.')+'</p><p>'+
+  Lx('새 항목은 “＋ 새 항목”(빈 틀) 또는 “복제”(내용 복사)로 추가합니다. 링크가 걸린 글을 누르면 “링크 수정”으로 주소를 바꿀 수 있고, 연구 분야 화면 맨 아래의 “＋ 연구 테마 추가”로 새 테마를, 갤러리 맨 아래의 추가 단추로 분류별 사진을 넣습니다(분류 탭을 고르면 그 분류에, “전체”에서는 분류를 골라 추가). 논문·학술대회 발표는 연구 성과 목록의 추가·수정·★ 단추로, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Add items with “＋ New item” (empty frame) or “Duplicate” (copy with content). Click linked text and choose “Edit link” to change its address, use “＋ Add a research theme” at the bottom of the Research screen for a new theme, and the add buttons at the bottom of the Gallery for a photo in any category (the selected tab’s category, or pick one under “All”). Manage papers and conference talks with the Add, Edit and ★ buttons in the publication list, and news and members with the buttons on the bar below.')+'</p><p>'+
   Lx('고친 내용은 저장하기 전까지 이 화면에서만 보입니다. “GitHub에 저장”을 누르면 모두 한 번에 홈페이지에 반영됩니다.','Changes stay on this screen until saved. “Save to GitHub” publishes all of them to the website at once.')+'</p><div class="acts">'+P('close','확인','OK','pri')+'</div>');
 }
 function listPanel(){
