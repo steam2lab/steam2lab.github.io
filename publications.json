@@ -406,5 +406,586 @@
       "key": false,
       "doi": "10.5228/KSTP.24.3.176"
     }
+  ],
+  "conferences_international": [
+    {
+      "year": 2027,
+      "title": "Subzero Formability of AA6061-T6: Experimental Characterization and Theoretical Prediction",
+      "authors": "Zhao, Y.†, Park, N.†, Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Lee, J.*, Hong, S.-T.*",
+      "venue": "The 8th International Conference on Materials Science and Manufacturing Engineering, Tianjin, China, April, 2027",
+      "status": "planned"
+    },
+    {
+      "year": 2027,
+      "title": "Integrated process development and finite element analysis for three-dimensional digital flexible sheet metal forming",
+      "authors": "Park, N.*, Choi, H.",
+      "venue": "The 22nd International Conference on Experimental Mechanics (ICEM 2027), Palermo, Italy, July, 2027"
+    },
+    {
+      "year": 2027,
+      "title": "A ductile fracture model for extruded aluminum alloys incorporating temperature, strain rate, loading path, and anisotropy",
+      "authors": "Choi, H.*, Park, N.",
+      "venue": "The 22nd International Conference on Experimental Mechanics (ICEM 2027), Palermo, Italy, July, 2027"
+    },
+    {
+      "year": 2027,
+      "title": "Three-dimensional digital flexible forming of sheet metal for personalized, low-volume manufacturing",
+      "authors": "Park, N.*, Choi, H.",
+      "venue": "The 17th International Conference on Precision Engineering and Sustainable Manufacturing (PRESM 2027), Sapporo, Japan, June-July, 2027"
+    },
+    {
+      "year": 2026,
+      "title": "Exploring a digital image correlation approach to estimate Young's modulus degradation from a single uniaxial tensile test",
+      "authors": "Kim, Y.*, Lee, S.-Y., Kwon, J.B., Ha, Y., Park, N.",
+      "venue": "The ICEM-iDICs Joint Conference 2026 (ICEM-iDICs 2026), Ho Chi Minh City, Vietnam, November, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Study of dynamic strain aging in AH36 shipbuilding steel for high-temperature, high-rate constitutive modeling",
+      "authors": "Kwon, J.B.*, Kim, Y., Lee, S.-Y., Ha, Y., Park, N.",
+      "venue": "The ICEM-iDICs Joint Conference 2026 (ICEM-iDICs 2026), Ho Chi Minh City, Vietnam, November, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Suppression of wall thinning and improvement of surface integrity in stretch-bent AA6061-T6 tubes via localized subzero cooling",
+      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Park, N., Lee, J., Hong, S.-T.*",
+      "venue": "The 15th International Conference on the Technology of Plasticity 2026 (ICTP 2026), Jeju, South Korea, October, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Sub-Zero and Cryogenic Deformation and Microstructural Mechanisms of AA6061-T6",
+      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
+      "venue": "The International Conference on Precision Engineering and Sustainable Manufacturing 2026 (PRESM 2026), Marina Bay Sands EXPO, Singapore, June, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Rate- and Temperature-dependent Failure under Varied Stress States",
+      "authors": "Kwon, J.*, Kim, Y., Lee, S.-Y., Ha, Y., Park, N.",
+      "venue": "The 14th Asia Conference on Mechanical and Materials Engineering 2026 (ACMME 2026), Osaka, Japan, June, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Cryogenic Deformation Behavior and Microstructural Mechanisms in AA6061–T6",
+      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
+      "venue": "The International Conference on Plasticity, Damage, and Fracture 2026 (ICPDF 2026), Geelong, Australia, Jan, 2026"
+    },
+    {
+      "year": 2025,
+      "title": "Plastic deformation of ultra-thin commercially pure titanium sheets under equi-biaxial tension loading",
+      "authors": "Hou, Y.*, Trask, M., Korkolis, Y.P., Min, J., Park, N., Tekkaya, A.E.",
+      "venue": "The 13th International Conference and Workshop on Numerical Simulation of 3D Sheet Metal Forming Processes (NUMISHEET 2025), Munich, Germany, July, 2025"
+    },
+    {
+      "year": 2025,
+      "title": "Strain rate-dependent distortional hardening model and its application to high speed U-draw bending test",
+      "authors": "Choi, H.*, Yoon, J., Park, N.",
+      "venue": "The 13th International Conference and Workshop on Numerical Simulation of 3D Sheet Metal Forming Processes (NUMISHEET 2025), Munich, Germany, July, 2025"
+    },
+    {
+      "year": 2025,
+      "title": "Development of 3D digital flexible metal sheet forming technology for future mass customization",
+      "authors": "Youn, H.W., Park, M.J., Oh, H.J., and Park, N.*",
+      "venue": "The 6th International Conference on Manufacturing Process Technology (ICMPT 2025), Bali, Indonesia, February, 2025"
+    },
+    {
+      "year": 2024,
+      "title": "Prediction of springback in 3d cnc tube bending considering roll forming history",
+      "authors": "Jung, G.W., Kim, M.S., Kim, M., Lee, J.S., Cho, S.M., Kim, G.H., and Park, N.*",
+      "venue": "The 11th International Conference on Tube Hydroforming (TUBEHYDRO 2024), Incheon, Korea, November, 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Comparative analysis of hardening models for accurate springback prediction in dp980 seat rail roll forming",
+      "authors": "Jung, S.H., Lee, J.S., and Park, N.*",
+      "venue": "The 11th International Conference on Tube Hydroforming (TUBEHYDRO 2024), Incheon, Korea, November, 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Design of the multi-stage sheet metal forming process for manufacturing the aluminum torque rod assembly by using the hemming method",
+      "authors": "Bae, G.H., Song, J.H., Lee, J.S., Seo, Y.H., Park, N., Kim, M., and Kim, I.B.",
+      "venue": "The 17th International Conference on Advanced Computational Engineering and Experimenting (ACEX 2024), Barcelona, Spain, July, 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Evaluation of deformation characteristics of high-strength tubular bars and die movements in two-way symmetric bending of automobile stabilizers",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The 17th International Conference on Advanced Computational Engineering and Experimenting (ACEX 2024), Barcelona, Spain, July, 2024"
+    },
+    {
+      "year": 2024,
+      "title": "A novel approach to sharp edge forming: Integrating press and incremental forming processes",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The 17th International Conference on Advanced Computational Engineering and Experimenting (ACEX 2024), Barcelona, Spain, July, 2024"
+    },
+    {
+      "year": 2024,
+      "title": "A novel strategy for improving part geometric accuracy and surface quality in two-point incremental sheet forming",
+      "authors": "Park, N.* and Youn, H.W.",
+      "venue": "The 43rd International Deep-Drawing Research Group Conference (IDDRG 2024), Melbourne, Australia, March, 2024. (Organizer of Mini-Symposium on “Flexible Metal Forming Technology”)"
+    },
+    {
+      "year": 2023,
+      "title": "Deformation characteristic of vacuum-assisted incremental sheet forming considering multi-tool paths during forming processes",
+      "authors": "Youn, H.W., Lee, C.W., Kim, M., Lee, J.S., Huh, H., and Park, N.*",
+      "venue": "The 14th International Conference on the Technology of Plasticity (ICTP 2023), Cannes, France, Sept., 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Prediction of springback and cross-sectional profile of high-strength tube bars for automobile stabilizers using numerical simulation and artificial neural network",
+      "authors": "Youn, H.W., Lee, J.S., and Park, N.*",
+      "venue": "The 17th European Congress and Exhibition on Advanced Materials and Processes (FEMS EUROMAT 2023), Frankfurt, Germany, Sept., 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Enhancing geometry accuracy in die-less incremental sheet forming process with elastomeric materials and movable support modules",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The 17th European Congress and Exhibition on Advanced Materials and Processes (FEMS EUROMAT 2023), Frankfurt, Germany, Sept., 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Die-less incremental sheet forming using a movable stage with an elastomer",
+      "authors": "Park, N.* and Youn, H.W.",
+      "venue": "The 31st International Materials Research Congress (IMRC 2023), Cancun, Mexico, Aug., 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Study on computational time and die design for threading rolling process of a 1.6 GPa automobile fastener by finite element analysis",
+      "authors": "Jung, S.H., Kim, M., Park, N., Bae, G., Song, J.H., Choi, S.O., and Lee, J.S.*",
+      "venue": "The 14th International Conference on Numerical Methods in Industrial Forming Processes (NUMIFORM 2023), Krakow, Poland, June, 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Deformation prediction of titanium alloy in incremental sheet forming with anisotropic and asymmetric yield function",
+      "authors": "Kim, M. and Park, N.*",
+      "venue": "The 42nd International Deep Drawing Research Group Conference (IDDRG 2023), Lulea, Sweden, June, 2023"
+    },
+    {
+      "year": 2022,
+      "title": "Investigation on tube end forming behaviour of STS430 0.7t sheet based on two-point incremental forming process",
+      "authors": "Lee, H.R., Park, N.*, Song, J.H., Lee, H.J., Jung, S.H., and Seong, D.Y.",
+      "venue": "The 23rd International Conference on Advances in Materials and Processing Technology (AMPT 2022), Portoroz, Slovenia, Oct., 2022"
+    },
+    {
+      "year": 2022,
+      "title": "Modeling of the anisotropic evolution of yield surface based on non-associated flow rule",
+      "authors": "Park, N., Bae, G., Song, J.H., Lee, J.S., Stoughton, T.B., and Yoon, J.W.*",
+      "venue": "The 12th International Conference and Workshop on Numerical Simulation of 3D Sheet Metal Forming Processes (NUMISHEET 2022), Toronto, Ontario, Canada, July, 2022; and manuscript published in The Minerals, Metals & Materials Series, pp. 355–364 (Virtual)"
+    },
+    {
+      "year": 2022,
+      "title": "Design guideline of the bolt hole based on the parametric formability analysis",
+      "authors": "Jang, I.J., Bae, G.*, Song, J.H., Park, N., Lee, J.S., Jung, S.H., and Lee, H.J.",
+      "venue": "The 12th International Conference and Workshop on Numerical Simulation of 3D Sheet Metal Forming Processes (NUMISHEET 2022), Toronto, Ontario, Canada, July, 2022; and manuscript published in The Minerals, Metals & Materials Series, pp. 841–847 (Virtual)"
+    },
+    {
+      "year": 2021,
+      "title": "Tube end forming by single point incremental forming: An experiment and numerical simulation",
+      "authors": "Lee, H.R., Bae, G., Song, J.H., Lee, M.G., Jung, C.Y., and Park, N.*",
+      "venue": "The International symposium on technology of plasticity for celebrating KSTP’s 30 years anniversary (IS-KSTP 2021), Busan, South Korea, Nov., 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Numerical investigation on the flow drill screw (FDS) joining of multi-material based on the coupled Eulerian‒Lagrangian (CEL) Method",
+      "authors": "Kim, S.H., Song, J.H., Bae, G., Nam, S.W., and Park, N.*",
+      "venue": "The International symposium on technology of plasticity for celebrating KSTP’s 30 years anniversary (IS-KSTP 2021), Busan, South Korea, Nov., 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Evaluation of deformation for Ti6Al4V in incremental sheet forming based on asymmetric yield function",
+      "authors": "Kim, M., Lee, H.R., Jang, I.J., Song, J.H., Bae, G., and Park, N.*",
+      "venue": "The International symposium on technology of plasticity for celebrating KSTP’s 30 years anniversary (IS-KSTP 2021), Busan, South Korea, Nov., 2021"
+    },
+    {
+      "year": 2020,
+      "title": "Enhancement of edge crack predictability for automotive high-strength thick steel sheets considering the pressure effect",
+      "authors": "Bae, G., Park, N., Song, J.H., Lee, J.S., Jang, I.J., and Park, K.Y.",
+      "venue": "The 39th International Deep Drawing Research Group annual conference (IDDRG 2020), Busan, South Korea (held online), October, 2020; and manuscript published in IOP Conference Series: Materials Science and Engineering, Vol. 967, 012043"
+    },
+    {
+      "year": 2020,
+      "title": "Evaluation of Sliding Wear Behaviour for STD11 Coated with TiCN Using the Pin-on-Disk Test",
+      "authors": "Bang, J.H., Song, J.H., Bae, G., Park, N., Choi, S.O., Lee, M.G., and Kim, H.G.",
+      "venue": "The 39th International Deep Drawing Research Group annual conference (IDDRG 2020), Busan, South Korea (held online), October, 2020; and manuscript published in IOP Conference Series: Materials Science and Engineering, Vol. 967, 012061"
+    },
+    {
+      "year": 2020,
+      "title": "Evaluation of the effect of ram speed for extrusion of Al6063 based on ALE-based finite element analysis of L-shaped sample",
+      "authors": "Park, N.*, Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Jung, S.H., Choi, S.O, Lee, H.J., and Sung, H.M.",
+      "venue": "The 18th International Conference on Metal Forming (Metal Forming 2020), Krakow, Poland, Sept., 2020; and manuscript published in Procedia Manufacturing, Vol. 50, 673–676 (Virtual)"
+    },
+    {
+      "year": 2020,
+      "title": "Stretch-bending crack simulation for advanced high-strength thick steel sheets considering the contact pressure effect",
+      "authors": "Bae, G.*, Park, N., Song, J.H., Lee, J.S., Jang, I.J., Park, K.Y., Seo, Y.H., and Oh, K.S.",
+      "venue": "The 18th International Conference on Metal Forming (Metal Forming 2020), Krakow, Poland, Sept., 2020; and manuscript published in Procedia Manufacturing, Vol. 50, 574–578 (Virtual)"
+    },
+    {
+      "year": 2019,
+      "title": "Design of the w-temper forming process considering the pre-strain effect on the aging behavior of Al7075 alloy",
+      "authors": "Jung, S.H., Park, J., Kim, Y.B., Song, J.H., Park, N., and Lee, J.S.",
+      "venue": "European Congress and Exhibition on Advanced Materials and Processes (EUROMAT 2019), Stockholm, Sweden, September, 2019"
+    },
+    {
+      "year": 2019,
+      "title": "A study on roll formability of metal sheets for auto-body parts",
+      "authors": "Lee, J.S., Park, J.Y., Park, N., Bae, G., Song, J.H., and Choi, S.O.*",
+      "venue": "The 13th international conference on advanced computational engineering and experimenting (ACEX 2019), Athens, Greece, July, 2019"
+    },
+    {
+      "year": 2019,
+      "title": "A new approach for advanced plasticity and fracture modelling",
+      "authors": "Park, N., Stoughton, T.B., and Yoon, J.W.*",
+      "venue": "The 38th IDDRG Conference - Forming 4.0: Big Data - Smart Solutions (IDDRG 2019), Enschede, Netherlands, June, 2019; and manuscript published in IOP Conference Series: Materials Science and Engineering, Vol. 651, 012097"
+    },
+    {
+      "year": 2018,
+      "title": "Advanced plasticity and fracture modelling",
+      "authors": "Park, N., Stoughton, T.B., and Yoon, J.W.*",
+      "venue": "Invited talk at Industrial Fracture Consortium Meeting (MIT), Boston, USA, November 14, 2018"
+    },
+    {
+      "year": 2017,
+      "title": "Prediction of fracture initiation in square cup drawing of DP980 using an anisotropic ductile fracture criterion",
+      "authors": "Park, N., Huh, H.*, and Yoon, J.W.",
+      "venue": "The 36th IDDRG Conference: Materials modelling and testing for sheet metal forming (IDDRG 2017), Munich, Germany, July 2017; and manuscript published in Journal of Physics: Conference Series, Vol. 896, 012111"
+    },
+    {
+      "year": 2016,
+      "title": "A method for evaluation of tensile properties of a nugget zone in a spot-welded joint considering the strain rate",
+      "authors": "Park, N., Huh, H.*, and Park, M.",
+      "venue": "The 13th Asia-Pacific Symposium on Engineering Plasticity and its Application (AEPA 2016), Hiroshima, Japan, December 2016"
+    },
+    {
+      "year": 2016,
+      "title": "Fracture prediction in sheet metal forming of advanced high-strength steels",
+      "authors": "Huh, H.*, Lim, S.J., Park, N., Joo, G.S., Seo, M.H., Kang, Y.S., and Lou, Y.",
+      "venue": "The 13th Asia-Pacific Symposium on Engineering Plasticity and its Application (AEPA 2016), Hiroshima, Japan, December 2016"
+    },
+    {
+      "year": 2016,
+      "title": "Prediction of the onset of fracture of DP980 steel 1.2t under typical loading conditions based on associated and non-associated flow rules",
+      "authors": "Park, N. and Huh, H.*",
+      "venue": "World Congresses on Computational Mechanics XII (WCCM 2016), Seoul, South Korea, July 2016"
+    },
+    {
+      "year": 2016,
+      "title": "Tensile properties of auto-body plastic with various strain rates for FEM by using the DIC method and the force equilibrium grid method",
+      "authors": "Yoo, J., Huh, H.*, and Park, N.",
+      "venue": "World Congresses on Computational Mechanics XII (WCCM 2016), Seoul, South Korea, July 2016"
+    },
+    {
+      "year": 2016,
+      "title": "Evaluation of tensile properties of heat-treated AISI4340 steel at various strain rates",
+      "authors": "Park, N., Lim, S.J., and Huh, H.*",
+      "venue": "The 17th International Conference on Experimental Mechanics (ICEM 2016), Rhodes, Greece, July 2016"
+    },
+    {
+      "year": 2016,
+      "title": "Fracture-based forming limit criteria for anisotropic materials in sheet metal forming",
+      "authors": "Park, N., Huh, H.*, and Lim, S.J.",
+      "venue": "International Symposium on Plasticity 2016, Big Island, USA, January 2016"
+    },
+    {
+      "year": 2014,
+      "title": "Prediction of fracture strains for DP980 steel sheets using a modified Lou−Huh ductile fracture criterion",
+      "authors": "Park, N. and Huh, H.*",
+      "venue": "The 12th Asia-Pacific Conference on Engineering Plasticity and its Application (AEPA 2014), Kaohsiung, Taiwan, September 2014; and manuscript published in Key Engineering Materials, Vol. 626, pp. 347–352, 2015"
+    },
+    {
+      "year": 2014,
+      "title": "Prediction of deformation behavior of PBX simulant in a warhead during high speed crash",
+      "authors": "Park, N., Huh, H.*, Park, C.H., and Park, J.S.",
+      "venue": "The 45th International Annual Conference on the Fraunhofer ICT: Energetic Materials, Karlsruhe, Germany, June 2014"
+    },
+    {
+      "year": 2014,
+      "title": "Optimization of combined deep drawing and electromagnetic corner fill process of DP980 steel sheet",
+      "authors": "Choi, M.K., Huh, H.*, Park, N., Jung, C.G., and Nam, J.B.",
+      "venue": "International Conference on High Speed Forming 2014 (ICHSF 2014), Daejeon, South Korea, May 2014"
+    },
+    {
+      "year": 2014,
+      "title": "Anisotropy effect on the stress-based fracture forming limit diagram using a modified Lou−Huh ductile fracture criterion",
+      "authors": "Park, N. and Huh, H.*",
+      "venue": "The 9th International Conference and Workshop on Numerical Simulation of 3D Sheet Metal Forming Processes (NUMISHEET 2014), Melbourne, Australia, January 2014"
+    },
+    {
+      "year": 2013,
+      "title": "Anisotropy effect on the fracture model of DP980 sheets considering the change of loading path",
+      "authors": "Park, N., Huh, H.*, Ahn, K.H., and Lim, S.J.",
+      "venue": "The 6th International Conference on Tube Hydroforming (TUBEHYDRO 2013), Jeju, South Korea, August 2013"
+    }
+  ],
+  "conferences_domestic": [
+    {
+      "year": 2024,
+      "title": "Development of 3D digital flexible metal sheet forming technology for future mass customization",
+      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., Park, N.*",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, November 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Development of a thermal module for 3D digital sheet metal printing process for forming titanium cranial implants",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, October 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Forming process design for overcoming forming limits through numerical analysis-based draw-in control utilizing multi-stage blank holding force control",
+      "authors": "Lee, J.H., Kim, T.H., Lee, S.O., Song, J.H., Lee, J.S., Park, N., Kim, M., Bae, G.H.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, October 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Development of roll forming history mapping technology for advanced 3D CNC tube bending process design",
+      "authors": "Jung, G.W., Kim, M.S., Kim, M., Lee, J.S., Cho, S.M., Kim, G.H., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, October 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Development of a heat-assisted incremental forming process for forming titanium cranial implants",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Precision Engineering (KSPE) Spring Meeting, Jeju, South Korea, May 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Development of an Advanced Incremental Sheet Forming Process for Sharp Edge Forming",
+      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Enhancement of Surface Quality in Sheet Metal 3D Printing through Incremental Sheet Forming Processes",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Institute of Metals and Materials (KIM) Spring Meeting, Changwon, South Korea, April 2024"
+    },
+    {
+      "year": 2023,
+      "title": "Feasibility study of manufacturing hat stiffener from CFRTP/Ti fiber metal laminate using incremental sheet forming",
+      "authors": "Choi, H., Youn, H.W., Park, N., and Kim, D.*",
+      "venue": "The Korean Society of Die & Mold Engineering (KSDME) Fall Meeting, Boryeong, South Korea, Nov. 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Sheet metal 3d printing for improved shape accuracy of products with complex curved surfaces",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Prediction of springback and cross-sectional profile of high-strength tube bars for automobile stabilizers using numerical simulation and artificial neural network",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Deformation characteristics of materials according to the surface treatment in incremental sheet forming processes",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Institute of Metals and Materials (KIM) Fall Meeting, Gangneung, South Korea, Oct. 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Drawing quality prediction using the Siamese deep neural network",
+      "authors": "Jang, I.J., Song, J.H., Lee, J.S., Park, N., Lee, S., Nam, S.W., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Gangneung, South Korea, May 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Novel incremental sheet forming process in aid of a movable support stage with an elastomer",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Gangneung, South Korea, May 2023"
+    },
+    {
+      "year": 2023,
+      "title": "Deformation characteristics of a scaled outer car door panel in vacuum-assisted incremental sheet forming",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Institute of Metals and Materials (KIM) Spring Meeting, Changwon, South Korea, April 2023"
+    },
+    {
+      "year": 2022,
+      "title": "Analysis of deformation characteristics of automotive door panel products with vacuum-assisted incremental sheet forming",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, Dec. 2022"
+    },
+    {
+      "year": 2022,
+      "title": "Study of element effect on incremental tube forming fe simulation",
+      "authors": "Lee, H.R., Lee, M.G., and Park, N.*",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, Nov. 2022"
+    },
+    {
+      "year": 2022,
+      "title": "Prediction of hardening behavior for sheet metals based on artificial neural network",
+      "authors": "Kim, M., Bae, G., Park, N., and Song, J.H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2022"
+    },
+    {
+      "year": 2022,
+      "title": "Effect of natural aging on the variation of mechanical properties and Portevin–Le Châtelier effect on Al7075 alloy sheet",
+      "authors": "Jung, S.H., Lee, J.S., Kim, M., Bae, G., Song, J.H., Nam, S.W., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2022"
+    },
+    {
+      "year": 2021,
+      "title": "A study of press forming defect detection method using recurrence plot",
+      "authors": "Jang, I.J., Song, J.H., Lee, J.S., Park, N., Lee, S., Nam, S.W., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Improvement of crash performance for front side assembly through application of tailored tempering/cladding",
+      "authors": "Bang, J.H., Song, J.H., Bae, G.*, Lee, J.S., Park, N., Lee, M.G., and Nam, S.W.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Analysis on the oxidization surface of the uncoated boron steel sheet for hot stamping by controlling the atmosphere condition",
+      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., and Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Numerical investigation on the mechanical characteristic of multi-material connections by flow drill screws",
+      "authors": "Kim, S.H., Song, J.H., Bae, G., and Park, N.*",
+      "venue": "The Korean Welding and Joining Society (KWJS) Fall Meeting, Changwon, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Analysis on the high temperature tensile properties of 1.8gpa hot stamping boron steel sheet",
+      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., and Lee, J.H.",
+      "venue": "The Corrosion Science Society of Korea (CSSK) Spring Meeting, Kyungju, South Korea, June 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Cold forming process design of front side inner part for applying 1.5gpa grade martensitic steel sheet",
+      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., Nam, S.W., and Jung, C.Y.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Evaluation of oxide layer according to the atmosphere condition of un-coated boron steel sheet for hot stamping",
+      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., and Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "FE-Simulation to predict wear of PVD CrN-coated tools in the sheet metal forming process of TRIP1180",
+      "authors": "Bang, J.H., Song, J.H.*, Bae, G.H., Park, N., Lee, M.G., Kim, H.G., and Nam, S.W.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Numerical investigation on the single point incremental forming of a truncated cone based on an evolving non-associated Hill’s 48 plastic flow of Al6014-T4 alloy",
+      "authors": "Lee, H.R., Song, J.H., Bae, G., Lee, J.S., Lee, M.G., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Numerical investigation on the quality of the Multi-Material Self-Piercing Rivet (SPR) Joining including CFRP",
+      "authors": "Kim, S.H., Song, J.H., Bae, G., Lee, J.S., Choi, S.O., Lee, J.H., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Cup drawing process monitoring using bolt-type piezo sensor",
+      "authors": "Jang, I.J., Song, J.H., Lee, J.S., Park, N., Seo, M.H., Nam, S.W., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Microstructural observation on the defect generation of the white line during a hot extrusion process of Al6063 alloy",
+      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, H.J., Sung, H.M., and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2020,
+      "title": "Design guideline development of the screw hole using response surface methodology",
+      "authors": "Jang, I.J., Bae, G.*, Song, J.H., Lee, J.S., Park, N., Choi, S.O., Jeong, S.W., Lee, H.J.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, October 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Quantitative evaluation of experiment-based wear behaviors for CrN coated tool with PVD method in sheet metal forming process of TRIP1180",
+      "authors": "Bang, J.H., Song, J.H.*, Bae, G., Park, N., Lee, M.G., Kim, H.G.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 99, October 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Numerical prediction of the flow drill screw driving process based on the CEL- and SPH-FE modeling techniques",
+      "authors": "Kim, S.H., Song, J.H., Bae, G., Choi, S.O., Choi, J.M., Kwak, H.M., Kim, J.H., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 64, October 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Modeling and numerical analysis of a hot extrusion process considering the strain rate- and temperature-dependent hardening response",
+      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, S., Lee, H.J., Sung, H.M., and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 65, October 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Evaluation of bolt-hole formability based on the parametric analysis",
+      "authors": "Jang, I.J., Bae, G.*, Song, J.H., Lee, J.S., Park, N., Choi, S.O., Jeong, S.H., and Lee, H.J.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 80, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Study on laser process conditions to improve the hardness of deposited tool steel by 3D printing process",
+      "authors": "Oh, M.C., Park, N., Bae, G., Lee, J.S., Kim, Y.B., Seo, J.D., and Song, J.H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 55, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Quantitative evaluation of experiment-based tool wear behaviors in sheet metal forming process of TRIP1180",
+      "authors": "Bang, J.H., Song, J.H.*, Bae, G., Park, N., Lee, M.G., Kim, H.G., and Jung, C.Y.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 84, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Numerical modeling and experimental validation of the multi-material Self-Piercing Rivet (SPR) joining including CFRP",
+      "authors": "Kim, S.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Park, Y.D., Jung, C.Y., and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, June 2020"
+    },
+    {
+      "year": 2019,
+      "title": "Evaluation of multi-material SPR joint quality using FEM",
+      "authors": "Park, K.Y., Park, N., Noh, W., Jung, C.Y., and Song, J.H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 102, October 2019"
+    },
+    {
+      "year": 2016,
+      "title": "Modeling of a ductile fracture criterion for sheet metal considering anisotropy",
+      "authors": "Park, N. and Huh, H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, September 2015; and manuscript published in Transactions of Materials Processing, Vol. 25, No. 2, pp. 91–95, 2016"
+    },
+    {
+      "year": 2015,
+      "title": "Evaluation of tensile properties of auto-body plastics using DIC method and force equilibrium grid method",
+      "authors": "Yoo, J., Huh, H.*, Park, N., and Kang, H.M.",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Gyeongju, South Korea, No. 11, p. 1065, November 2015"
+    },
+    {
+      "year": 2015,
+      "title": "Prediction of fracture strains for DP980 steel sheets at a wide range of loading paths",
+      "authors": "Park, N. and Huh, H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, October 2014; and manuscript published in Transactions of Materials Processing, Vol. 24, No. 3, pp. 176–180, 2015"
+    },
+    {
+      "year": 2014,
+      "title": "Prediction of deformation behavior of PBX simulant in a warhead during high speed crash",
+      "authors": "Park, N., Huh, H.*, Park, C.H., and Park, J.S.",
+      "venue": "The Korea Institute of Military Science and Technology (KIMST) Spring Meeting, Jeju, p. 299, South Korea, June 2014"
+    },
+    {
+      "year": 2014,
+      "title": "Tensile properties of nugget region in spot-welded joints at various strain-rates",
+      "authors": "Park, N., Huh, H.*, and Park, M.",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Spring Meeting, Busan, South Korea, No. 5, pp. 1084–1090, May 2014"
+    },
+    {
+      "year": 2013,
+      "title": "Anisotropy effect on the fracture strain of DP980 sheets",
+      "authors": "Park, N., Huh, H.*, and Lim, S.J.",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, No. 5, pp. 1661–1666, May 2013"
+    }
   ]
 }
