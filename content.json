@@ -70,6 +70,11 @@
    "lang": "ko",
    "from": "응력 삼축성, Lode 파라미터, 파단 변형률에 온도와 변형률 속도를 더한 시험 데이터로 온도·속도 의존 Hosford–Coulomb 파단 모델의 계수를 최적화합니다. 결과는 3차원 파단 곡면, 평면 응력 파단 궤적, 주변형률 공간의 파단 한계선, 잔차 진단 그래프로 확인합니다.",
    "to": "응력 삼축성, Lode 파라미터, 파단 변형률에 온도와 변형률 속도를 더한 시험 데이터로 온도·속도 의존 Hosford–Coulomb 파단 모델 등의 계수를 최적화합니다. 결과는 3차원 파단 곡면, 평면 응력 파단 궤적, 주변형률 공간의 파단 한계선, 잔차 진단 그래프로 확인합니다."
+  },
+  {
+   "lang": "ko",
+   "from": "GM Global R&amp;D Center 박사후연구원 (미국)<br>Auto/Steel Partnership (A/SP) <span class=\"nw\">GM Member 참여</span><small>지도: Dr. Thomas B. Stoughton</small>",
+   "to": "GM Global R&amp;D Center 박사후연구원 (미국)<br>Auto/Steel Partnership (A/SP) 참여, GM Member<small>지도: Dr. Thomas B. Stoughton</small>"
   }
  ],
  "images": {
