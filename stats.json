@@ -1,5 +1,5 @@
 {
-  "citations": 1077,
+  "citations": 1078,
   "h_index": 18,
   "i10_index": 21,
   "counts": {
@@ -7,7 +7,7 @@
     "SCOPUS": 9,
     "KCI": 10
   },
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
   "articles": [
     {
@@ -109,7 +109,7 @@
     {
       "title": "Effect of natural aging time on anisotropic plasticity and fracture limit of Al7075 alloy",
       "year": "2022",
-      "cited_by": 19,
+      "cited_by": 20,
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6064409285523547489"
     },
     {
