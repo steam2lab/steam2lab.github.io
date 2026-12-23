@@ -410,9 +410,9 @@
   "conferences_international": [
     {
       "year": 2027,
-      "title": "Subzero Formability of AA6061-T6: Experimental Characterization and Theoretical Prediction",
+      "title": "Sub-zero formability of AA6061-T6: Experimental characterization and theoretical prediction",
       "authors": "Zhao, Y.†, Park, N.†, Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Lee, J.*, Hong, S.-T.*",
-      "venue": "The 8th International Conference on Materials Science and Manufacturing Engineering, Tianjin, China, April, 2027",
+      "venue": "The 8th International Conference on Materials Science and Manufacturing Engineering (MSME 2027), Tianjin, China, April, 2027",
       "status": "planned"
     },
     {
@@ -435,6 +435,24 @@
     },
     {
       "year": 2026,
+      "title": "Sub-zero and cryogenic deformation and microstructural mechanisms of AA6061-T6",
+      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
+      "venue": "The International Conference on Precision Engineering and Sustainable Manufacturing 2026 (PRESM 2026), Marina Bay Sands EXPO, Singapore, June, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Rate- and temperature-dependent failure under varied stress states",
+      "authors": "Kwon, J.*, Kim, Y., Lee, S.-Y., Ha, Y., Park, N.",
+      "venue": "The 14th Asia Conference on Mechanical and Materials Engineering 2026 (ACMME 2026), Osaka, Japan, June, 2026"
+    },
+    {
+      "year": 2026,
+      "title": "Cryogenic deformation behavior and microstructural mechanisms in AA6061–T6",
+      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
+      "venue": "The International Conference on Plasticity, Damage, and Fracture 2026 (ICPDF 2026), Geelong, Australia, Jan, 2026"
+    },
+    {
+      "year": 2026,
       "title": "Exploring a digital image correlation approach to estimate Young's modulus degradation from a single uniaxial tensile test",
       "authors": "Kim, Y.*, Lee, S.-Y., Kwon, J.B., Ha, Y., Park, N.",
       "venue": "The ICEM-iDICs Joint Conference 2026 (ICEM-iDICs 2026), Ho Chi Minh City, Vietnam, November, 2026"
@@ -450,24 +468,6 @@
       "title": "Suppression of wall thinning and improvement of surface integrity in stretch-bent AA6061-T6 tubes via localized subzero cooling",
       "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Park, N., Lee, J., Hong, S.-T.*",
       "venue": "The 15th International Conference on the Technology of Plasticity 2026 (ICTP 2026), Jeju, South Korea, October, 2026"
-    },
-    {
-      "year": 2026,
-      "title": "Sub-Zero and Cryogenic Deformation and Microstructural Mechanisms of AA6061-T6",
-      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
-      "venue": "The International Conference on Precision Engineering and Sustainable Manufacturing 2026 (PRESM 2026), Marina Bay Sands EXPO, Singapore, June, 2026"
-    },
-    {
-      "year": 2026,
-      "title": "Rate- and Temperature-dependent Failure under Varied Stress States",
-      "authors": "Kwon, J.*, Kim, Y., Lee, S.-Y., Ha, Y., Park, N.",
-      "venue": "The 14th Asia Conference on Mechanical and Materials Engineering 2026 (ACMME 2026), Osaka, Japan, June, 2026"
-    },
-    {
-      "year": 2026,
-      "title": "Cryogenic Deformation Behavior and Microstructural Mechanisms in AA6061–T6",
-      "authors": "Zhao, Y., Moon, J.-H., Kim, M.-S., Geng, M., Cai, L., Park, N.*, Lee, J.*, Hong, S.-T.*",
-      "venue": "The International Conference on Plasticity, Damage, and Fracture 2026 (ICPDF 2026), Geelong, Australia, Jan, 2026"
     },
     {
       "year": 2025,
