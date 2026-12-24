@@ -3380,13 +3380,13 @@ function stars(){
   meta.prepend(mk('cms-pedit',Lx('✎ 수정','✎ Edit')));
   if(jour){const k=keys.has(li.dataset.title),b=mk('cms-star',k?Lx('★ 대표 논문 해제','★ Remove from selected'):Lx('☆ 대표 논문으로 지정','☆ Mark as selected'));b.setAttribute('aria-pressed',k);meta.prepend(b)}
  });
- const row=D.createElement('li');row.className='cms-addrow';row.append(mk('cms-padd',jour?Lx('＋ 논문 추가','＋ Add a paper'):Lx('＋ 학술대회 발표 추가','＋ Add a conference talk')));if(jour)row.append(mk('cms-padd cms-prev',Lx('＋ 심사 중 논문 추가','＋ Add a paper under review')));ul.prepend(row);
+ const row=D.createElement('li');row.className='cms-addrow';row.append(mk('cms-padd',jour?Lx('＋ 논문 추가','＋ Add a paper'):Lx('＋ 학술대회 발표 추가','＋ Add a conference talk')));ul.prepend(row);
 }
 addEventListener('steam-pubs-rendered',stars);
 D.getElementById('pubs')?.addEventListener('click',e=>{
  if(!on)return;const b=e.target.closest('.cms-star,.cms-pedit,.cms-padd');if(!b)return;const tab=PA().getTab();
  if(b.classList.contains('cms-star'))star(b.closest('li').dataset.title,tab);
- else pubForm(tab,b.classList.contains('cms-padd')?null:b.closest('li').dataset.title,b.classList.contains('cms-prev')?'review':'');
+ else pubForm(tab,b.classList.contains('cms-padd')?null:b.closest('li').dataset.title);
 });
 let pubEdit=null;
 function pubForm(tab,title,preset=''){
@@ -3406,7 +3406,7 @@ function pubForm(tab,title,preset=''){
   '<label class="w">'+Lx('제목','Title')+'<input id="cmsPt" value="'+v('title')+'"></label>'+
   '<label class="w">'+Lx('저자 (교신저자 *, 공동 제1저자 †)','Authors (corresponding *, co-first †)')+'<input id="cmsPa" value="'+v('authors')+'" placeholder="Park, N.*, Hong, G."></label>'+
   '<label class="w"><span data-j>'+Lx('학술지, 권(호), 쪽','Journal, volume(issue), pages')+'</span><span data-c>'+Lx('학술대회명, 장소, 연월','Conference, place, month and year')+'</span><input id="cmsPv" value="'+v('venue')+'"></label>'+
-  '<label class="w">'+Lx('상태 표시','Status label')+'<select id="cmsPs" data-v="'+esc(sv)+'"></select><small>'+Lx('자동: 학술지는 서지에 “in press”가 있으면 게재 예정, 학술대회는 개최 전이면 발표 예정으로 표시합니다.','Automatic: a journal entry shows In Press when its reference says “in press”, and a conference shows Planned until it takes place.')+'</small><small data-rv hidden>'+Lx('심사 중: 목록 맨 위에 “심사 중”으로 표시하고, SCI(E)·Scopus·KCI 편수와 연도별 분포에는 넣지 않습니다. 학술지 칸에는 투고한 학술지명을 적고, 연도는 비워 두어도 됩니다. 게재가 확정되면 상태를 바꾸세요.','Under Review: shown at the top of the list with an “Under Review” label and left out of the SCI(E), Scopus and KCI counts and the yearly chart. Enter the journal it was submitted to; the year may be left empty. Change the status once it is accepted.')+'</small></label>'+
+  '<label class="w">'+Lx('상태 표시','Status label')+'<select id="cmsPs" data-v="'+esc(sv)+'"></select><small>'+Lx('자동: 학술지는 서지에 “in press”가 있으면 게재 예정, 학술대회는 개최 전이면 발표 예정으로 표시합니다. 아직 심사 중인 논문은 “심사 중”을 고르세요.','Automatic: a journal entry shows In Press when its reference says “in press”, and a conference shows Planned until it takes place. For a paper still in review, choose Under Review.')+'</small><small data-rv hidden>'+Lx('심사 중: 목록 맨 위에 “심사 중”으로 표시하고, SCI(E)·Scopus·KCI 편수와 연도별 분포에는 넣지 않습니다. 학술지 칸에는 투고한 학술지명을 적고, 연도는 비워 두어도 됩니다. 게재가 확정되면 상태를 바꾸세요.','Under Review: shown at the top of the list with an “Under Review” label and left out of the SCI(E), Scopus and KCI counts and the yearly chart. Enter the journal it was submitted to; the year may be left empty. Change the status once it is accepted.')+'</small></label>'+
   '<label data-s hidden>'+Lx('표시 문구 (국문)','Label (Korean)')+'<input id="cmsPsk" value="'+esc(cst.ko)+'"></label>'+
   '<label data-s hidden>'+Lx('표시 문구 (영문)','Label (English)')+'<input id="cmsPse" value="'+esc(cst.en)+'"></label>'+
   '<label data-j>'+Lx('DOI (선택)','DOI (optional)')+'<input id="cmsPd" spellcheck="false" value="'+v('doi')+'" placeholder="10.1016/…"></label>'+
@@ -3955,7 +3955,7 @@ function help(){
  openPanel('<h3>'+Lx('페이지를 바로 고칩니다','Edit the page directly')+'</h3><p>'+
   Lx('글을 누르면 그 자리에서 고칠 수 있고, 그림을 누르면 다른 그림으로 바꿀 수 있습니다. 항목을 누르면 나오는 단추로 복제(추가)하거나 삭제합니다. 지금 보이는 언어의 글만 바뀌므로 영문은 EN으로 바꾼 뒤 고치세요. 링크는 Ctrl(⌘)을 누른 채 누르면 이동합니다.',
      'Click text to edit it in place, and click a picture to replace it. Click an item to get buttons for duplicating (adding) or deleting it. Only the language on screen changes, so switch to KO to edit the Korean text. Hold Ctrl (⌘) while clicking to follow a link.')+'</p><p>'+
-  Lx('새 항목은 “＋ 새 항목”(빈 틀) 또는 “복제”(내용 복사)로 추가합니다. 링크가 걸린 글을 누르면 “링크 수정”으로 주소를 바꿀 수 있고, 연구 분야 화면 맨 아래의 “＋ 연구 테마 추가”로 새 테마를, 갤러리 맨 아래의 추가 단추로 분류별 사진을 넣습니다(분류 탭을 고르면 그 분류에, “전체”에서는 분류를 골라 추가). 논문·학술대회 발표는 연구 성과 목록의 추가·수정·★ 단추로, 소식과 구성원은 아래 막대의 단추로 양식을 열어 고칩니다.','Add items with “＋ New item” (empty frame) or “Duplicate” (copy with content). Click linked text and choose “Edit link” to change its address, use “＋ Add a research theme” at the bottom of the Research screen for a new theme, and the add buttons at the bottom of the Gallery for a photo in any category (the selected tab’s category, or pick one under “All”). Manage papers and conference talks with the Add, Edit and ★ buttons in the publication list, and news and members with the buttons on the bar below.')+'</p><p>'+
+  Lx('새 항목은 “＋ 새 항목”(빈 틀) 또는 “복제”(내용 복사)로 추가합니다. 링크가 걸린 글을 누르면 “링크 수정”으로 주소를 바꿀 수 있고, 연구 분야 화면 맨 아래의 “＋ 연구 테마 추가”로 새 테마를, 갤러리 맨 아래의 추가 단추로 분류별 사진을 넣습니다(분류 탭을 고르면 그 분류에, “전체”에서는 분류를 골라 추가). 논문·학술대회 발표는 연구 성과 목록의 추가·수정·★ 단추로 고치고, 심사 중인 논문은 추가 양식의 상태에서 “심사 중”을 고릅니다. 소식·구성원·과제는 아래 막대의 단추로 양식을 열어 고치며, 과제는 표 아래의 “＋ 과제 추가”로도 넣을 수 있습니다. 구성원의 논문·학술대회 실적은 저자 표기를 적고 “실적 확인”에서 고른 것만 카드에 표시됩니다.','Add items with “＋ New item” (empty frame) or “Duplicate” (copy with content). Click linked text and choose “Edit link” to change its address, use “＋ Add a research theme” at the bottom of the Research screen for a new theme, and the add buttons at the bottom of the Gallery for a photo in any category (the selected tab’s category, or pick one under “All”). Manage papers and conference talks with the Add, Edit and ★ buttons in the publication list; for a paper in review, choose Under Review as its status in the form. News, members and projects open as forms from the bar below, and a project can also be added with “＋ Add a project” under the table. A member’s papers and talks appear on the card only after you tick them under “Review records”.')+'</p><p>'+
   Lx('고친 내용은 저장하기 전까지 이 화면에서만 보입니다. “GitHub에 저장”을 누르면 모두 한 번에 홈페이지에 반영됩니다.','Changes stay on this screen until saved. “Save to GitHub” publishes all of them to the website at once.')+'</p><div class="acts">'+P('close','확인','OK','pri')+'</div>');
 }
 function listPanel(){
