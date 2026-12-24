@@ -719,6 +719,18 @@
   "conferences_domestic": [
     {
       "year": 2024,
+      "title": "Development of an advanced incremental sheet forming process for sharp edge forming",
+      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
+    },
+    {
+      "year": 2024,
+      "title": "Enhancement of surface quality in sheet metal 3D printing through incremental sheet forming processes",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Institute of Metals and Materials (KIM) Spring Meeting, Changwon, South Korea, April 2024"
+    },
+    {
+      "year": 2024,
       "title": "Development of 3D digital flexible metal sheet forming technology for future mass customization",
       "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., Park, N.*",
       "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, November 2024"
@@ -748,28 +760,16 @@
       "venue": "The Korean Society for Precision Engineering (KSPE) Spring Meeting, Jeju, South Korea, May 2024"
     },
     {
-      "year": 2024,
-      "title": "Development of an Advanced Incremental Sheet Forming Process for Sharp Edge Forming",
-      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
-    },
-    {
-      "year": 2024,
-      "title": "Enhancement of Surface Quality in Sheet Metal 3D Printing through Incremental Sheet Forming Processes",
+      "year": 2023,
+      "title": "Sheet metal 3D printing for improved shape accuracy of products with complex curved surfaces",
       "authors": "Youn, H.W. and Park, N.*",
-      "venue": "The Korean Institute of Metals and Materials (KIM) Spring Meeting, Changwon, South Korea, April 2024"
+      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
     },
     {
       "year": 2023,
       "title": "Feasibility study of manufacturing hat stiffener from CFRTP/Ti fiber metal laminate using incremental sheet forming",
       "authors": "Choi, H., Youn, H.W., Park, N., and Kim, D.*",
       "venue": "The Korean Society of Die & Mold Engineering (KSDME) Fall Meeting, Boryeong, South Korea, Nov. 2023"
-    },
-    {
-      "year": 2023,
-      "title": "Sheet metal 3d printing for improved shape accuracy of products with complex curved surfaces",
-      "authors": "Youn, H.W. and Park, N.*",
-      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
     },
     {
       "year": 2023,
