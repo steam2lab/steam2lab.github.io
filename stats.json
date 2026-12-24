@@ -1,5 +1,5 @@
 {
-  "citations": 1078,
+  "citations": 1079,
   "h_index": 18,
   "i10_index": 21,
   "counts": {
@@ -7,7 +7,7 @@
     "SCOPUS": 9,
     "KCI": 10
   },
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
   "articles": [
     {
@@ -191,6 +191,12 @@
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7483835338694239188"
     },
     {
+      "title": "Rapid multi-material joining via flow drill screw process: Experiment and FE analysis using the coupled Eulerian‒Lagrangian method",
+      "year": "2024",
+      "cited_by": 2,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13067829618699350910"
+    },
+    {
       "title": "Parametric Study of Steel-Al Alloy SPR Joint Process via Finite Element Analysis",
       "year": "2020",
       "cited_by": 2,
@@ -207,12 +213,6 @@
       "year": "2017",
       "cited_by": 2,
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9222357466902648499"
-    },
-    {
-      "title": "Rapid multi-material joining via flow drill screw process: Experiment and FE analysis using the coupled Eulerian‒Lagrangian method",
-      "year": "2024",
-      "cited_by": 1,
-      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13067829618699350910"
     },
     {
       "title": "Evaluation of Sliding Wear Behaviour for STD11 Coated with TiCN Using the Pin-on-Disk Test",
