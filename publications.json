@@ -341,7 +341,7 @@
       "title": "Effect of tool contact geometry in a hybrid press-ISF process for sharp-edge sheet metal components",
       "authors": "Park, N.*",
       "venue": "Journal of the Korean Society for Precision Engineering, 43(12), 1399–1407",
-      "key": false,
+      "key": true,
       "doi": "10.7736/JKSPE.026.00095"
     },
     {
@@ -388,7 +388,7 @@
       "title": "Influence of the flow stress of the rivet on the numerical prediction of the self-piercing rivet (SPR) joining",
       "authors": "Kim, S.H., Bae, G., Song, J.H., Park, K.Y., Park, N.*",
       "venue": "Transactions of Materials Processing, 29(5), 257–264",
-      "key": false
+      "key": true
     },
     {
       "year": 2016,
