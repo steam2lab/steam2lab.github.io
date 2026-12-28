@@ -1,5 +1,5 @@
 {
-  "citations": 1079,
+  "citations": 1080,
   "h_index": 18,
   "i10_index": 21,
   "counts": {
@@ -7,7 +7,7 @@
     "SCOPUS": 9,
     "KCI": 10
   },
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "source": "Google Scholar (user=9wyjxv8AAAAJ) via SerpApi",
   "articles": [
     {
@@ -77,16 +77,16 @@
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3005606826448732321"
     },
     {
+      "title": "Tool wear prediction in the forming of automotive DP980 steel sheet using statistical sensitivity analysis and accelerated U-bending based wear test",
+      "year": "2021",
+      "cited_by": 26,
+      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17911646276558413009"
+    },
+    {
       "title": "Evaluation of deformation for titanium alloy sheet in single point incremental forming based on asymmetric yield function",
       "year": "2022",
       "cited_by": 25,
       "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1287324547119212096"
-    },
-    {
-      "title": "Tool wear prediction in the forming of automotive DP980 steel sheet using statistical sensitivity analysis and accelerated U-bending based wear test",
-      "year": "2021",
-      "cited_by": 25,
-      "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17911646276558413009"
     },
     {
       "title": "Incremental Tube Forming Process with a Novel Free Rotating Bearing Tool Tip: Experiment and FE Modeling with Anisotropic Plasticity Model",
