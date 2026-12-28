@@ -726,16 +726,16 @@
     },
     {
       "year": 2024,
+      "title": "Development of an advanced incremental sheet forming process for sharp edge forming",
+      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
+    },
+    {
+      "year": 2024,
       "title": "Sheet Metal 3D Printing Technology for Flexible, Multi-Product Manufacturing",
       "authors": "Park, N.*",
       "venue": "Korea Institute of Materials Science (KIMS) TECHFAIR, Changwon Exhibition Convention Center (CECO), South Korea, October 2024",
       "status": "invited"
-    },
-    {
-      "year": 2024,
-      "title": "Development of an advanced incremental sheet forming process for sharp edge forming",
-      "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
     },
     {
       "year": 2024,
@@ -775,15 +775,15 @@
     },
     {
       "year": 2023,
-      "title": "Sheet metal 3D printing for improved shape accuracy of products with complex curved surfaces",
-      "authors": "Youn, H.W. and Park, N.*",
-      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
+      "title": "Feasibility study of manufacturing hat stiffener from CFRTP/Ti fiber metal laminate using incremental sheet forming",
+      "authors": "Choi, H., Youn, H.W., Park, N., Kim, D.*",
+      "venue": "The Korean Society of Die & Mold Engineering (KSDME) Fall Meeting, Boryeong, South Korea, Nov. 2023"
     },
     {
       "year": 2023,
-      "title": "Feasibility study of manufacturing hat stiffener from CFRTP/Ti fiber metal laminate using incremental sheet forming",
-      "authors": "Choi, H., Youn, H.W., Park, N., and Kim, D.*",
-      "venue": "The Korean Society of Die & Mold Engineering (KSDME) Fall Meeting, Boryeong, South Korea, Nov. 2023"
+      "title": "Sheet metal 3D printing for improved shape accuracy of products with complex curved surfaces",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Precision Engineering (KSPE) Fall Meeting, Gangwon, South Korea, Nov. 2023"
     },
     {
       "year": 2023,
@@ -817,21 +817,21 @@
     },
     {
       "year": 2022,
-      "title": "Analysis of deformation characteristics of automotive door panel products with vacuum-assisted incremental sheet forming",
-      "authors": "Youn, H.W. and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, Dec. 2022"
+      "title": "Prediction of hardening behavior for sheet metals based on artificial neural network",
+      "authors": "Kim, M., Bae, G., Park, N., Song, J.H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2022"
     },
     {
       "year": 2022,
       "title": "Study of element effect on incremental tube forming fe simulation",
-      "authors": "Lee, H.R., Lee, M.G., and Park, N.*",
+      "authors": "Lee, H.R., Lee, M.G., Park, N.*",
       "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, Nov. 2022"
     },
     {
       "year": 2022,
-      "title": "Prediction of hardening behavior for sheet metals based on artificial neural network",
-      "authors": "Kim, M., Bae, G., Park, N., and Song, J.H.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2022"
+      "title": "Analysis of deformation characteristics of automotive door panel products with vacuum-assisted incremental sheet forming",
+      "authors": "Youn, H.W. and Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, Dec. 2022"
     },
     {
       "year": 2022,
@@ -841,51 +841,57 @@
     },
     {
       "year": 2021,
-      "title": "A study of press forming defect detection method using recurrence plot",
-      "authors": "Jang, I.J., Song, J.H., Lee, J.S., Park, N., Lee, S., Nam, S.W., Bae, G.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Improvement of crash performance for front side assembly through application of tailored tempering/cladding",
-      "authors": "Bang, J.H., Song, J.H., Bae, G.*, Lee, J.S., Park, N., Lee, M.G., and Nam, S.W.",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Analysis on the oxidization surface of the uncoated boron steel sheet for hot stamping by controlling the atmosphere condition",
-      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., and Bae, G.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Numerical investigation on the mechanical characteristic of multi-material connections by flow drill screws",
-      "authors": "Kim, S.H., Song, J.H., Bae, G., and Park, N.*",
-      "venue": "The Korean Welding and Joining Society (KWJS) Fall Meeting, Changwon, South Korea, Nov. 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Analysis on the high temperature tensile properties of 1.8gpa hot stamping boron steel sheet",
-      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., and Lee, J.H.",
-      "venue": "The Corrosion Science Society of Korea (CSSK) Spring Meeting, Kyungju, South Korea, June 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Cold forming process design of front side inner part for applying 1.5gpa grade martensitic steel sheet",
-      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., Nam, S.W., and Jung, C.Y.",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
-    },
-    {
-      "year": 2021,
-      "title": "Evaluation of oxide layer according to the atmosphere condition of un-coated boron steel sheet for hot stamping",
-      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., and Bae, G.*",
+      "title": "Microstructural observation on the defect generation of the white line during a hot extrusion process of Al6063 alloy",
+      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, H.J., Sung, H.M., Park, N.*",
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
     },
     {
       "year": 2021,
       "title": "FE-Simulation to predict wear of PVD CrN-coated tools in the sheet metal forming process of TRIP1180",
-      "authors": "Bang, J.H., Song, J.H.*, Bae, G.H., Park, N., Lee, M.G., Kim, H.G., and Nam, S.W.",
+      "authors": "Bang, J.H., Song, J.H.*, Bae, G.H., Park, N., Lee, M.G., Kim, H.G., Nam, S.W.",
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Numerical investigation on the mechanical characteristic of multi-material connections by flow drill screws",
+      "authors": "Kim, S.H., Song, J.H., Bae, G., Park, N.*",
+      "venue": "The Korean Welding and Joining Society (KWJS) Fall Meeting, Changwon, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Evaluation of oxide layer according to the atmosphere condition of un-coated boron steel sheet for hot stamping",
+      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Cold forming process design of front side inner part for applying 1.5gpa grade martensitic steel sheet",
+      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., Nam, S.W., Jung, C.Y.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Analysis on the high temperature tensile properties of 1.8gpa hot stamping boron steel sheet",
+      "authors": "Bae, G.*, Song, J.H., Lee, J.S., Park, N., Lee, J.H.",
+      "venue": "The Corrosion Science Society of Korea (CSSK) Spring Meeting, Kyungju, South Korea, June 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Analysis on the oxidization surface of the uncoated boron steel sheet for hot stamping by controlling the atmosphere condition",
+      "authors": "Lee, J.H., Park, N., Lee, J.S., Song, J.H., Jin, H.G., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "Improvement of crash performance for front side assembly through application of tailored tempering/cladding",
+      "authors": "Bang, J.H., Song, J.H., Bae, G.*, Lee, J.S., Park, N., Lee, M.G., Nam, S.W.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
+    },
+    {
+      "year": 2021,
+      "title": "A study of press forming defect detection method using recurrence plot",
+      "authors": "Jang, I.J., Song, J.H., Lee, J.S., Park, N., Lee, S., Nam, S.W., Bae, G.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring/Fall Meeting, Busan, South Korea, Nov. 2021"
     },
     {
       "year": 2021,
@@ -906,10 +912,34 @@
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
     },
     {
-      "year": 2021,
-      "title": "Microstructural observation on the defect generation of the white line during a hot extrusion process of Al6063 alloy",
-      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, H.J., Sung, H.M., and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Yeosu, South Korea, May 2021"
+      "year": 2020,
+      "title": "Numerical modeling and experimental validation of the multi-material Self-Piercing Rivet (SPR) joining including CFRP",
+      "authors": "Kim, S.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Park, Y.D., Jung, C.Y., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Quantitative evaluation of experiment-based tool wear behaviors in sheet metal forming process of TRIP1180",
+      "authors": "Bang, J.H., Song, J.H.*, Bae, G., Park, N., Lee, M.G., Kim, H.G., Jung, C.Y.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 84, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Study on laser process conditions to improve the hardness of deposited tool steel by 3D printing process",
+      "authors": "Oh, M.C., Park, N., Bae, G., Lee, J.S., Kim, Y.B., Seo, J.D., Song, J.H.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 55, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Evaluation of bolt-hole formability based on the parametric analysis",
+      "authors": "Jang, I.J., Bae, G.*, Song, J.H., Lee, J.S., Park, N., Choi, S.O., Jeong, S.H., Lee, H.J.",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 80, June 2020"
+    },
+    {
+      "year": 2020,
+      "title": "Modeling and numerical analysis of a hot extrusion process considering the strain rate- and temperature-dependent hardening response",
+      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, S., Lee, H.J., Sung, H.M., Park, N.*",
+      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 65, October 2020"
     },
     {
       "year": 2020,
@@ -930,39 +960,9 @@
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 64, October 2020"
     },
     {
-      "year": 2020,
-      "title": "Modeling and numerical analysis of a hot extrusion process considering the strain rate- and temperature-dependent hardening response",
-      "authors": "Jung, S.H., Song, Y.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Lee, S., Lee, H.J., Sung, H.M., and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 65, October 2020"
-    },
-    {
-      "year": 2020,
-      "title": "Evaluation of bolt-hole formability based on the parametric analysis",
-      "authors": "Jang, I.J., Bae, G.*, Song, J.H., Lee, J.S., Park, N., Choi, S.O., Jeong, S.H., and Lee, H.J.",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 80, June 2020"
-    },
-    {
-      "year": 2020,
-      "title": "Study on laser process conditions to improve the hardness of deposited tool steel by 3D printing process",
-      "authors": "Oh, M.C., Park, N., Bae, G., Lee, J.S., Kim, Y.B., Seo, J.D., and Song, J.H.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 55, June 2020"
-    },
-    {
-      "year": 2020,
-      "title": "Quantitative evaluation of experiment-based tool wear behaviors in sheet metal forming process of TRIP1180",
-      "authors": "Bang, J.H., Song, J.H.*, Bae, G., Park, N., Lee, M.G., Kim, H.G., and Jung, C.Y.",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, p. 84, June 2020"
-    },
-    {
-      "year": 2020,
-      "title": "Numerical modeling and experimental validation of the multi-material Self-Piercing Rivet (SPR) joining including CFRP",
-      "authors": "Kim, S.H., Bae, G., Song, J.H., Lee, J.S., Choi, S.O., Park, Y.D., Jung, C.Y., and Park, N.*",
-      "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Pyeongchang, South Korea, June 2020"
-    },
-    {
       "year": 2019,
       "title": "Evaluation of multi-material SPR joint quality using FEM",
-      "authors": "Park, K.Y., Park, N., Noh, W., Jung, C.Y., and Song, J.H.*",
+      "authors": "Park, K.Y., Park, N., Noh, W., Jung, C.Y., Song, J.H.*",
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Fall Meeting, Jeju, South Korea, p. 102, October 2019"
     },
     {
@@ -974,7 +974,7 @@
     {
       "year": 2015,
       "title": "Evaluation of tensile properties of auto-body plastics using DIC method and force equilibrium grid method",
-      "authors": "Yoo, J., Huh, H.*, Park, N., and Kang, H.M.",
+      "authors": "Yoo, J., Huh, H.*, Park, N., Kang, H.M.",
       "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Gyeongju, South Korea, No. 11, p. 1065, November 2015"
     },
     {
@@ -985,20 +985,20 @@
     },
     {
       "year": 2014,
-      "title": "Prediction of deformation behavior of PBX simulant in a warhead during high speed crash",
-      "authors": "Park, N., Huh, H.*, Park, C.H., and Park, J.S.",
-      "venue": "The Korea Institute of Military Science and Technology (KIMST) Spring Meeting, Jeju, p. 299, South Korea, June 2014"
+      "title": "Tensile properties of nugget region in spot-welded joints at various strain-rates",
+      "authors": "Park, N., Huh, H.*, Park, M.",
+      "venue": "The Korean Society of Automotive Engineers (KSAE) Spring Meeting, Busan, South Korea, No. 5, pp. 1084–1090, May 2014"
     },
     {
       "year": 2014,
-      "title": "Tensile properties of nugget region in spot-welded joints at various strain-rates",
-      "authors": "Park, N., Huh, H.*, and Park, M.",
-      "venue": "The Korean Society of Automotive Engineers (KSAE) Spring Meeting, Busan, South Korea, No. 5, pp. 1084–1090, May 2014"
+      "title": "Prediction of deformation behavior of PBX simulant in a warhead during high speed crash",
+      "authors": "Park, N., Huh, H.*, Park, C.H., Park, J.S.",
+      "venue": "The Korea Institute of Military Science and Technology (KIMST) Spring Meeting, Jeju, p. 299, South Korea, June 2014"
     },
     {
       "year": 2013,
       "title": "Anisotropy effect on the fracture strain of DP980 sheets",
-      "authors": "Park, N., Huh, H.*, and Lim, S.J.",
+      "authors": "Park, N., Huh, H.*, Lim, S.J.",
       "venue": "The Korean Society of Automotive Engineers (KSAE) Fall Meeting, Jeju, South Korea, No. 5, pp. 1661–1666, May 2013"
     }
   ]
