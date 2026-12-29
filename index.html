@@ -2211,9 +2211,10 @@ function calc(){
     seen.add(id);
     const venue=clean(p.venue||p.publication||p.journal),j=classify(venue);
     const yearVal=Number(p.year),st=statusOf(p.status,/\bin\s+press\b/i.test(venue)?'press':''),review=st?.k==='review';
-    const index=(j?.index||p.index||[]),tags=!review&&Array.isArray(index)?index.filter(i=>['SCIE','SCOPUS','KCI'].includes(i)):[];
-    if(tags.includes('SCIE'))counts.SCIE++;else if(tags.includes('SCOPUS'))counts.SCOPUS++;
-    if(tags.includes('KCI'))counts.KCI++;
+    const index=(j?.index||p.index||[]),tags=Array.isArray(index)?index.filter(i=>['SCIE','SCOPUS','KCI'].includes(i)):[];
+    /* A paper under review shows its journal's index, but is not counted until it is accepted. */
+    if(!review){if(tags.includes('SCIE'))counts.SCIE++;else if(tags.includes('SCOPUS'))counts.SCOPUS++;
+    if(tags.includes('KCI'))counts.KCI++}
     const age=validDate(p.first_seen)?Date.now()-(Date.parse(p.first_seen)-9*3600000):Infinity;
     const hit=exact.get(id)||(validCount(p.cited_by)?p:null);
     records[g].push({title,review,year:!review&&Number.isInteger(yearVal)&&yearVal>1000&&yearVal<3000?yearVal:null,authors:noAnd(clean(p.authors).replace(/\*{2,}/g,'*')),venue,
@@ -3407,7 +3408,7 @@ function pubForm(tab,title,preset=''){
   '<label class="w">'+Lx('제목','Title')+'<input id="cmsPt" value="'+v('title')+'"></label>'+
   '<label class="w">'+Lx('저자 (교신저자 *, 공동 제1저자 †)','Authors (corresponding *, co-first †)')+'<input id="cmsPa" value="'+v('authors')+'" placeholder="Park, N.*, Hong, G."></label>'+
   '<label class="w"><span data-j>'+Lx('학술지, 권(호), 쪽','Journal, volume(issue), pages')+'</span><span data-c>'+Lx('학술대회명, 장소, 연월','Conference, place, month and year')+'</span><input id="cmsPv" value="'+v('venue')+'"></label>'+
-  '<label class="w">'+Lx('상태 표시','Status label')+'<select id="cmsPs" data-v="'+esc(sv)+'"></select><small>'+Lx('자동: 학술지는 서지에 “in press”가 있으면 게재 예정, 학술대회는 개최 전이면 발표 예정으로 표시합니다. 아직 심사 중인 논문은 “심사 중”을 고르세요.','Automatic: a journal entry shows In Press when its reference says “in press”, and a conference shows Planned until it takes place. For a paper still in review, choose Under Review.')+'</small><small data-rv hidden>'+Lx('심사 중: 목록 맨 위에 “심사 중”으로 표시하고, SCI(E)·Scopus·KCI 편수와 연도별 분포에는 넣지 않습니다. 학술지 칸에는 투고한 학술지명을 적고, 연도는 비워 두어도 됩니다. 게재가 확정되면 상태를 바꾸세요.','Under Review: shown at the top of the list with an “Under Review” label and left out of the SCI(E), Scopus and KCI counts and the yearly chart. Enter the journal it was submitted to; the year may be left empty. Change the status once it is accepted.')+'</small></label>'+
+  '<label class="w">'+Lx('상태 표시','Status label')+'<select id="cmsPs" data-v="'+esc(sv)+'"></select><small>'+Lx('자동: 학술지는 서지에 “in press”가 있으면 게재 예정, 학술대회는 개최 전이면 발표 예정으로 표시합니다. 아직 심사 중인 논문은 “심사 중”을 고르세요.','Automatic: a journal entry shows In Press when its reference says “in press”, and a conference shows Planned until it takes place. For a paper still in review, choose Under Review.')+'</small><small data-rv hidden>'+Lx('심사 중: 목록 맨 위에 “심사 중”으로 표시합니다. 투고한 학술지의 색인(SCIE·Scopus·KCI)은 표시하지만, 편수와 연도별 분포에는 넣지 않습니다. 학술지 칸에는 투고한 학술지명을 적고, 연도는 비워 두어도 됩니다. 게재가 확정되면 상태를 바꾸세요.','Under Review: shown at the top of the list with an “Under Review” label. The journal’s index (SCIE, Scopus, KCI) is shown, but the paper is left out of the counts and the yearly chart. Enter the journal it was submitted to; the year may be left empty. Change the status once it is accepted.')+'</small></label>'+
   '<label data-s hidden>'+Lx('표시 문구 (국문)','Label (Korean)')+'<input id="cmsPsk" value="'+esc(cst.ko)+'"></label>'+
   '<label data-s hidden>'+Lx('표시 문구 (영문)','Label (English)')+'<input id="cmsPse" value="'+esc(cst.en)+'"></label>'+
   '<label data-j>'+Lx('DOI (선택)','DOI (optional)')+'<input id="cmsPd" spellcheck="false" value="'+v('doi')+'" placeholder="10.1016/…"></label>'+
