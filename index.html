@@ -572,6 +572,17 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 #pubs li.empty button{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 5px;background:var(--card);color:var(--pri2);font:inherit;font-size:14px;cursor:pointer}
 #pubs li.empty button:hover{border-color:var(--pri2)}
 #pubTrends button:disabled{cursor:default;opacity:.6}
+#pubYearRow{margin:0 0 6px}
+.pat-summary{display:flex;justify-content:flex-end;margin:-10px 0 6px}
+.pat-summary button{border:none;background:none;cursor:pointer;color:var(--pri2);font-weight:600;font-size:13px;line-height:1.5;font-family:inherit;padding:6px 0}
+.pat-summary button:hover{text-decoration:underline}
+#patTrends{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:8px;overflow-x:auto;margin-bottom:20px;padding-block:8px;scrollbar-width:thin}
+#patTrends button{background:none;border:none;padding:0;display:grid;align-items:end;justify-items:center;grid-template-rows:auto 62px auto;gap:2px;font:600 13px/1.4 Archivo,sans-serif;color:var(--mute);cursor:pointer}
+#patTrends button i{display:block;width:min(70%,40px);margin-inline:auto;background:color-mix(in srgb,var(--pri2) 40%,var(--line));border-radius:4px 4px 0 0}
+#patTrends button[aria-pressed=true] i,#patTrends button:hover i{background:var(--pri2)}
+#patTrends button[aria-pressed=true],#patTrends button:hover{color:var(--pri2)}
+#patTrends button:disabled{cursor:default;opacity:.6}
+@media(max-width:760px){#patTrends{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(46px,1fr)}}
 #pubPane .pub-summary .note:empty{display:none}
 #pubPane .pub-summary .note{margin-right:auto}
 @media(max-width:760px){#pubPane .pub-summary .note{margin-right:0}}
@@ -1868,7 +1879,7 @@ if(!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))){
 <div><b>36</b><span lang="ko">주발명자로 참여한 특허 출원 (2021.05 이후)</span><span lang="en">Patent applications as principal inventor (since May 2021)</span></div>
 <div><b>22</b><span lang="ko">주발명자로 참여한 등록 특허 (2021.05 이후)</span><span lang="en">Granted patents as principal inventor (since May 2021)</span></div>
 </div>
-<div id="patAuto" hidden><div class="section-row"><h3><span lang="ko">특허 목록</span><span lang="en">Patent List</span></h3><div id="patTabs" class="tabs"></div></div><p class="note" id="patNote"></p><div class="yrow"><span class="yl" id="patYearLabel"><span lang="ko">연도</span><span lang="en">Year</span></span><div id="patYears" class="ychips"></div><p id="patCount" aria-live="polite"></p></div><table class="stack"><thead><tr><th><span lang="ko">발명의 명칭</span><span lang="en">Title</span></th><th><span lang="ko">출원</span><span lang="en">Application</span></th><th><span lang="ko">등록</span><span lang="en">Registration</span></th></tr></thead><tbody id="patRows"></tbody></table><p id="patEmpty" class="pempty" hidden><span lang="ko">선택한 조건에 맞는 특허가 없습니다.</span><span lang="en">No patents match this selection.</span></p></div>
+<div id="patAuto" hidden><div class="section-row"><h3><span lang="ko">특허 목록</span><span lang="en">Patent List</span></h3><div id="patTabs" class="tabs"></div></div><p class="note" id="patNote"></p><div class="pat-summary"><button id="patTrendOpen" type="button" aria-controls="patTrends" aria-expanded="false"></button></div><div id="patTrends" hidden></div><div class="yrow"><span class="yl" id="patYearLabel"><span lang="ko">연도</span><span lang="en">Year</span></span><div id="patYears" class="ychips"></div><p id="patCount" aria-live="polite"></p></div><table class="stack"><thead><tr><th><span lang="ko">발명의 명칭</span><span lang="en">Title</span></th><th><span lang="ko">출원</span><span lang="en">Application</span></th><th><span lang="ko">등록</span><span lang="en">Registration</span></th></tr></thead><tbody id="patRows"></tbody></table><p id="patEmpty" class="pempty" hidden><span lang="ko">선택한 조건에 맞는 특허가 없습니다.</span><span lang="en">No patents match this selection.</span></p></div>
 </div>
 </div></div>
 </section>
@@ -2160,7 +2171,9 @@ const outbound=svg('M5 12h14M13 6l6 6-6 6',14),copy=svg('M9 9h12v12H9zM15 6V3H3v
 q.insertAdjacentHTML('beforebegin',`<label class="pub-search">${svg('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',19)}</label><select id="pubYear" aria-label="Year"></select>`);
 bar.querySelector('.pub-search').append(q);
 const year=$('pubYear');
-bar.insertAdjacentHTML('afterend',`<div class="pub-summary"><span class="note" id="pubBasis"></span><button id="trendOpen" type="button" aria-controls="pubTrends" aria-expanded="false"></button></div><div id="pubTrends" hidden></div>`);
+bar.insertAdjacentHTML('afterend',`<div class="pub-summary"><span class="note" id="pubBasis"></span><button id="trendOpen" type="button" aria-controls="pubTrends" aria-expanded="false"></button></div><div id="pubTrends" hidden></div><div class="yrow" id="pubYearRow"><span class="yl">${L('연도','Year')}</span><div id="pubYears" class="ychips"></div></div>`);
+year.hidden=true;const chips=$('pubYears');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;year.value=b.dataset.y;editSearch()});
 const trends=$('pubTrends'),toggle=$('trendOpen'),basis=$('pubBasis');
 basis.before(count);count.setAttribute('aria-live','polite');
 const notes=[...pane.querySelectorAll(':scope > p.note')];notes.forEach(e=>e.remove());
@@ -2181,6 +2194,9 @@ function byYear(rows){
   year.replaceChildren(new Option('',''),...years.map(v=>new Option(v,v)));
   if(years.includes(+keep))year.value=keep;
   localize();
+  /* Year buttons are rebuilt from the records, so a new record adds to its year's count and a new year gets its own button. */
+  chips.innerHTML=[['',L('전체','All'),rows.filter(r=>!r.review).length],...years.map(v=>[v,v,rows.filter(p=>p.year===v).length])].map(([v,t,c])=>`<button type="button" data-y="${v}" aria-pressed="${String(v)===year.value}">${t}<small>${c}</small></button>`).join('');
+  $('pubYearRow').hidden=!years.length;
   if(!years.length){trends.hidden=true;toggle.hidden=true;return}
   toggle.hidden=false;
   const oldest=years.at(-1),newest=years[0];
@@ -2261,6 +2277,7 @@ function render(){
   sorts.forEach(b=>{b.hidden=!canSort;b.setAttribute('aria-pressed',b.dataset.s===sort)});
   bar.querySelector('.sep').hidden=!canSort;
   trends.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));
   const who=authorRe(q.value),sel=pick&&pick.g===active&&q.value===pick.q?pick.set:null;if(!sel)pick=null;
   visible=detail?.paper?group.filter(r=>r===detail.row):group.filter(r=>(!y||r.year===+y)&&(filter==='all'||r.key)&&(sel?sel.has(r.title):who?byAuthor(r,who):!query||norm([r.title,r.authors,r.venue,r.journal,r.year,r.doi,...(r.tags||[])].join(' ')).includes(query)));
   if(sort==='cite')visible.sort((a,b)=>(b.cited??-1)-(a.cited??-1)||(b.year||0)-(a.year||0));
@@ -2693,8 +2710,14 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
    $('patYears').innerHTML=[['all',L('전체','All'),pool.length],...years.map(y=>[y,y,pool.filter(p=>yr(p)===y).length])].map(([v,t,c])=>`<button type="button" data-year="${v}" aria-pressed="${year===v}">${t}<small>${c}</small></button>`).join('');
    $('patCount').innerHTML=L((year==='all'?'':year+'년 '+w[0]+'· ')+list.length+'건',list.length+(list.length===1?' patent':' patents')+(year==='all'?'':' · '+(w[2]?w[2]+' in ':'')+year));
    $('patEmpty').hidden=list.length>0;
+   const ys=years.map(Number),axis=ys.length?Array.from({length:ys[0]-ys.at(-1)+1},(_,i)=>String(ys.at(-1)+i)):[],bk=axis.map(y=>pool.filter(p=>yr(p)===y).length),mx=Math.max(1,...bk);
+   $('patTrends').innerHTML=axis.map((y,i)=>`<button type="button" data-year="${y}" aria-pressed="${year===y}" ${bk[i]?'':'disabled'}><b>${bk[i]}</b><i aria-hidden="true" style="height:${Math.round(62*bk[i]/mx)}px"></i><span>${y}</span></button>`).join('');
+   $('patTrendOpen').hidden=!axis.length;if(!axis.length)$('patTrends').hidden=true;
+   $('patTrendOpen').innerHTML=$('patTrends').hidden?L('연도별 분포 보기 ＋','Show yearly counts ＋'):L('연도별 분포 닫기 −','Hide yearly counts −');$('patTrendOpen').setAttribute('aria-expanded',!$('patTrends').hidden);
    $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${both(p.title,enTitle(p))}<small>${both(str(p.applicant),enOrg(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'<small>–</small>':`<small>${both(str(p.status),STATE[str(p.status)]||str(p.status))}</small>`}</td></tr>`).join('')};
   $('patYears').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year;draw()};
+  $('patTrends').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year===year?'all':b.dataset.year;draw()};
+  $('patTrendOpen').onclick=()=>{$('patTrends').hidden=!$('patTrends').hidden;draw()};
   const n=items.length,r=items.filter(isReg).length,when=/^\d{4}-\d{2}-\d{2}$/.test(str(d.updated))?d.updated.replace(/-/g,'.'):'';
   $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매일 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed daily; applications not yet laid open are not included, so the totals above can differ. English titles follow KIPRIS; where none is recorded, the Korean title is shown.`);
   makeFilters('patTabs',[['all','전체','All'],['reg','등록','Registered'],['app','출원','Pending']],v=>{mode=v;draw()});
