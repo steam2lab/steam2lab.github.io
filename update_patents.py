@@ -1,8 +1,9 @@
-"""Monthly KIPRIS sync for the patent tab of the STEAM2 Lab homepage (runs in GitHub Actions).
+"""Daily KIPRIS sync for the patent tab of the STEAM2 Lab homepage (runs in GitHub Actions).
 
 Searches KIPRIS Plus (the patent office's open API) for patents and utility models whose
 inventor is NAME and whose applicant is one of APPLICANTS, then writes patents.json:
-application and registration numbers and dates, title, applicant, status and inventors.
+application and registration numbers and dates, title (Korean and, when KIPRIS has it, English),
+applicant, status and inventors.
 
 The API key is read from the KIPRIS_KEY environment variable (a GitHub Actions secret).
 Application numbers listed in patents_exclude.txt (one per line) are left out: use it for
@@ -59,38 +60,48 @@ def number(s):
 
 
 def search(applicant):
-    found, page = [], 1
-    while True:
+    """All records for one applicant. The server may return fewer rows per page than asked for,
+    so pages are read until one brings nothing new (or the reported total is reached)."""
+    found, seen, page = [], set(), 1
+    while page <= 60:
         root = call("getAdvancedSearch", applicant=applicant, inventors=NAME, patent="true", utility="true",
                     numOfRows=ROWS, pageNo=page)
-        items = [e for e in root.iter() if local(e.tag) == "item"]
-        for it in items:
+        fresh = 0
+        for it in (e for e in root.iter() if local(e.tag) == "item"):
             f = {local(c.tag): (c.text or "").strip() for c in it}
-            if number(f.get("applicationNumber")):
+            n = number(f.get("applicationNumber"))
+            if n and n not in seen:
+                seen.add(n)
                 found.append(f)
+                fresh += 1
         total = next((int(e.text) for e in root.iter() if local(e.tag) == "totalCount" and (e.text or "").strip().isdigit()), 0)
-        if not items or page * ROWS >= total or page >= 20:
-            return found
+        if not fresh or (total and len(found) >= total):
+            break
         page += 1
         time.sleep(0.4)
+    return found
 
 
-def inventors(app_no):
-    """Inventor names in the order of the application (the first one is the principal inventor)."""
+def detail(app_no):
+    """Inventor names in the order of the application (the first one is the principal inventor)
+    and the English title, when KIPRIS has one. Returns None when the request fails."""
     try:
         root = call("getBibliographyDetailInfoSearch", applicationNumber=app_no)
     except SystemExit:
         raise
     except Exception as err:  # a failed detail request must not stop the whole update
-        print(f"  inventors not read for {app_no}: {err}")
-        return []
-    names = []
+        print(f"  details not read for {app_no}: {err}")
+        return None
+    names, title_en = [], ""
     for e in root.iter():
-        if local(e.tag) == "inventorInfo":
+        tag = local(e.tag)
+        if tag == "inventorInfo":
             n = next(((c.text or "").strip() for c in e if local(c.tag) == "name"), "")
             if n and n not in names:
                 names.append(n)
-    return names
+        elif tag.lower() == "inventiontitleeng" and not title_en:
+            title_en = " ".join((e.text or "").split())
+    return names, title_en
 
 
 def load(path, default):
@@ -122,12 +133,18 @@ for app_no, f in rows.items():
     if app_no in skip:
         continue
     prev = known.get(app_no, {})
-    names = prev.get("inventors") or inventors(app_no)
+    names, title_en, asked = prev.get("inventors") or [], prev.get("titleEn"), False
+    retry = title_en == "" and datetime.now(KST).day == 1   # look again for an English title once a month
+    if not names or title_en is None or retry:      # otherwise details are read once per patent and kept
+        got, asked = detail(app_no), True
+        if got:
+            names, title_en = names or got[0], got[1]
     if names and NAME not in names:      # the search matched something else than the inventor field
         print(f"  left out (inventor list has no {NAME}): {app_no}")
         continue
     items.append({
         "title": f.get("inventionTitle", ""),
+        **({} if title_en is None else {"titleEn": title_en}),
         "applicant": f.get("applicantName", ""),
         "appNo": app_no,
         "appDate": day(f.get("applicationDate")),
@@ -139,7 +156,7 @@ for app_no, f in rows.items():
         "inventors": names,
         "lead": bool(names) and names[0] == NAME,
     })
-    if not prev.get("inventors"):
+    if asked:
         time.sleep(0.3)
 
 if not items:
