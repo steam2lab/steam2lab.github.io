@@ -1295,6 +1295,8 @@ body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:pause
 .mcard p.mmeta::before{content:"";display:block;height:1px;margin-bottom:12px;background:var(--line)}
 .mmeta a{color:var(--pri2);overflow-wrap:anywhere}
 .mcard p.mnow{margin-top:8px;font-size:14px;color:var(--ink)}
+.mcard p.medu{margin:-2px 0 8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.mcard p.mth{color:var(--mute)}
 .mnow b{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
 .mcard p.mpubs:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mpubs button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:600 12.5px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;cursor:pointer}
@@ -1302,7 +1304,9 @@ body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:pause
 .mpubs button:hover{border-color:var(--pri2)}
 .mpubs .mpend{border-style:dashed;border-color:#e0962f;background:none;color:light-dark(#9a5a00,#ffc46b)}
 .mworks{margin-top:10px;font-size:13.5px}
-.mcards.measuring .mworks[open]>ul{display:none}
+.mcard{position:relative}
+.mcard.mwopen{z-index:5;border-radius:18px 18px 0 0;transform:none;box-shadow:0 14px 30px #10295514}
+.mworks[open]>ul{position:absolute;z-index:6;left:-1px;right:-1px;top:100%;margin:0;padding:14px 24px 18px 44px;max-height:280px;overflow:auto;background:var(--card);border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 18px 18px;box-shadow:0 22px 34px #10295526}
 .mworks summary{cursor:pointer;font-weight:600;color:var(--pri2)}
 .mworks ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
 .mworks li+li{margin-top:4px}
@@ -2499,10 +2503,12 @@ function memberMeta(m){
  const s=htmlSafe(String(m.since||'').trim()),e=m.role==='alumni'?htmlSafe(String(m.left||'').trim()):'',grad=['phd','ms'].includes(degOf(m));
  const when=s&&e?s+' – '+e:e?(grad?L(e+' 졸업','Graduated '+e):L(e+' 참여 종료','Until '+e)):s?L(s+' 합류','Since '+s):'';
  const mail=okMail(m.email)?`<a href="mailto:${htmlSafe(m.email)}">${htmlSafe(m.email)}</a>`:'';
- return when||mail?'<p class="mmeta">'+when+(when&&mail?' · ':'')+mail+'</p>':'';
+ const url=String(m.link||'').trim(),page=/^https:\/\/[^\s<>"']+$/i.test(url)?`<a href="${htmlSafe(url)}" target="_blank" rel="noopener noreferrer">${L('개인 페이지','Profile')}</a>`:'';
+ const parts=[when,mail,page].filter(Boolean);
+ return parts.length?'<p class="mmeta">'+parts.join(' · ')+'</p>':'';
 }
 const memberCard=m=>{const w=workList(m),a=String(m.author||'').trim(),now=m.role==='alumni'&&(m.nowKo||m.nowEn);
- return `<article class="mcard"><div class="mav">${okPhoto(m.photo)?`<img src="${m.photo}" alt="" loading="lazy">`:`<span aria-hidden="true">${initials(m)}</span>`}</div><div class="mtx"><small>${L(...(DEG[degOf(m)]||roles[m.role]))}</small><h3>${trans(m.ko,m.en)}${m.ko&&m.en&&m.ko!==m.en?`<span class="men" lang="ko">${htmlSafe(m.en)}</span>`:''}</h3>${m.topicKo||m.topicEn?'<p>'+trans(m.topicKo,m.topicEn)+'</p>':''}${now?`<p class="mnow"><b>${L('현재','Now')}</b>${trans(m.nowKo,m.nowEn)}</p>`:''}${memberMeta(m)}${a?`<p class="mpubs" data-mi="${data.members.indexOf(m)}" hidden></p>`:''}${w.length?`<details class="mworks"><summary>${L('주요 실적 '+w.length+'건','Achievements ('+w.length+')')}</summary><ul>${w.join('')}</ul></details>`:''}</div></article>`};
+ return `<article class="mcard"><div class="mav">${okPhoto(m.photo)?`<img src="${m.photo}" alt="" loading="lazy">`:`<span aria-hidden="true">${initials(m)}</span>`}</div><div class="mtx"><small>${L(...(DEG[degOf(m)]||roles[m.role]))}</small><h3>${trans(m.ko,m.en)}${m.ko&&m.en&&m.ko!==m.en?`<span class="men" lang="ko">${htmlSafe(m.en)}</span>`:''}</h3>${m.eduKo||m.eduEn?'<p class="medu">'+trans(m.eduKo,m.eduEn)+'</p>':''}${m.topicKo||m.topicEn?'<p>'+trans(m.topicKo,m.topicEn)+'</p>':''}${now?`<p class="mnow"><b>${L('현재','Now')}</b>${trans(m.nowKo,m.nowEn)}</p>`:''}${m.role==='alumni'&&(m.thesisKo||m.thesisEn)?`<p class="mnow mth"><b>${L('학위논문','Thesis')}</b>${trans(m.thesisKo,m.thesisEn)}</p>`:''}${memberMeta(m)}${a?`<p class="mpubs" data-mi="${data.members.indexOf(m)}" hidden></p>`:''}${w.length?`<details class="mworks"><summary>${L('주요 실적 '+w.length+'건','Achievements ('+w.length+')')}</summary><ul>${w.join('')}</ul></details>`:''}</div></article>`};
 /* Publication counts: records in the publication lists whose author matches the name on the card AND that
    were confirmed for this member in the review step. Abbreviated names can coincide, so a match alone is not enough. */
 const pubId=r=>r.g+'|'+r.title;
@@ -2545,16 +2551,12 @@ function renderMembers(){
  fillPubs();
 }
 $('teamTracks').onclick=e=>{const b=e.target.closest('button');if(!b)return;track=track===b.dataset.track?'all':b.dataset.track;renderMembers()};
-/* Opening "Achievements" on one card must not stretch its neighbours: while any list in a row of cards is open,
-   the other cards keep the height they had, and only the opened card grows. */
-function holdCards(g){
- const cards=[...g.children];cards.forEach(c=>{c.style.height=c.style.minHeight=c.style.alignSelf=''});
- if(!g.querySelector('.mworks[open]'))return;
- g.classList.add('measuring');const h=cards.map(c=>c.getBoundingClientRect().height);g.classList.remove('measuring');
- cards.forEach((c,i)=>{c.style.alignSelf='start';c.style[c.querySelector('.mworks[open]')?'minHeight':'height']=h[i]+'px'});
-}
-document.addEventListener('toggle',e=>{const g=e.target.matches?.('.mworks')&&e.target.closest('.mcards');if(g)holdCards(g)},true);
-{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.mcards').forEach(g=>{if(g.querySelector('.mworks[open]'))holdCards(g)}),150)})}
+/* "Achievements" opens as a panel laid over the page below its card, so no card moves or changes size.
+   One panel is open at a time; a click elsewhere or Escape closes it. */
+const shutWorks=except=>document.querySelectorAll('.mworks[open]').forEach(d=>{if(d!==except)d.open=false});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.mworks'))return;d.closest('.mcard')?.classList.toggle('mwopen',d.open);if(d.open)shutWorks(d)},true);
+document.addEventListener('click',e=>{if(!e.target.closest?.('.mworks'))shutWorks()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.querySelector('.mworks[open]');if(d){d.open=false;d.querySelector('summary').focus()}}});
 function renderLab(){
  const n=[...data.news].sort((a,b)=>b.date.localeCompare(a.date));
  $('latest').hidden=!n.length;
@@ -2878,17 +2880,20 @@ function draw(){
     (news?field('date','연월','Month',{type:'month',required:true})+field('type','분류','Category',{choice:types}):proj?field('begin','시작 연월','Start month',{type:'month',required:true})+field('end','종료 연월','End month',{type:'month',required:true}):field('role','구분','Position',{choice:roles,wide:true}))+
     field('ko',news?'국문 제목':proj?'국문 과제명':'국문 이름',news?'Title in Korean':proj?'Project title in Korean':'Korean name',need)+field('en',news?'영문 제목':proj?'영문 과제명':'영문 이름',news?'Title in English':proj?'Project title in English':'English name',need)+
     (proj?field('sponsorKo','국문 지원 기관','Sponsor in Korean',need)+field('sponsorEn','영문 지원 기관','Sponsor in English',need)+field('descKo','국문 연구 내용 (선택)','Summary in Korean (optional)',long)+field('descEn','영문 연구 내용 (선택)','Summary in English (optional)',long):news?field('bodyKo','국문 내용','Text in Korean',long)+field('bodyEn','영문 내용','Text in English',long)+field('href','링크 (선택) · # 또는 https://','Link (optional) · # or https://',{wide:true}):
+     field('eduKo','학력·소속 (국문, 선택) · 예: 울산대학교 기계공학부 4학년','Education in Korean (optional)')+field('eduEn','학력·소속 (영문, 선택) · 예: B.S. student, University of Ulsan','Education in English (optional) · e.g. B.S. student, University of Ulsan')+
      field('topicKo','국문 연구 주제','Research topic in Korean')+field('topicEn','영문 연구 주제','Research topic in English')+
      field('since','합류 시기 (선택) · 예: 2027.03','Joined (optional) · e.g. 2027.03')+field('email','이메일 (선택)','Email (optional)',{type:'email'})+
      field('degree','졸업 구분','Graduated as',{choice:degrees})+field('left','졸업·종료 시기 (선택) · 예: 2029.02','Graduated or left (optional) · e.g. 2029.02')+
      field('nowKo','현재 소속·상태 (국문, 선택)','Current position in Korean (optional)')+field('nowEn','현재 소속·상태 (영문, 선택)','Current position in English (optional)')+
+     field('thesisKo','학위논문 제목 (국문, 선택)','Thesis title in Korean (optional)')+field('thesisEn','학위논문 제목 (영문, 선택)','Thesis title in English (optional)')+
+     field('link','개인 페이지 (선택) · Google Scholar, LinkedIn 등 https:// 주소','Profile page (optional) · an https:// address such as Google Scholar or LinkedIn',{wide:true})+
      field('author','논문 저자 표기 (선택) · 예: Hong, G.D. · 표기가 같은 실적을 찾아, 확인한 것만 카드에 표시합니다','Author name in publications (optional) · e.g. Hong, G.D. · matching records are listed for you to confirm',{wide:true})+
      '<div class="wideField se-rev"><button type="button" data-rev>'+L('실적 확인','Review records')+'</button><span class="se-revnote"></span></div>'+
      field('works','주요 실적 (선택) · 한 줄에 하나 · “특허: …”, “수상: …”처럼 구분을 앞에 적을 수 있습니다','Achievements (optional) · one per line · a prefix such as “Patent: …” or “Award: …” adds a label',{long:true,wide:true})+
      '<label class="wideField">'+L('사진 (선택) · 정사각형으로 잘라 원형으로 표시합니다','Photo (optional) · cropped to a square and shown in a circle')+'<input type="file" accept="image/png,image/jpeg,image/webp" data-photo><small class="se-ph"></small></label>')+
     '<div class="wideField">'+button('remove','항목 삭제','Delete entry')+'</div></div>';
    const alumFields=()=>item.querySelectorAll('[data-al]').forEach(l=>l.hidden=row.role!=='alumni');
-   if(!news&&!proj){['degree','left','nowKo','nowEn'].forEach(n=>item.querySelector('[data-name='+n+']').closest('label').dataset.al='');alumFields()}
+   if(!news&&!proj){['degree','left','nowKo','nowEn','thesisKo','thesisEn'].forEach(n=>item.querySelector('[data-name='+n+']').closest('label').dataset.al='');alumFields()}
    function caption(){const prefix=news?row.date:proj?String(row.begin||'').replace('-','.')+' – '+String(row.end||'').replace('-','.'):tt(...(row.role==='alumni'&&row.degree&&degrees[row.degree]||roles[row.role]||roles.researcher));item.querySelector('summary').innerHTML=(tab==='members'?'<span class="se-mv">'+[['up',-1,'↑','위로','Move up'],['down',1,'↓','아래로','Move down']].map(([a,d,t,k,e])=>'<button type="button" data-act="'+a+'" data-i="'+index+'" data-j="'+near(d)+'" aria-label="'+k+' / '+e+'" title="'+html(tt(k,e))+'"'+(near(d)<0?' disabled':'')+'>'+t+'</button>').join('')+'</span>':'')+'<small>'+html(prefix)+'</small>'+html(tt(row.ko,row.en)||row.en||row.ko||tt('새 항목','New entry'))}
    caption();
    item.oninput=e=>{const n=e.target.dataset.name;if(!n)return;
@@ -2936,9 +2941,9 @@ function check(){
  if(tab==='papers')return true;
  for(const t of ['news','members','projects']){
   const month=v=>/^\d{4}-(0[1-9]|1[0-2])$/.test(v||'');
-  const n=draft.lab[t].findIndex(r=>![r.ko,r.en].every(v=>typeof v==='string'&&v.trim())||(t==='news'?(!month(r.date)||!Object.hasOwn(types,r.type)||!validURL(r.href)):t==='projects'?(![r.sponsorKo,r.sponsorEn].every(v=>typeof v==='string'&&v.trim())||!month(r.begin)||!month(r.end)||r.begin>r.end):!Object.hasOwn(roles,r.role)));
+  const n=draft.lab[t].findIndex(r=>![r.ko,r.en].every(v=>typeof v==='string'&&v.trim())||(t==='news'?(!month(r.date)||!Object.hasOwn(types,r.type)||!validURL(r.href)):t==='projects'?(![r.sponsorKo,r.sponsorEn].every(v=>typeof v==='string'&&v.trim())||!month(r.begin)||!month(r.end)||r.begin>r.end):(!Object.hasOwn(roles,r.role)||!validURL(r.link))));
   if(n<0)continue;
-  tab=t;draw();const el=$('seEntries').children[n];el.open=true;el.scrollIntoView({block:'nearest'});
+  tab=t;draw();const el=itemOf.get(draft.lab[t][n])||$('seEntries').querySelector('details');el.open=true;el.scrollIntoView({block:'nearest'});
   if(t==='projects'){status(tt('국·영문 과제명과 지원 기관, 시작·종료 연월(시작이 종료보다 늦지 않게)을 확인하세요.','Check the title and sponsor in both languages and the start and end months (start must not be after end).'),true);return false}
   status(tt('국·영문 항목과 날짜, 분류, 링크 형식(# 또는 https://)을 확인하세요.','Check both language fields, the month, category and link format (# or https://).'),true);return false;
  }
