@@ -1,0 +1,39 @@
+# Place this file at .github/workflows/update-patents.yml
+name: Update patents (KIPRIS)
+
+on:
+  schedule:
+    - cron: "17 21 1 * *"   # 06:17 KST on the 2nd of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-patents
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read KIPRIS
+        env:
+          KIPRIS_KEY: ${{ secrets.KIPRIS_KEY }}
+        run: python update_patents.py
+      - name: Commit patents.json
+        run: |
+          if git diff --quiet -- patents.json && [ -z "$(git status --porcelain -- patents.json)" ]; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patents.json
+          git commit -m "Update patents from KIPRIS"
+          git pull --rebase
+          git push
