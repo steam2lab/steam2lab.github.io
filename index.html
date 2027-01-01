@@ -814,6 +814,7 @@ h3{letter-spacing:-.025em;line-height:1.42}
 #patRows td small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
 #patRows .lead{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
 #patRows td.d{white-space:nowrap}
+#patRows td.none{vertical-align:middle;color:var(--mute)}
 .yrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:-4px 0 18px}
 .yrow .yl{font-size:13px;font-weight:700;color:var(--mute)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1855,7 +1856,7 @@ if(!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))){
 <div><b>36</b><span lang="ko">주발명자로 참여한 특허 출원 (2021.05 이후)</span><span lang="en">Patent applications as principal inventor (since May 2021)</span></div>
 <div><b>22</b><span lang="ko">주발명자로 참여한 등록 특허 (2021.05 이후)</span><span lang="en">Granted patents as principal inventor (since May 2021)</span></div>
 </div>
-<div id="patAuto" hidden><div class="section-row"><h3><span lang="ko">특허 목록</span><span lang="en">Patent List</span></h3><div id="patTabs" class="tabs"></div></div><p class="note" id="patNote"></p><div class="yrow"><span class="yl"><span lang="ko">출원 연도</span><span lang="en">Filing Year</span></span><div id="patYears" class="ychips"></div><p id="patCount" aria-live="polite"></p></div><table class="stack"><thead><tr><th><span lang="ko">발명의 명칭</span><span lang="en">Title</span></th><th><span lang="ko">출원</span><span lang="en">Application</span></th><th><span lang="ko">등록</span><span lang="en">Registration</span></th></tr></thead><tbody id="patRows"></tbody></table><p id="patEmpty" class="pempty" hidden><span lang="ko">선택한 조건에 맞는 특허가 없습니다.</span><span lang="en">No patents match this selection.</span></p></div>
+<div id="patAuto" hidden><div class="section-row"><h3><span lang="ko">특허 목록</span><span lang="en">Patent List</span></h3><div id="patTabs" class="tabs"></div></div><p class="note" id="patNote"></p><div class="yrow"><span class="yl" id="patYearLabel"><span lang="ko">연도</span><span lang="en">Year</span></span><div id="patYears" class="ychips"></div><p id="patCount" aria-live="polite"></p></div><table class="stack"><thead><tr><th><span lang="ko">발명의 명칭</span><span lang="en">Title</span></th><th><span lang="ko">출원</span><span lang="en">Application</span></th><th><span lang="ko">등록</span><span lang="en">Registration</span></th></tr></thead><tbody id="patRows"></tbody></table><p id="patEmpty" class="pempty" hidden><span lang="ko">선택한 조건에 맞는 특허가 없습니다.</span><span lang="en">No patents match this selection.</span></p></div>
 </div>
 </div></div>
 </section>
@@ -2629,15 +2630,19 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
   const app=n=>n.length===13?n.slice(0,2)+'-'+n.slice(2,6)+'-'+n.slice(6):n,reg=n=>n.length>=9?n.slice(0,2)+'-'+n.slice(2,9):n;
   const isReg=p=>/^\d{9,13}$/.test(str(p.regNo));
   let mode='all',year='all';
-  const yr=p=>(str(p.appDate).match(/^\d{4}/)||[''])[0],inMode=p=>mode==='all'||(mode==='reg')===isReg(p);
-  const years=[...new Set(items.map(yr).filter(Boolean))].sort().reverse();
-  const state=p=>{const t=str(p.status);return !t||/거절/.test(t)?'–':htmlSafe(t)};
+  const yr=p=>(str(mode==='reg'?p.regDate:p.appDate).match(/^\d{4}/)||[''])[0],inMode=p=>mode==='all'||(mode==='reg')===isReg(p);
+  const WORD={all:['','',''],reg:['등록 ','Registration ','registered'],app:['출원 ','Filing ','filed']};
+  const none=p=>!isReg(p)&&(!str(p.status)||/거절/.test(str(p.status)));
   const draw=()=>{
-   const pool=items.filter(inMode),list=pool.filter(p=>year==='all'||yr(p)===year);
+   const pool=items.filter(inMode),years=[...new Set(pool.map(yr).filter(Boolean))].sort().reverse(),w=WORD[mode];
+   if(year!=='all'&&!years.includes(year))year='all';
+   const list=pool.filter(p=>year==='all'||yr(p)===year);
+   if(mode==='reg')list.sort((a,b)=>str(b.regDate).localeCompare(str(a.regDate)));
+   $('patYearLabel').innerHTML=L(w[0]+'연도',w[1]+'Year');
    $('patYears').innerHTML=[['all',L('전체','All'),pool.length],...years.map(y=>[y,y,pool.filter(p=>yr(p)===y).length])].map(([v,t,c])=>`<button type="button" data-year="${v}" aria-pressed="${year===v}">${t}<small>${c}</small></button>`).join('');
-   $('patCount').innerHTML=L((year==='all'?'':year+'년 출원 · ')+list.length+'건',list.length+(list.length===1?' patent':' patents')+(year==='all'?'':' · filed in '+year));
+   $('patCount').innerHTML=L((year==='all'?'':year+'년 '+w[0]+'· ')+list.length+'건',list.length+(list.length===1?' patent':' patents')+(year==='all'?'':' · '+(w[2]?w[2]+' in ':'')+year));
    $('patEmpty').hidden=list.length>0;
-   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${htmlSafe(p.title)}<small>${htmlSafe(str(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:`<small>${state(p)}</small>`}</td></tr>`).join('')};
+   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${htmlSafe(p.title)}<small>${htmlSafe(str(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d${none(p)?' none':''}" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'–':`<small>${htmlSafe(str(p.status))}</small>`}</td></tr>`).join('')};
   $('patYears').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year;draw()};
   const n=items.length,r=items.filter(isReg).length,when=/^\d{4}-\d{2}-\d{2}$/.test(str(d.updated))?d.updated.replace(/-/g,'.'):'';
   $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매일 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed daily; applications not yet laid open are not included, so the totals above can differ. Titles are shown as filed, in Korean.`);
