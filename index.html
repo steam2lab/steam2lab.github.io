@@ -598,6 +598,11 @@ html:has(#steamEdit[open]){overflow:hidden}
 #steamEdit .se-tabs button{font-size:14px;background:none;border:1px solid transparent}
 #steamEdit .se-tabs button[aria-pressed=true]{border-color:var(--line);background:var(--soft);color:var(--pri2)}
 .se-pair{justify-content:space-between}
+#steamEdit p.se-gh{margin:10px 0 -2px;font-weight:700;color:var(--pri2)}
+#steamEdit p.se-gh:first-child{margin-top:0}
+.se-mv{float:right;display:flex;gap:4px;margin:-3px 0 -3px 10px}
+#steamEdit .se-mv button{padding:2px 10px;font-size:14px;line-height:1.5;border-radius:6px}
+#steamEdit .se-sort button{font-size:13px;padding:6px 12px}
 #steamEdit :is(p,.se-tiny){font-size:13px;color:var(--mute);margin:0;line-height:1.55;overflow-wrap:anywhere}
 .se-block{display:grid;gap:9px}
 #steamEdit details{border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -1297,6 +1302,7 @@ body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:pause
 .mpubs button:hover{border-color:var(--pri2)}
 .mpubs .mpend{border-style:dashed;border-color:#e0962f;background:none;color:light-dark(#9a5a00,#ffc46b)}
 .mworks{margin-top:10px;font-size:13.5px}
+.mcards.measuring .mworks[open]>ul{display:none}
 .mworks summary{cursor:pointer;font-weight:600;color:var(--pri2)}
 .mworks ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
 .mworks li+li{margin-top:4px}
@@ -2539,6 +2545,16 @@ function renderMembers(){
  fillPubs();
 }
 $('teamTracks').onclick=e=>{const b=e.target.closest('button');if(!b)return;track=track===b.dataset.track?'all':b.dataset.track;renderMembers()};
+/* Opening "Achievements" on one card must not stretch its neighbours: while any list in a row of cards is open,
+   the other cards keep the height they had, and only the opened card grows. */
+function holdCards(g){
+ const cards=[...g.children];cards.forEach(c=>{c.style.height=c.style.minHeight=c.style.alignSelf=''});
+ if(!g.querySelector('.mworks[open]'))return;
+ g.classList.add('measuring');const h=cards.map(c=>c.getBoundingClientRect().height);g.classList.remove('measuring');
+ cards.forEach((c,i)=>{c.style.alignSelf='start';c.style[c.querySelector('.mworks[open]')?'minHeight':'height']=h[i]+'px'});
+}
+document.addEventListener('toggle',e=>{const g=e.target.matches?.('.mworks')&&e.target.closest('.mcards');if(g)holdCards(g)},true);
+{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.mcards').forEach(g=>{if(g.querySelector('.mworks[open]'))holdCards(g)}),150)})}
 function renderLab(){
  const n=[...data.news].sort((a,b)=>b.date.localeCompare(a.date));
  $('latest').hidden=!n.length;
@@ -2807,7 +2823,10 @@ const host=location.hostname.match(/^([^.]+)\.github\.io$/);
 if(host){$('seOwner').value=host[1];$('seRepo').value=location.pathname.split('/')[1]?.replace(/.*\.html?$/i,'')||location.hostname}
 let tab='papers',draft={},baseline={},lastSeen={},picks=[],busy=false,active=false;
 const status=(s='',error=false)=>{const out=$('seMsg');out.textContent=s;out.setAttribute('role',error?'alert':'status')};
-const dirty=k=>!same(draft[k],baseline[k]),fresh=new WeakSet();
+const dirty=k=>!same(draft[k],baseline[k]),fresh=new WeakSet(),itemOf=new WeakMap();
+/* Members are grouped as on the site: researchers, Ph.D., integrated, M.S., undergraduate, then alumni by how they left. */
+const rank=m=>m.role==='alumni'?10+((['phd','ms','undergrad','other'].indexOf(m.degree)+1)||5):({postdoc:0,researcher:0,phd:1,combined:2,ms:3,undergrad:4}[m.role]??0);
+const GROUP={0:['박사후연구원·연구원','Postdocs & Researchers'],1:['박사과정','Ph.D. Program'],2:['석박사통합과정','Integrated M.S.–Ph.D.'],3:['석사과정','M.S. Program'],4:['학부연구생','Undergraduate Research'],11:['졸업생 · 박사 졸업','Alumni · Ph.D.'],12:['졸업생 · 석사 졸업','Alumni · M.S.'],13:['졸업생 · 학부연구생','Alumni · Undergraduate'],14:['졸업생 · 연구원·기타','Alumni · Researcher or other'],15:['졸업생','Alumni']};
 const exported={};
 const abandon=()=>!['papers','lab'].some(k=>!same(draft[k],lastSeen[k])&&!same(draft[k],exported[k]))||confirm(tt('저장하지 않은 변경 사항을 취소하고 닫으시겠습니까?','Discard unsaved changes and close the editor?'));
 function showGit(on){
@@ -2839,10 +2858,15 @@ function draw(){
    count();status()};
   $('seFind').oninput=e=>{const s=e.target.value.trim().toLowerCase();for(const l of list.children)l.hidden=!l.textContent.toLowerCase().includes(s)};
  }else{
-  body.innerHTML='<div class="se-block"><div class="se-pair"><p>'+L('고친 뒤 “적용”을 누르고, 편집 막대의 “GitHub에 저장”으로 저장하세요.','Press “Apply” when done, then use “Save to GitHub” on the editor bar.')+'</p>'+button('add',tab==='news'?'+ 소식 추가':tab==='projects'?'+ 과제 추가':'+ 구성원 추가',tab==='news'?'+ Add news':tab==='projects'?'+ Add project':'+ Add member')+'</div>'+(tab==='members'?'<p class="se-tiny">'+L('졸업하거나 참여를 마친 구성원은 구분을 “졸업생”으로 바꾸면 졸업 구분, 졸업·종료 시기, 현재 소속을 적는 칸이 나타납니다. 논문 저자 표기를 적으면 연구 성과 목록에서 표기가 같은 논문·학술대회를 찾아 보여 주고, 그중 확인한 실적만 건수로 카드에 표시합니다. 특허·수상 등은 주요 실적 칸에 적습니다.','When a member graduates or leaves, set the position to Alumni: fields for the type, the date and the current position appear. With an author name, matching papers and talks are listed for you to confirm, and the card counts only the confirmed ones; patents and awards go under Achievements.')+'</p>':'')+(tab==='projects'?'<p class="se-tiny">'+L('여기서는 새로 추가한 과제를 관리합니다. 처음부터 있던 과제는 표에서 글을 눌러 바로 고치세요. 기간에 따라 수행 예정·수행 중·완료와 연도별 분류가 자동으로 정해집니다. 공동연구원 등 역할은 과제명 끝에 괄호로 적어 주세요.','This list holds the projects you add. Edit the built-in ones by clicking their text in the table. Status and the year filter follow the period automatically. Put a role such as co-investigator in parentheses after the title.')+'</p>':'')+'<div class="se-block" id="seEntries"></div></div>';
+  body.innerHTML='<div class="se-block"><div class="se-pair"><p>'+L('고친 뒤 “적용”을 누르고, 편집 막대의 “GitHub에 저장”으로 저장하세요.','Press “Apply” when done, then use “Save to GitHub” on the editor bar.')+'</p>'+button('add',tab==='news'?'+ 소식 추가':tab==='projects'?'+ 과제 추가':'+ 구성원 추가',tab==='news'?'+ Add news':tab==='projects'?'+ Add project':'+ Add member')+'</div>'+(tab==='members'?'<p class="se-tiny">'+L('졸업하거나 참여를 마친 구성원은 구분을 “졸업생”으로 바꾸면 졸업 구분, 졸업·종료 시기, 현재 소속을 적는 칸이 나타납니다. 논문 저자 표기를 적으면 연구 성과 목록에서 표기가 같은 논문·학술대회를 찾아 보여 주고, 그중 확인한 실적만 건수로 카드에 표시합니다. 특허·수상 등은 주요 실적 칸에 적습니다.','When a member graduates or leaves, set the position to Alumni: fields for the type, the date and the current position appear. With an author name, matching papers and talks are listed for you to confirm, and the card counts only the confirmed ones; patents and awards go under Achievements.')+'</p>':'')+(tab==='members'&&draft.lab.members.length>1?'<div class="se-flex se-sort">'+button('sortName','이름순 정렬','Sort by name')+button('sortSince','합류순 정렬','Sort by joining date')+'<span class="se-tiny">'+L('항목의 ↑ ↓를 누르면 같은 구분 안에서 위치가 바뀝니다. 홈페이지에는 이 순서대로 표시됩니다.','Use ↑ ↓ on an entry to move it within its group. The site shows members in this order.')+'</span></div>':'')+(tab==='projects'?'<p class="se-tiny">'+L('여기서는 새로 추가한 과제를 관리합니다. 처음부터 있던 과제는 표에서 글을 눌러 바로 고치세요. 기간에 따라 수행 예정·수행 중·완료와 연도별 분류가 자동으로 정해집니다. 공동연구원 등 역할은 과제명 끝에 괄호로 적어 주세요.','This list holds the projects you add. Edit the built-in ones by clicking their text in the table. Status and the year filter follow the period automatically. Put a role such as co-investigator in parentheses after the title.')+'</p>':'')+'<div class="se-block" id="seEntries"></div></div>';
   if(!draft.lab[tab].length)$('seEntries').innerHTML='<p>'+L('등록한 항목이 없습니다.','No entries yet.')+'</p>';
-  draft.lab[tab].forEach((row,index)=>{
-   const item=document.createElement('details');
+  const order=draft.lab[tab].map((row,index)=>({row,index}));
+  if(tab==='members')order.sort((a,b)=>rank(a.row)-rank(b.row)||a.index-b.index);
+  let head=null;
+  order.forEach(({row,index},pos)=>{
+   if(tab==='members'&&rank(row)!==head){head=rank(row);const h=document.createElement('p');h.className='se-gh';h.innerHTML=L(...GROUP[head])+' · '+order.filter(o=>rank(o.row)===head).length;$('seEntries').append(h)}
+   const near=d=>tab==='members'&&order[pos+d]&&rank(order[pos+d].row)===rank(row)?order[pos+d].index:-1;
+   const item=document.createElement('details');itemOf.set(row,item);
    const field=(name,k,e,opt={})=>{
     const val=html(row[name]),base=' data-name="'+name+'" '+(opt.required?'required':'');
     const control=opt.choice?'<select'+base+'>'+Object.entries(opt.choice).map(([id,pair])=>'<option value="'+id+'" '+(row[name]===id?'selected':'')+'>'+tt(...pair)+'</option>').join('')+'</select>':
@@ -2865,7 +2889,7 @@ function draw(){
     '<div class="wideField">'+button('remove','항목 삭제','Delete entry')+'</div></div>';
    const alumFields=()=>item.querySelectorAll('[data-al]').forEach(l=>l.hidden=row.role!=='alumni');
    if(!news&&!proj){['degree','left','nowKo','nowEn'].forEach(n=>item.querySelector('[data-name='+n+']').closest('label').dataset.al='');alumFields()}
-   function caption(){const prefix=news?row.date:proj?String(row.begin||'').replace('-','.')+' – '+String(row.end||'').replace('-','.'):tt(...(row.role==='alumni'&&row.degree&&degrees[row.degree]||roles[row.role]||roles.researcher));item.querySelector('summary').innerHTML='<small>'+html(prefix)+'</small>'+html(tt(row.ko,row.en)||row.en||row.ko||tt('새 항목','New entry'))}
+   function caption(){const prefix=news?row.date:proj?String(row.begin||'').replace('-','.')+' – '+String(row.end||'').replace('-','.'):tt(...(row.role==='alumni'&&row.degree&&degrees[row.degree]||roles[row.role]||roles.researcher));item.querySelector('summary').innerHTML=(tab==='members'?'<span class="se-mv">'+[['up',-1,'↑','위로','Move up'],['down',1,'↓','아래로','Move down']].map(([a,d,t,k,e])=>'<button type="button" data-act="'+a+'" data-i="'+index+'" data-j="'+near(d)+'" aria-label="'+k+' / '+e+'" title="'+html(tt(k,e))+'"'+(near(d)<0?' disabled':'')+'>'+t+'</button>').join('')+'</span>':'')+'<small>'+html(prefix)+'</small>'+html(tt(row.ko,row.en)||row.en||row.ko||tt('새 항목','New entry'))}
    caption();
    item.oninput=e=>{const n=e.target.dataset.name;if(!n)return;
     if(n==='role'&&e.target.value==='alumni'&&!row.degree&&!fresh.has(row)){const d={phd:'phd',combined:'phd',ms:'ms',undergrad:'undergrad',postdoc:'other',researcher:'other'}[row.role];if(d){row.degree=d;item.querySelector('[data-name=degree]').value=d}}
@@ -3000,7 +3024,22 @@ dialog.addEventListener('click',e=>{
  if(action==='add'){
   const month=new Date(Date.now()+32400000).toISOString().slice(0,7);
   const made=tab==='news'?{date:month,type:'lab',ko:'',en:'',bodyKo:'',bodyEn:'',href:''}:tab==='projects'?{begin:month,end:month,ko:'',en:'',sponsorKo:'',sponsorEn:'',descKo:'',descEn:''}:{ko:'',en:'',role:'undergrad',topicKo:'',topicEn:''};fresh.add(made);draft.lab[tab].unshift(made);
-  draw();const el=$('seEntries').firstElementChild;el.open=true;el.querySelector('[data-name=ko]').focus();return;
+  draw();const el=itemOf.get(made)||$('seEntries').querySelector('details');el.open=true;el.scrollIntoView({block:'nearest'});el.querySelector('[data-name=ko]').focus();return;
+ }
+ if(action==='up'||action==='down'){
+  e.preventDefault();
+  const b=e.target.closest('button'),list=draft.lab.members,i=+b.dataset.i,j=+b.dataset.j;
+  if(tab!=='members'||!(j>=0)||!list[i]||!list[j])return;
+  const moved=list[i];[list[i],list[j]]=[list[j],list[i]];
+  const top=main.scrollTop;draw();main.scrollTop=top;
+  const it=itemOf.get(moved);(it?.querySelector('[data-act='+action+']:not([disabled])')||it?.querySelector('.se-mv button:not([disabled])')||it?.querySelector('summary'))?.focus();
+  status(tt('순서를 바꿨습니다. “적용”을 누르면 홈페이지에 반영됩니다.','Order changed. Press “Apply” to show it on the site.'));return;
+ }
+ if(action==='sortName'||action==='sortSince'){
+  const name=m=>String(m.ko||m.en||'').trim(),when=m=>{const x=String(m.since||'').match(/(\d{4})\D*(\d{1,2})?/);return x?+x[1]*100+(+x[2]||0):Infinity};
+  draft.lab.members.sort(action==='sortName'?(a,b)=>name(a).localeCompare(name(b),'ko')||String(a.en||'').localeCompare(String(b.en||''),'en'):(a,b)=>when(a)-when(b));
+  const top=main.scrollTop;draw();main.scrollTop=top;
+  status(tt(action==='sortName'?'구분별로 이름순으로 정렬했습니다. “적용”을 누르면 홈페이지에 반영됩니다.':'구분별로 합류 시기가 빠른 순으로 정렬했습니다. “적용”을 누르면 홈페이지에 반영됩니다.',action==='sortName'?'Sorted by name within each group. Press “Apply” to show it on the site.':'Sorted by joining date within each group. Press “Apply” to show it on the site.'));return;
  }
  if(action==='remove'||!check())return;
  if(action==='export'){saveJSON();return}
