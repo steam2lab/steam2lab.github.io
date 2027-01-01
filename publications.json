@@ -3,6 +3,17 @@
   "international": [
     {
       "year": 2027,
+      "title": "Enhanced subzero formability of aluminum 6061-T6 and its application to tube bending",
+      "authors": "Zhao, Y.+, Park, N.+, Moon, J.H., Kim, M.S., Geng, M., Cai, L., Lee, J.*, Hong, S.-T.*",
+      "venue": "International Journal of Plasticity",
+      "status": "press",
+      "key": false,
+      "index": [
+        "SCIE"
+      ]
+    },
+    {
+      "year": 2027,
       "title": "Kinematic limitations of shell elements in incremental tube forming: Role of through-thickness shear deformation",
       "authors": "Lee, H.R., Lee, M.G., Min, K.M.*, Park, N.*",
       "venue": "Journal of Manufacturing Processes",
