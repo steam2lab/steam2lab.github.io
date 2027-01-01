@@ -809,6 +809,11 @@ h3{letter-spacing:-.025em;line-height:1.42}
 .jump a b{color:var(--pri2)}
 .jump a:hover{border-color:var(--pri2)}
 .stack .phase{display:block;font-weight:700}
+#patAuto{margin-top:44px}
+#patAuto .note{margin:-6px 0 16px}
+#patRows td small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
+#patRows .lead{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
+#patRows td.d{white-space:nowrap}
 .yrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:-4px 0 18px}
 .yrow .yl{font-size:13px;font-weight:700;color:var(--mute)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1850,6 +1855,7 @@ if(!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))){
 <div><b>36</b><span lang="ko">주발명자로 참여한 특허 출원 (2021.05 이후)</span><span lang="en">Patent applications as principal inventor (since May 2021)</span></div>
 <div><b>22</b><span lang="ko">주발명자로 참여한 등록 특허 (2021.05 이후)</span><span lang="en">Granted patents as principal inventor (since May 2021)</span></div>
 </div>
+<div id="patAuto" hidden><div class="section-row"><h3><span lang="ko">특허 목록</span><span lang="en">Patent List</span></h3><div id="patTabs" class="tabs"></div></div><p class="note" id="patNote"></p><table class="stack"><thead><tr><th><span lang="ko">발명의 명칭</span><span lang="en">Title</span></th><th><span lang="ko">출원</span><span lang="en">Application</span></th><th><span lang="ko">등록</span><span lang="en">Registration</span></th></tr></thead><tbody id="patRows"></tbody></table></div>
 </div>
 </div></div>
 </section>
@@ -2074,7 +2080,7 @@ const P=[
 [['압출재 이방성 연성파단 모델 개발', 'Anisotropic ductile fracture model for extruded materials'],['한국재료연구원', 'KIMS'],'2026.03 – 2026.04',['이방성 연성 파단 통합 모델의 수식·이론 정리와 유한요소해석 적용을 위한 사용자 서브루틴 구현', 'Formulation of a unified anisotropic ductile fracture model and its user-subroutine implementation for finite element analysis']],
 [['미래 개인 맞춤형 제품생산 유연성 확보를 위한 3차원 점진적 성형경로 디지털화 기술 및 대변형 재료거동 분석기법 연구','Digitalization of 3D incremental forming paths and analysis of large-deformation material behavior for flexible, personalized production'],['울산대학교 (신임교원 정착연구)','University of Ulsan (research grant for new faculty)'],'2025.03 – 2026.02'],
 [['Cu 기반 라이너 소재의 동적 응답 특성 정량화 및 수치해석 기반 탄두 성능 예측 모델 개발', 'Characterization of dynamic response in copper-based liner materials and development of simulation-based warhead performance prediction models'],['울산대학교 RISE 사업단 · f-CORE (참여기업: ㈜풍산)', 'UOU RISE Project Group · f-CORE (partner: Poongsan Corp.)'],'2025.07 – 2026.01',['동 라이너 소재의 고속 물성 평가, 구성방정식 구축, 유한요소해석 기반 성능 예측', 'High-rate characterization of copper liner materials, constitutive modeling and finite-element-based performance prediction']],
-[['AI 기반 친환경 하이브리드 추진시스템 기술개발 (공동연구원)','AI-based eco-friendly hybrid propulsion system research and development (co-investigator)'],['울산대학교 RISE 사업단 · FOCUS (참여기업: HD현대중공업, 현대종합금속)','UOU RISE Project Group · FOCUS (partners: HD Hyundai Heavy Industries, Hyundai Welding)'],'2025.06 – 2026.01'],
+[['AI 기반 친환경 하이브리드 추진시스템 기술개발 (공동연구원)','AI-based eco-friendly hybrid propulsion system research and development (co-investigator)'],['울산대학교 RISE 사업단 · FOCUS (참여기업: HD현대중공업, 현대종합금속)','UOU RISE Project Group · FOCUS (partners: HD Hyundai Heavy Industries, Hyundai Welding)'],'2025.06 – 2027.01'],
 [['제품 생산 유연성 확보를 위한 뿌리 공정 기술 개발: 무금형 점진 성형 기술 (세부 책임)','Root technology for multi-product flexible production: die-less incremental forming (sub-project lead)'],['한국생산기술연구원','KITECH'],'2020.01 – 2025.12',['다품종 개인 맞춤형 유연 생산을 위한 3차원 판재 디지털 성형 장비와 핵심 공정 기술(진공·열원·복합 성형 경로)','3D digital sheet-forming machine and core process technologies (vacuum, heat source, combined tool paths) for customized flexible production'],['프레스–점진 성형 융복합 공정의 공구 접촉 형상 영향 (JKSPE, 2026)','Tool contact geometry in a hybrid press-ISF process (JKSPE, 2026)']],
 [['초저온 환경 신개념 점진 성형 공정 및 핵심 기술 개발','New incremental forming processes and core technologies in cryogenic environments'],['현대자동차그룹','Hyundai Motor Group'],'2024.04 – 2025.06',['개인 맞춤형 디지털 제조를 위한 초저온 환경 점진 성형 모듈과 디지털 트윈 요소 기술','Cryogenic incremental-forming module and digital-twin element technologies for personalized digital manufacturing']],
 [['프레스–점진 판재 성형 통합 공정을 통한 샤프 엣지 제품 생산','Integrated press and incremental sheet forming process for sharp-edge production'],['LG전자','LG Electronics'],'2024.10 – 2024.12',['샤프 엣지 부품을 위한 핵심 성형 공구와 하중 측정 모듈 개발, 양산 라인 적용 검증','Key forming tools and a load-measurement module for sharp-edge parts, with verification for production-line use'],['프레스–점진 성형 융복합 공정의 공구 접촉 형상 영향 (JKSPE, 2026)','Tool contact geometry in a hybrid press-ISF process (JKSPE, 2026)']],
@@ -2615,6 +2621,20 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
  }
  renderProjects();
  document.addEventListener('steam-lab',renderProjects);
+ /* Patent list: patents.json is rewritten every month from KIPRIS by a GitHub Action. Without the file the tab shows the summary only. */
+ steamReadJSON('patents.json').then(d=>{
+  if(!d||!Array.isArray(d.items))return;
+  const str=v=>typeof v==='string'?v:'',items=d.items.filter(p=>p&&str(p.title)&&/^\d{10,13}$/.test(str(p.appNo)));
+  if(!items.length)return;
+  const app=n=>n.length===13?n.slice(0,2)+'-'+n.slice(2,6)+'-'+n.slice(6):n,reg=n=>n.length>=9?n.slice(0,2)+'-'+n.slice(2,9):n;
+  const isReg=p=>/^\d{9,13}$/.test(str(p.regNo));
+  let mode='all';
+  const draw=()=>{$('patRows').innerHTML=items.filter(p=>mode==='all'||(mode==='reg')===isReg(p)).map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${htmlSafe(p.title)}<small>${htmlSafe(str(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:`<small>${htmlSafe(str(p.status))||'–'}</small>`}</td></tr>`).join('')};
+  const n=items.length,r=items.filter(isReg).length,when=/^\d{4}-\d{2}-\d{2}$/.test(str(d.updated))?d.updated.replace(/-/g,'.'):'';
+  $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매월 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed monthly; applications not yet laid open are not included, so the totals above can differ. Titles are shown as filed, in Korean.`);
+  makeFilters('patTabs',[['all','전체','All'],['reg','등록','Registered'],['app','출원','Pending']],v=>{mode=v;draw()});
+  $('patAuto').hidden=false;
+ });
  new MutationObserver(()=>{clearTimeout(pTimer);pTimer=setTimeout(applyProjects,60)}).observe($('proj'),{childList:true,subtree:true,attributes:true,attributeFilter:['data-cms-hidden']});
 }
 {
@@ -3296,7 +3316,7 @@ const Lx=(k,e)=>'<span lang="ko">'+k+'</span><span lang="en">'+e+'</span>';
 const tt=(k,e)=>R.lang==='en'?e:k;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const UI='#cmsBar,#cmsTip,#cmsPanel,#steamEdit,#modelViewer,.yrow,#projectEmpty,.cms-addproj';
+const UI='#cmsBar,#cmsTip,#cmsPanel,#steamEdit,#modelViewer,.yrow,#projectEmpty,.cms-addproj,#patAuto';
 const SKIP=UI+',#stage,svg,script,style,noscript,template,.kpiwrap,#pubs,#pubTrends,#pcount,#pubBasis';
 const DATA='#homeNews,#allNews,#researchers,#pastMembers,#pubs,#pubTrends,.kpiwrap,#proj tr[data-added]';
 const NOEDIT='header,#lb,[data-cms-nav],'+DATA+',button:not(#gal button),select,label,summary,input,textarea';
