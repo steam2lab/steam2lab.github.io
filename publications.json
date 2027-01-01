@@ -759,10 +759,24 @@
   ],
   "conferences_domestic": [
     {
+      "year": 2027,
+      "title": "3D digital data-driven flexible manufacturing technology for autonomous production",
+      "authors": "Park, N*",
+      "venue": "Workshop on Digital Twin Technology for Metallic Materials and Its Industrial Applications, Changwon Exhibition Convention Center (CECO), July 2026",
+      "status": "invited"
+    },
+    {
       "year": 2025,
-      "title": "Flexible Production Technology Based on 3D Digital Data for Autonomous Manufacturing",
+      "title": "Flexible production technology based on 3D digital data for autonomous manufacturing",
       "authors": "Park, N.*",
       "venue": "The 1st Symposium on Autonomous Manufacturing, Korean Society for Technology of Plasticity (KSTP), Sungkyunkwan University (SKKU), South Korea, August 2025",
+      "status": "invited"
+    },
+    {
+      "year": 2024,
+      "title": "Sheet metal 3D printing technology for flexible, multi-product manufacturing",
+      "authors": "Park, N.*",
+      "venue": "Korea Institute of Materials Science (KIMS) TECHFAIR, Changwon Exhibition Convention Center (CECO), South Korea, October 2024",
       "status": "invited"
     },
     {
@@ -770,13 +784,6 @@
       "title": "Development of an advanced incremental sheet forming process for sharp edge forming",
       "authors": "Youn, H.W., Park, M.J., Oh, H.J., Jeong, S.J., Park, N.*",
       "venue": "The Korean Society for Technology of Plasticity (KSTP) Spring Meeting, Seoul, South Korea, May 2024"
-    },
-    {
-      "year": 2024,
-      "title": "Sheet Metal 3D Printing Technology for Flexible, Multi-Product Manufacturing",
-      "authors": "Park, N.*",
-      "venue": "Korea Institute of Materials Science (KIMS) TECHFAIR, Changwon Exhibition Convention Center (CECO), South Korea, October 2024",
-      "status": "invited"
     },
     {
       "year": 2024,
