@@ -1275,20 +1275,21 @@ body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:pause
 .mgroup+.mgroup{margin-top:30px}
 .mgh{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 14px}
 .mgh>span:last-child{font:700 12px/1 Archivo,sans-serif;padding:5px 9px;border-radius:999px;background:var(--pri);color:#fff}
-.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .mcards:empty{display:none}
-.mcard{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,box-shadow .2s}
+.mcard{display:flex;gap:18px;align-items:stretch;min-height:168px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;transition:transform .2s,box-shadow .2s}
 .mcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px #10295514}
-.mav{flex:none;width:68px;height:68px;border-radius:50%;padding:3px;background:var(--spec)}
-.mav img,.mav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);font:800 22px/1 Archivo,sans-serif;color:var(--pri2)}
-.mtx{min-width:0}
-.mcard small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--pri2);margin-bottom:4px}
-.mcard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:19px;margin:0 0 6px}
-.mcard .men{font-size:13px;font-weight:600;color:var(--mute)}
-.mcard p{margin:0;font-size:14.5px;color:var(--mute)}
-.mcard p.mmeta{margin-top:8px;font-size:13px}
+.mav{flex:none;align-self:flex-start;width:80px;height:80px;border-radius:50%;padding:3px;background:var(--spec)}
+.mav img,.mav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);font:800 25px/1 Archivo,sans-serif;color:var(--pri2)}
+.mtx{min-width:0;flex:1;display:flex;flex-direction:column}
+.mcard small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--pri2);margin-bottom:6px}
+.mcard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:22px;margin:0 0 8px}
+.mcard .men{font-size:14px;font-weight:600;color:var(--mute)}
+.mcard p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.mcard p.mmeta{margin-top:auto;padding-top:14px;font-size:13.5px}
+.mcard p.mmeta::before{content:"";display:block;height:1px;margin-bottom:12px;background:var(--line)}
 .mmeta a{color:var(--pri2);overflow-wrap:anywhere}
-.mcard p.mnow{margin-top:8px;font-size:13.5px;color:var(--ink)}
+.mcard p.mnow{margin-top:8px;font-size:14px;color:var(--ink)}
 .mnow b{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
 .mcard p.mpubs:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mpubs button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:600 12.5px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;cursor:pointer}
@@ -1305,7 +1306,8 @@ body:has(.view[data-view="home"]:not(.on)) .hero .aur{animation-play-state:pause
 #current-members .teamIntro{margin-top:26px}
 .se-ph{display:block;margin-top:6px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.tracks button,.mcard{transition:none}.tracks button:hover,.mcard:hover{transform:none}}
-@media(max-width:600px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tracks button{padding:16px 14px 14px;gap:16px 8px}.tracks b{font-size:15px}.mcards{grid-template-columns:1fr}}
+@media(max-width:600px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tracks button{padding:16px 14px 14px;gap:16px 8px}.tracks b{font-size:15px}.mcards{grid-template-columns:1fr}.mcard{gap:16px;min-height:0;padding:20px}.mav{width:72px;height:72px}.mav img,.mav span{font-size:23px}.mcard h3{font-size:20px}}
+@media(min-width:601px) and (max-width:1000px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}.mcard{padding:22px;gap:16px}.mav{width:76px;height:76px}}
 .greet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
 .greet h2{margin-bottom:0}
 .gbody p{margin:0 0 16px;max-width:68ch}
