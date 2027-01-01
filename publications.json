@@ -3,6 +3,25 @@
   "international": [
     {
       "year": 2027,
+      "title": "Anisotropic ductile fracture modeling of AA2026-T3511 aluminum extrusions considering loading path, strain rate, and temperature",
+      "authors": "-",
+      "venue": "International Journal of Mechanical Sciences",
+      "status": "review",
+      "key": false,
+      "index": [
+        "SCIE"
+      ]
+    },
+    {
+      "year": 2027,
+      "title": "A porosity-dependent ductile fracture criterion for high-pressure die-cast aluminum",
+      "authors": "-",
+      "venue": "International Journal of Plasticity",
+      "status": "review",
+      "key": false
+    },
+    {
+      "year": 2027,
       "title": "Enhanced subzero formability of aluminum 6061-T6 and its application to tube bending",
       "authors": "Zhao, Y.†, Park, N.†, Moon, J.H., Kim, M.S., Geng, M., Cai, L., Lee, J.*, Hong, S.-T.*",
       "venue": "International Journal of Plasticity",
