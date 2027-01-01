@@ -814,7 +814,7 @@ h3{letter-spacing:-.025em;line-height:1.42}
 #patRows td small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
 #patRows .lead{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
 #patRows td.d{white-space:nowrap}
-#patRows td.none{vertical-align:middle;color:var(--mute)}
+#patRows td small.dash{width:2em;text-align:center}
 .yrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:-4px 0 18px}
 .yrow .yl{font-size:13px;font-weight:700;color:var(--mute)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
@@ -2642,7 +2642,7 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
    $('patYears').innerHTML=[['all',L('전체','All'),pool.length],...years.map(y=>[y,y,pool.filter(p=>yr(p)===y).length])].map(([v,t,c])=>`<button type="button" data-year="${v}" aria-pressed="${year===v}">${t}<small>${c}</small></button>`).join('');
    $('patCount').innerHTML=L((year==='all'?'':year+'년 '+w[0]+'· ')+list.length+'건',list.length+(list.length===1?' patent':' patents')+(year==='all'?'':' · '+(w[2]?w[2]+' in ':'')+year));
    $('patEmpty').hidden=list.length>0;
-   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${htmlSafe(p.title)}<small>${htmlSafe(str(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d${none(p)?' none':''}" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'–':`<small>${htmlSafe(str(p.status))}</small>`}</td></tr>`).join('')};
+   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${htmlSafe(p.title)}<small>${htmlSafe(str(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'<small class="dash">–</small>':`<small>${htmlSafe(str(p.status))}</small>`}</td></tr>`).join('')};
   $('patYears').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year;draw()};
   const n=items.length,r=items.filter(isReg).length,when=/^\d{4}-\d{2}-\d{2}$/.test(str(d.updated))?d.updated.replace(/-/g,'.'):'';
   $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매일 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed daily; applications not yet laid open are not included, so the totals above can differ. Titles are shown as filed, in Korean.`);
