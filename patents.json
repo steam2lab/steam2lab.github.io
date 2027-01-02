@@ -1,6 +1,6 @@
 {
  "_readme": "Written by update_patents.py from KIPRIS Plus. Do not edit by hand; list a namesake's application number in patents_exclude.txt instead.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "KIPRIS Plus",
  "query": {
   "inventor": "박남수",
