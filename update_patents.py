@@ -10,6 +10,7 @@ Application numbers listed in patents_exclude.txt (one per line) are left out: u
 a namesake's patents. If the request fails or returns far fewer records than last time,
 the script exits with an error and leaves patents.json untouched.
 """
+import http.client
 import json
 import os
 import re
@@ -37,11 +38,22 @@ def local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
-def call(operation, **params):
+def call(operation, tries=5, **params):
+    """One API request. The server sometimes drops a connection or answers with a broken page,
+    so a failed request is repeated after a pause; the key never appears in what is printed."""
     query = urllib.parse.urlencode({**params, "ServiceKey": key})
     req = urllib.request.Request(BASE + operation + "?" + query, headers={"User-Agent": "steam2lab-homepage"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        root = ET.fromstring(r.read())
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                root = ET.fromstring(r.read())
+            break
+        except (OSError, ET.ParseError, http.client.HTTPException) as err:   # reset, timeout, HTTP 5xx, cut-off reply
+            if attempt == tries:
+                raise RuntimeError(f"{operation} failed {tries} times ({type(err).__name__})") from None
+            wait = 5 * attempt * attempt
+            print(f"  {operation}: {type(err).__name__}, trying again in {wait} s ({attempt}/{tries - 1})")
+            time.sleep(wait)
     texts = {local(e.tag): (e.text or "").strip() for e in root.iter() if len(e) == 0}
     code = texts.get("resultCode", "")
     ok = texts.get("successYN", "").upper() == "Y" or code in ("", "00")
@@ -86,7 +98,7 @@ def detail(app_no):
     """Inventor names in the order of the application (the first one is the principal inventor)
     and the English title, when KIPRIS has one. Returns None when the request fails."""
     try:
-        root = call("getBibliographyDetailInfoSearch", applicationNumber=app_no)
+        root = call("getBibliographyDetailInfoSearch", tries=3, applicationNumber=app_no)
     except SystemExit:
         raise
     except Exception as err:  # a failed detail request must not stop the whole update
@@ -121,7 +133,10 @@ except OSError:
 
 rows = {}
 for applicant in APPLICANTS:
-    hits = search(applicant)
+    try:
+        hits = search(applicant)
+    except RuntimeError as err:
+        sys.exit(f"KIPRIS could not be reached: {err}. patents.json was left as it is; the next run will try again.")
     print(f"{applicant} + {NAME}: {len(hits)} records")
     for f in hits:
         rows.setdefault(number(f["applicationNumber"]), f)
