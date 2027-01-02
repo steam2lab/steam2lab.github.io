@@ -830,6 +830,8 @@ h3{letter-spacing:-.025em;line-height:1.42}
 #patRows td small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
 #patRows .lead{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pri2)}
 #patRows td.d{white-space:nowrap}
+#patRows td a{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pri2) 45%,transparent)}
+#patRows td a:hover{color:var(--pri2);border-bottom-color:var(--pri2)}
 .yrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:-4px 0 18px}
 .yrow .yl{font-size:13px;font-weight:700;color:var(--mute)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
@@ -2701,6 +2703,10 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
   const enOrg=a=>ORG.reduce((x,[k,e])=>x.split(k).join(e),str(a));
   const STATE={'공개':'Published','등록':'Registered','취하':'Withdrawn','포기':'Abandoned','소멸':'Expired','무효':'Invalidated','거절':'Rejected'};
   const both=(k,e)=>L(htmlSafe(k),htmlSafe(e));
+  /* Each title links to the patent's page on Google Patents, built from its numbers: a granted patent by its
+     registration number (KR10…B1, utility model KR20…Y1), otherwise by its publication number (KR…A or U). */
+  const gp=p=>{const u=/^20/.test(p.appNo),r=str(p.regNo),o=str(p.openNo);return /^[12]0\d{7}/.test(r)?'KR'+r.slice(0,9)+(u?'Y1':'B1'):/^[12]0\d{11}$/.test(o)?'KR'+o.slice(2)+(u?'U':'A'):''};
+  const named=p=>{const id=gp(p),a=(l,t)=>id?`<a href="https://patents.google.com/patent/${id}/${l}" target="_blank" rel="noopener noreferrer">${htmlSafe(t)}</a>`:htmlSafe(t);return L(a('ko',p.title),a('en',enTitle(p)))};
   const draw=()=>{
    const pool=items.filter(inMode),years=[...new Set(pool.map(yr).filter(Boolean))].sort().reverse(),w=WORD[mode];
    if(year!=='all'&&!years.includes(year))year='all';
@@ -2714,12 +2720,12 @@ const allPapers=[...PUBDATA.international,...PUBDATA.domestic];
    $('patTrends').innerHTML=axis.map((y,i)=>`<button type="button" data-year="${y}" aria-pressed="${year===y}" ${bk[i]?'':'disabled'}><b>${bk[i]}</b><i aria-hidden="true" style="height:${Math.round(62*bk[i]/mx)}px"></i><span>${y}</span></button>`).join('');
    $('patTrendOpen').hidden=!axis.length;if(!axis.length)$('patTrends').hidden=true;
    $('patTrendOpen').innerHTML=$('patTrends').hidden?L('연도별 분포 보기 ＋','Show yearly counts ＋'):L('연도별 분포 닫기 −','Hide yearly counts −');$('patTrendOpen').setAttribute('aria-expanded',!$('patTrends').hidden);
-   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${both(p.title,enTitle(p))}<small>${both(str(p.applicant),enOrg(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'<small>–</small>':`<small>${both(str(p.status),STATE[str(p.status)]||str(p.status))}</small>`}</td></tr>`).join('')};
+   $('patRows').innerHTML=list.map(p=>`<tr><td data-ko="발명의 명칭" data-en="Title">${p.lead===true?`<span class="lead">${L('주발명자','Principal inventor')}</span>`:''}${named(p)}<small>${both(str(p.applicant),enOrg(p.applicant))}</small></td><td class="d" data-ko="출원" data-en="Application">${htmlSafe(app(p.appNo))}<small>${htmlSafe(str(p.appDate))}</small></td><td class="d" data-ko="등록" data-en="Registration">${isReg(p)?htmlSafe(reg(p.regNo))+`<small>${htmlSafe(str(p.regDate))}</small>`:none(p)?'<small>–</small>':`<small>${both(str(p.status),STATE[str(p.status)]||str(p.status))}</small>`}</td></tr>`).join('')};
   $('patYears').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year;draw()};
   $('patTrends').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.year===year?'all':b.dataset.year;draw()};
   $('patTrendOpen').onclick=()=>{$('patTrends').hidden=!$('patTrends').hidden;draw()};
   const n=items.length,r=items.filter(isReg).length,when=/^\d{4}-\d{2}-\d{2}$/.test(str(d.updated))?d.updated.replace(/-/g,'.'):'';
-  $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매일 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed daily; applications not yet laid open are not included, so the totals above can differ. English titles follow KIPRIS; where none is recorded, the Korean title is shown.`);
+  $('patNote').innerHTML=L(`KIPRIS 공개 자료 기준 출원 ${n}건 · 등록 ${r}건${when?' · '+when+' 갱신':''}. 매일 자동으로 갱신하며, 아직 공개되지 않은 출원은 포함되지 않아 위 누적 건수와 다를 수 있습니다. 발명의 명칭을 누르면 Google Patents의 해당 특허 화면이 새 창으로 열립니다.`,`From KIPRIS public records: ${n} applications, ${r} registered${when?' · updated '+when:''}. Refreshed daily; applications not yet laid open are not included, so the totals above can differ. English titles follow KIPRIS; where none is recorded, the Korean title is shown. A title opens the patent on Google Patents in a new tab.`);
   makeFilters('patTabs',[['all','전체','All'],['reg','등록','Registered'],['app','출원','Pending']],v=>{mode=v;draw()});
   $('patAuto').hidden=false;
  });
